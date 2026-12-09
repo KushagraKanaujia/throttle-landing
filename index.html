@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Throttle: Stop renting your AI</title>
-<meta name="description" content="Throttle lives in your code. When your team adds or changes an AI feature, it tests the job against other models, closed or open, on your own traffic, moves it when one does as well for less, and falls back if not. Your data stays in your cloud. From $49.99 a month.">
+<meta name="description" content="Throttle lives in your code. When your team adds or changes an AI feature, it tests the job against other models, closed or open, on your own traffic, moves it when one does as well for less, and falls back if not. Your data stays in your cloud. Free, with the code on GitHub.">
 <meta name="theme-color" content="#070D22">
 <link rel="canonical" href="https://www.throttle-pro.com/">
 <meta property="og:type" content="website">
@@ -20,10 +20,10 @@
 <meta name="twitter:title" content="Throttle: Stop renting your AI">
 <meta name="twitter:description" content="Throttle tests every AI job against other models, closed or open, on your own traffic. It moves the job when one does as well for less, and falls back if not. Your data stays in your cloud.">
 <meta name="twitter:image" content="https://www.throttle-pro.com/assets/og-stop-renting.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Throttle", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS", "url": "https://www.throttle-pro.com/", "description": "Throttle lives in your code. When your team adds or changes an AI feature, it tests whether your own open model does the job as well as OpenAI or Anthropic, moves it if so, falls back if not, and saves every miss as a lesson. Your model runs in your own cloud.", "offers": [{"@type": "Offer", "name": "Starter", "price": "49.99", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Team", "price": "99.99", "priceCurrency": "USD"}], "license": "https://opensource.org/licenses/MIT", "codeRepository": "https://github.com/KushagraKanaujia/throttle"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Throttle", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS", "url": "https://www.throttle-pro.com/", "description": "Throttle lives in your code. When your team adds or changes an AI feature, it tests whether your own open model does the job as well as OpenAI or Anthropic, moves it if so, falls back if not, and saves every miss as a lesson. Your model runs in your own cloud.", "offers": [{"@type": "Offer", "name": "Throttle", "price": "0", "priceCurrency": "USD"}], "license": "https://opensource.org/licenses/MIT", "codeRepository": "https://github.com/KushagraKanaujia/throttle"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Throttle", "url": "https://www.throttle-pro.com/", "logo": "https://www.throttle-pro.com/assets/brand/icon-app.svg", "founder": {"@type": "Person", "name": "Kushagra Kanaujia"}, "sameAs": ["https://github.com/KushagraKanaujia/throttle", "https://pypi.org/project/throttle-pro/"]}</script>
 <!--faq-ld-->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it need access to my code?", "acceptedAnswer": {"@type": "Answer", "text": "It uses a GitHub Action that reads where your code calls an AI API. That is how it finds your AI jobs and comments on pull requests. It runs in your own CI, and your prompts and data stay in your cloud."}}, {"@type": "Question", "name": "Where does my model run?", "acceptedAnswer": {"@type": "Answer", "text": "In your own cloud, on GPUs you control. Your prompts and answers never come to us, and Throttle never stores your API keys."}}, {"@type": "Question", "name": "What if my model gets something wrong?", "acceptedAnswer": {"@type": "Answer", "text": "If your model errors, times out or sends a broken answer (cut off, empty, bad JSON or a bad tool call), that request goes to OpenAI or Anthropic automatically, so your users still get an answer. The miss is saved as a lesson. Training your model on lessons is coming"}}, {"@type": "Question", "name": "Do I have to approve every move?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A job moves only after it passes its tests and you approve it. You can pin any job to the API or undo a move, and every decision is logged. Letting passing jobs move on their own is coming"}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Starter is $49.99 a month for one app. Team is $99.99 a month for all your apps. Large companies get a custom plan. No cut of your savings. See the plans."}}, {"@type": "Question", "name": "Which models does it test?", "acceptedAnswer": {"@type": "Answer", "text": "Any model behind an OpenAI-compatible endpoint, closed or open: a hosted API model with your key, or an open model you serve with vLLM, SGLang, Ollama or LMDeploy. Every one runs the same tests on the same requests your app sent to OpenAI or Anthropic. The savings math is built for models you own; for cheaper API models it is coming"}}, {"@type": "Question", "name": "I already use a gateway or an eval tool. Do I still need this?", "acceptedAnswer": {"@type": "Answer", "text": "Keep them. A gateway carries your requests and an eval tool runs the tests you write. Throttle answers a different question: which model should do each job this week, on your traffic, and it moves the job when the answer changes. See how it compares."}}, {"@type": "Question", "name": "Is Throttle running at real companies yet?", "acceptedAnswer": {"@type": "Answer", "text": "We are setting up our first teams now. Every number on this page comes from our own runs on rented GPUs and our own machines, with the raw data on GitHub."}}, {"@type": "Question", "name": "Is it open source?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Throttle code is on GitHub under the MIT license."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it need access to my code?", "acceptedAnswer": {"@type": "Answer", "text": "It uses a GitHub Action that reads where your code calls an AI API. That is how it finds your AI jobs and comments on pull requests. It runs in your own CI, and your prompts and data stay in your cloud."}}, {"@type": "Question", "name": "Where does my model run?", "acceptedAnswer": {"@type": "Answer", "text": "In your own cloud, on GPUs you control. Your prompts and answers never come to us, and Throttle never stores your API keys."}}, {"@type": "Question", "name": "What if my model gets something wrong?", "acceptedAnswer": {"@type": "Answer", "text": "If your model errors, times out or sends a broken answer (cut off, empty, bad JSON or a bad tool call), that request goes to OpenAI or Anthropic automatically, so your users still get an answer. The miss is saved as a lesson. Training your model on lessons is coming"}}, {"@type": "Question", "name": "Do I have to approve every move?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A job moves only after it passes its tests and you approve it. You can pin any job to the API or undo a move, and every decision is logged. Letting passing jobs move on their own is coming"}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Throttle is free, with the code on GitHub. Throttle Enterprise is priced as a share of the savings it verifies. See the plans."}}, {"@type": "Question", "name": "Which models does it test?", "acceptedAnswer": {"@type": "Answer", "text": "Any model behind an OpenAI-compatible endpoint, closed or open: a hosted API model with your key, or an open model you serve with vLLM, SGLang, Ollama or LMDeploy. Every one runs the same tests on the same requests your app sent to OpenAI or Anthropic. The savings math is built for models you own; for cheaper API models it is coming"}}, {"@type": "Question", "name": "I already use a gateway or an eval tool. Do I still need this?", "acceptedAnswer": {"@type": "Answer", "text": "Keep them. A gateway carries your requests and an eval tool runs the tests you write. Throttle answers a different question: which model should do each job this week, on your traffic, and it moves the job when the answer changes. See how it compares."}}, {"@type": "Question", "name": "Is Throttle running at real companies yet?", "acceptedAnswer": {"@type": "Answer", "text": "We are setting up our first teams now. Every number on this page comes from our own runs on rented GPUs and our own machines, with the raw data on GitHub."}}, {"@type": "Question", "name": "Is it open source?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Throttle code is on GitHub under the MIT license."}}]}</script>
 <!--/faq-ld-->
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,200..600,0..100;1,9..144,200..600,0..100&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/light.css?v=68d73967">
+<link rel="stylesheet" href="/assets/css/light.css?v=b18cfb60">
 <script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")</script>
 </head>
 <body>
@@ -267,7 +267,7 @@
             <tr><th scope="row">Learns from misses, trains a model you own</th><td>No.</td><td class="c-us">Saves every miss as a lesson for your model. Training on them is <span class="soon">coming</span></td></tr>
             <tr><th scope="row">Runs in your cloud</th><td>Varies. LiteLLM and Portkey&rsquo;s gateway can. OpenRouter is hosted.</td><td class="c-us">Yes. Prompts and answers never reach us.</td></tr>
             <tr><th scope="row">Closed and open models</th><td class="c-yes">Yes, hundreds.</td><td class="c-us">Yes. Any OpenAI-compatible model, closed or open.</td></tr>
-            <tr><th scope="row">Pricing</th><td>Free and open source (LiteLLM), per-log plans (Portkey, from $49/mo), or a 5.5% fee on credits (OpenRouter&rsquo;s standard plan).</td><td class="c-us">From $49.99 a month. No cut of your savings.</td></tr>
+            <tr><th scope="row">Pricing</th><td>Free and open source (LiteLLM), per-log plans (Portkey, from $49/mo), or a 5.5% fee on credits (OpenRouter&rsquo;s standard plan).</td><td class="c-us">Free, with the code on GitHub. Enterprise is a share of the savings it verifies.</td></tr>
           </tbody>
         </table>
       </div>
@@ -284,7 +284,7 @@
             <tr><th scope="row">Learns from misses, trains a model you own</th><td>The router learns. The models stay someone else&rsquo;s.</td><td class="c-us">Saves every miss as a lesson for your model. Training on them is <span class="soon">coming</span></td></tr>
             <tr><th scope="row">Runs in your cloud</th><td>Varies. Not Diamond offers a private deployment on its enterprise plan.</td><td class="c-us">Yes. Prompts and answers never reach us.</td></tr>
             <tr><th scope="row">Closed and open models</th><td class="c-yes">Yes.</td><td class="c-us">Yes. Any OpenAI-compatible model, closed or open.</td></tr>
-            <tr><th scope="row">Pricing</th><td>Per token routed (Not Diamond).</td><td class="c-us">From $49.99 a month. No cut of your savings.</td></tr>
+            <tr><th scope="row">Pricing</th><td>Per token routed (Not Diamond).</td><td class="c-us">Free, with the code on GitHub. Enterprise is a share of the savings it verifies.</td></tr>
           </tbody>
         </table>
       </div>
@@ -301,7 +301,7 @@
             <tr><th scope="row">Learns from misses, trains a model you own</th><td>Langfuse can turn bad traces into test sets. No training.</td><td class="c-us">Saves every miss as a lesson for your model. Training on them is <span class="soon">coming</span></td></tr>
             <tr><th scope="row">Runs in your cloud</th><td class="c-yes">Yes. Both can be self-hosted.</td><td class="c-us">Yes. Prompts and answers never reach us.</td></tr>
             <tr><th scope="row">Closed and open models</th><td class="c-yes">Yes.</td><td class="c-us">Yes. Any OpenAI-compatible model, closed or open.</td></tr>
-            <tr><th scope="row">Pricing</th><td>Free and open source, with paid cloud and enterprise plans.</td><td class="c-us">From $49.99 a month. No cut of your savings.</td></tr>
+            <tr><th scope="row">Pricing</th><td>Free and open source, with paid cloud and enterprise plans.</td><td class="c-us">Free, with the code on GitHub. Enterprise is a share of the savings it verifies.</td></tr>
           </tbody>
         </table>
       </div>
@@ -318,7 +318,7 @@
             <tr><th scope="row">Learns from misses, trains a model you own</th><td class="c-yes">Yes. Together AI lets you download the weights. Each run is a project you start.</td><td class="c-us">Saves every miss as a lesson, with no project to start. Training on them is <span class="soon">coming</span></td></tr>
             <tr><th scope="row">Runs in your cloud</th><td>Training and hosting run on their cloud.</td><td class="c-us">Yes. Prompts and answers never reach us.</td></tr>
             <tr><th scope="row">Closed and open models</th><td>Open models.</td><td class="c-us">Yes. Any OpenAI-compatible model, closed or open.</td></tr>
-            <tr><th scope="row">Pricing</th><td>Per training token, plus hosting.</td><td class="c-us">From $49.99 a month. No cut of your savings.</td></tr>
+            <tr><th scope="row">Pricing</th><td>Per training token, plus hosting.</td><td class="c-us">Free, with the code on GitHub. Enterprise is a share of the savings it verifies.</td></tr>
           </tbody>
         </table>
       </div>
@@ -335,7 +335,7 @@
             <tr><th scope="row">Learns from misses, trains a model you own</th><td>A training project per model.</td><td class="c-us">Saves every miss as a lesson for your model. Training on them is <span class="soon">coming</span></td></tr>
             <tr><th scope="row">Runs in your cloud</th><td class="c-yes">Yes.</td><td class="c-us">Yes. Prompts and answers never reach us.</td></tr>
             <tr><th scope="row">Closed and open models</th><td>Whatever you wire up.</td><td class="c-us">Yes. Any OpenAI-compatible model, closed or open.</td></tr>
-            <tr><th scope="row">Pricing</th><td>Engineer time, every week.</td><td class="c-us">From $49.99 a month. No cut of your savings.</td></tr>
+            <tr><th scope="row">Pricing</th><td>Engineer time, every week.</td><td class="c-us">Free, with the code on GitHub. Enterprise is a share of the savings it verifies.</td></tr>
           </tbody>
         </table>
       </div>
@@ -393,15 +393,14 @@
 <section id="pricing" class="sec sec-price" aria-labelledby="price-h">
   <div class="wrap price-grid">
     <div>
-      <h2 id="price-h" class="h2">One flat fee. No cut of your savings.</h2>
-      <p class="body-l">Starter is $49.99 a month for one app. Team is $99.99 a month for every app you run. Large companies get a custom plan. Every dollar Throttle saves you is yours.</p>
+      <h2 id="price-h" class="h2">Free to start. Pay when it saves.</h2>
+      <p class="body-l">Throttle is free, with the code on GitHub. It tests cheaper models on your real AI jobs, gates your CI, gives a confidence score, watches for drift, checks tool calls, switches a job and falls back. Throttle Enterprise adds distillation, GPU planning, verified savings, an on-prem trust kit and a dashboard. It is priced as a share of the savings it verifies.</p>
       <a class="tlink" href="/pricing">See the plans <i aria-hidden="true">&rarr;</i></a>
     </div>
     <figure class="stub" aria-label="Throttle plans">
-      <div class="stub-row"><span class="stub-k">Starter</span><span class="stub-v">$49.99 / month</span></div>
-      <div class="stub-row"><span class="stub-k">Team</span><span class="stub-v">$99.99 / month</span></div>
-      <div class="stub-row"><span class="stub-k">Large companies</span><span class="stub-v">Custom</span></div>
-      <div class="stub-row"><span class="stub-k">Cut of your savings</span><span class="stub-v gold">None</span></div>
+      <div class="stub-row"><span class="stub-k">Throttle</span><span class="stub-v">Free</span></div>
+      <div class="stub-row"><span class="stub-k">Code</span><span class="stub-v">On GitHub</span></div>
+      <div class="stub-row"><span class="stub-k">Enterprise</span><span class="stub-v gold">Share of verified savings</span></div>
     </figure>
   </div>
 </section>
@@ -449,9 +448,8 @@
     <form class="start" action="/api/assessment" method="post" data-assessment>
       <fieldset class="plans-pick">
         <legend class="sr">Plan</legend>
-        <label class="pp"><input type="radio" name="plan" value="starter" checked><span class="pp-b"><span class="pp-n mono">Starter</span><span class="pp-p">$49.99<small>/mo</small></span><span class="pp-d">One app</span></span></label>
-        <label class="pp"><input type="radio" name="plan" value="team"><span class="pp-b"><span class="pp-n mono">Team</span><span class="pp-p">$99.99<small>/mo</small></span><span class="pp-d">Every app you run</span></span></label>
-        <label class="pp"><input type="radio" name="plan" value="custom"><span class="pp-b"><span class="pp-n mono">Custom</span><span class="pp-p">Let&rsquo;s talk</span><span class="pp-d">Large companies</span></span></label>
+        <label class="pp"><input type="radio" name="plan" value="free" checked><span class="pp-b"><span class="pp-n mono">Free</span><span class="pp-p">$0</span><span class="pp-d">Code on GitHub</span></span></label>
+        <label class="pp"><input type="radio" name="plan" value="enterprise"><span class="pp-b"><span class="pp-n mono">Enterprise</span><span class="pp-p">Let&rsquo;s talk</span><span class="pp-d">Share of verified savings</span></span></label>
       </fieldset>
       <div class="start-row">
         <label class="start-email"><span class="sr">Work email</span>
@@ -479,7 +477,7 @@
       <details><summary>Where does my model run?</summary><p>In your own cloud, on GPUs you control. Your prompts and answers never come to us, and Throttle never stores your API keys.</p></details>
       <details><summary>What if my model gets something wrong?</summary><p>If your model errors, times out or sends a broken answer (cut off, empty, bad JSON or a bad tool call), that request goes to OpenAI or Anthropic automatically, so your users still get an answer. The miss is saved as a lesson. Training your model on lessons is <span class="soon">coming</span></p></details>
       <details><summary>Do I have to approve every move?</summary><p>Yes. A job moves only after it passes its tests and you approve it. You can pin any job to the API or undo a move, and every decision is logged. Letting passing jobs move on their own is <span class="soon">coming</span></p></details>
-      <details><summary>What does it cost?</summary><p>Starter is $49.99 a month for one app. Team is $99.99 a month for all your apps. Large companies get a custom plan. No cut of your savings. <a href="/pricing">See the plans</a>.</p></details>
+      <details><summary>What does it cost?</summary><p>Throttle is free, with the code on GitHub. Throttle Enterprise is priced as a share of the savings it verifies. <a href="/pricing">See the plans</a>.</p></details>
       <details><summary>Which models does it test?</summary><p>Any model behind an OpenAI-compatible endpoint, closed or open: a hosted API model with your key, or an open model you serve with vLLM, SGLang, Ollama or LMDeploy. Every one runs the same tests on the same requests your app sent to OpenAI or Anthropic. The savings math is built for models you own; for cheaper API models it is <span class="soon">coming</span></p></details>
       <details><summary>I already use a gateway or an eval tool. Do I still need this?</summary><p>Keep them. A gateway carries your requests and an eval tool runs the tests you write. Throttle answers a different question: which model should do each job this week, on your traffic, and it moves the job when the answer changes. <a href="#compare">See how it compares</a>.</p></details>
       <details><summary>Is Throttle running at real companies yet?</summary><p>We are setting up our first teams now. Every number on this page comes from our own runs on rented GPUs and our own machines, with the raw data on <a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">GitHub</a>.</p></details>
@@ -496,7 +494,7 @@
     <div class="wrap close-in">
       <h2 id="close-h" class="close-h">Bring your AI <em>home.</em></h2>
       <div class="close-act">
-        <p class="body-l">From $49.99 a month. Nothing moves until it passes its tests on your traffic and you approve it.</p>
+        <p class="body-l">Free to start. Nothing moves until it passes its tests on your traffic and you approve it.</p>
         <a class="cta cta-lg" id="closeCta" href="#start">Start now <i aria-hidden="true">&rarr;</i></a>
         <ul class="fine-list mono">
           <li>Your data stays in your cloud</li>
@@ -549,7 +547,7 @@
 <!--/foot-->
 
 <script src="/assets/js/field.js?v=89dc8645" defer></script>
-<script src="/assets/js/light.js?v=3a5460b9" defer></script>
+<script src="/assets/js/light.js?v=e2d8d789" defer></script>
 <script src="/assets/js/story.js?v=4e2eb55c" defer></script>
 </body>
 </html>
