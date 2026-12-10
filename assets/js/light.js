@@ -187,7 +187,7 @@
         "\nCompany: " + (v.company || "not given") + "\nMonthly AI API spend: " + spendTxt + "\n";
       return "mailto:" + TO + "?subject=" + encodeURIComponent("Start with Throttle") + "&body=" + encodeURIComponent(body);
     };
-    var wanted = /[?&]plan=(starter|team|custom)\b/.exec(location.search);
+    var wanted = /[?&]plan=(free|enterprise)\b/.exec(location.search);
     if (wanted) { var r = $('input[name="plan"][value="' + wanted[1] + '"]', form); if (r) r.checked = true; }
     var back = /[?&]assessment=(sent|error)/.exec(location.search);
     if (back) say(back[1] === "sent" ? "Thanks. We got it and will email you soon." : 'That did not go through. Please write to <a href="mailto:' + TO + '">' + TO + "</a>.", back[1] === "sent");

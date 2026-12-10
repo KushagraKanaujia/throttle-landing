@@ -15,9 +15,8 @@ const SPEND = {
   '100k+': '$100k+ a month',
 };
 const PLANS = {
-  'starter': 'Starter, $49.99 a month',
-  'team': 'Team, $99.99 a month',
-  'custom': 'Custom (large company)',
+  'free': 'Free (throttle-pro)',
+  'enterprise': 'Enterprise, share of verified savings',
 };
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 const WINDOW_MS = 10 * 60 * 1000;
