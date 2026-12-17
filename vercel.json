@@ -79,22 +79,22 @@
   "redirects": [
     {
       "source": "/pilot",
-      "destination": "/#free-look",
+      "destination": "/#start",
       "statusCode": 302
     },
     {
       "source": "/upgrade",
-      "destination": "/#free-look",
+      "destination": "/#start",
       "statusCode": 302
     },
     {
       "source": "/audit/book",
-      "destination": "/#free-look",
+      "destination": "/#start",
       "statusCode": 302
     },
     {
       "source": "/audit",
-      "destination": "/#free-look",
+      "destination": "/#start",
       "statusCode": 301
     }
   ]

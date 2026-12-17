@@ -15,8 +15,9 @@ const SPEND = {
   '100k+': '$100k+ a month',
 };
 const PLANS = {
-  'free': 'Free (throttle-pro)',
-  'enterprise': 'Enterprise, share of verified savings',
+  'switch': 'Switch Test, $1,000 one time',
+  'watch': 'Keep Watch, 20% of verified savings',
+  'enterprise': 'Enterprise, let\'s talk',
 };
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 const WINDOW_MS = 10 * 60 * 1000;

@@ -95,7 +95,15 @@ async function fresh(body, opts) { handler._resetRateLimit(); return call(body, 
   assert.deepStrictEqual(p.to, ['kush@throttle-pro.com']); assert.strictEqual(p.reply_to, 'cto@acme.com');
   assert.strictEqual(p.subject, 'Enterprise request: Acme Inc');
   assert.ok(p.text.includes('$20k to $100k a month'));
-  assert.ok(p.text.includes('Plan: Enterprise, share of verified savings'));
+  assert.ok(p.text.includes("Plan: Enterprise, let's talk"));
+
+  // 3a. the new plans are accepted and named in the subject; the retired free plan is refused
+  for (const [plan, subject] of [['switch', 'Switch Test request: Acme'], ['watch', 'Keep Watch request: Acme']]) {
+    sent = []; r = await fresh({ email: 'cto@acme.com', company: 'Acme', plan });
+    assert.strictEqual(r.statusCode, 200, plan); assert.strictEqual(JSON.parse(sent[0].init.body).subject, subject);
+  }
+  r = await fresh({ email: 'cto@acme.com', plan: 'free' }); assert.strictEqual(r.statusCode, 400); assert.strictEqual(r.json().error, 'Unknown plan.');
+  sent = [];
 
   // 3b. Vercel pre-parsed body works too
   r = await call({ email: 'x@y.io' }, { preparsed: true }); assert.strictEqual(r.statusCode, 200);
