@@ -5,53 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>vLLM cost per token: measure it, flag by flag · Throttle</title>
 <meta name="description" content="Measure vLLM cost per million tokens on your own GPU, then test max-num-seqs, tensor parallel size and FP8 one at a time. Real results from AMD MI300X and NVIDIA A100 runs.">
-<meta name="author" content="Kushagra Kanaujia">
-<meta name="theme-color" content="#070D22">
+<meta name="author" content="Throttle">
+<meta name="theme-color" content="#F2EDEC">
 <link rel="canonical" href="https://www.throttle-pro.com/guides/vllm-cost-per-token">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Throttle">
 <meta property="og:title" content="vLLM cost per token: measure it, flag by flag · Throttle">
 <meta property="og:description" content="Measure vLLM cost per million tokens on your own GPU, then test max-num-seqs, tensor parallel size and FP8 one at a time. Real results from AMD MI300X and NVIDIA A100 runs.">
 <meta property="og:url" content="https://www.throttle-pro.com/guides/vllm-cost-per-token">
-<meta property="og:image" content="https://www.throttle-pro.com/assets/media/index-og.png">
+<meta property="og:image" content="https://www.throttle-pro.com/assets/og.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="900">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="vLLM cost per token: measure it, flag by flag · Throttle">
 <meta name="twitter:description" content="Measure vLLM cost per million tokens on your own GPU, then test max-num-seqs, tensor parallel size and FP8 one at a time. Real results from AMD MI300X and NVIDIA A100 runs.">
-<meta name="twitter:image" content="https://www.throttle-pro.com/assets/media/index-og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "vLLM cost per token: measure it, then change one flag at a time", "description": "Measure vLLM cost per million tokens on your own GPU, then test max-num-seqs, tensor parallel size and FP8 one at a time. Real results from AMD MI300X and NVIDIA A100 runs.", "datePublished": "2026-10-03", "dateModified": "2026-10-03", "mainEntityOfPage": "https://www.throttle-pro.com/guides/vllm-cost-per-token", "image": "https://www.throttle-pro.com/assets/media/index-og.png", "wordCount": 610, "keywords": "vllm cost per token, vllm cost per million tokens, vllm max_num_seqs cost", "author": {"@type": "Person", "name": "Kushagra Kanaujia", "url": "https://github.com/KushagraKanaujia"}, "publisher": {"@type": "Organization", "name": "Throttle", "url": "https://www.throttle-pro.com/", "logo": {"@type": "ImageObject", "url": "https://www.throttle-pro.com/assets/favicon.svg"}}}</script>
+<meta name="twitter:image" content="https://www.throttle-pro.com/assets/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "vLLM cost per token: measure it, then change one flag at a time", "description": "Measure vLLM cost per million tokens on your own GPU, then test max-num-seqs, tensor parallel size and FP8 one at a time. Real results from AMD MI300X and NVIDIA A100 runs.", "datePublished": "2026-10-03", "dateModified": "2026-10-03", "mainEntityOfPage": "https://www.throttle-pro.com/guides/vllm-cost-per-token", "image": "https://www.throttle-pro.com/assets/og.jpg", "wordCount": 610, "keywords": "vllm cost per token, vllm cost per million tokens, vllm max_num_seqs cost", "author": {"@type": "Organization", "name": "Throttle", "url": "https://www.throttle-pro.com/"}, "publisher": {"@type": "Organization", "name": "Throttle", "url": "https://www.throttle-pro.com/", "logo": {"@type": "ImageObject", "url": "https://www.throttle-pro.com/assets/favicon.svg"}}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I measure vLLM cost per million tokens?", "acceptedAnswer": {"@type": "Answer", "text": "Run vLLM, then point throttle check at its OpenAI-compatible endpoint with your GPU's hourly price. It sends a fixed workload, measures aggregate output tokens per second, and reports $ per million tokens with a 95% confidence interval."}}, {"@type": "Question", "name": "Which vLLM flags affect cost per token the most?", "acceptedAnswer": {"@type": "Answer", "text": "Batching limits (max-num-seqs, max-num-batched-tokens), tensor parallel size and quantization had the largest effects in our runs, from −68.6% to +208%."}}, {"@type": "Question", "name": "Does a higher max-num-seqs always reduce cost?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. It lets vLLM batch more requests, which helps under load, but the effect depends on your concurrency and memory. Measure it."}}, {"@type": "Question", "name": "Is the vLLM default config the cheapest?", "acceptedAnswer": {"@type": "Answer", "text": "Often close, not guaranteed. In our MI300X run, lowering max-num-seqs from the default to 8 tripled cost per token at 32 concurrent requests."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Guides", "item": "https://www.throttle-pro.com/guides"}, {"@type": "ListItem", "position": 2, "name": "vLLM cost per token: measure it, then change one flag at a time", "item": "https://www.throttle-pro.com/guides/vllm-cost-per-token"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,200..600,0..100;1,9..144,200..600,0..100&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/light.css?v=473102c1">
-<link rel="stylesheet" href="/assets/css/read.css?v=b798c527">
+<link rel="preload" href="/assets/fonts/archivo-wide-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=beb0acc0">
 <script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")</script>
 </head>
 <body>
 <!--nav-->
 <a class="skip" href="#main">Skip to content</a>
-<header class="nav" id="nav" data-nav>
-  <a class="logo" href="/" aria-label="Throttle home"><img class="lg-d" src="/assets/brand/wordmark-dark.svg" alt="Throttle" width="118" height="28"><img class="lg-l" src="/assets/brand/wordmark-light.svg" alt="" width="118" height="28"></a>
-  <nav class="links" aria-label="Main">
-    <a href="/#how">How it works</a>
-    <a href="/pricing">Pricing</a>
-    <a href="/blog">Blog</a>
-    <a href="/guides">Guides</a>
-    <a href="/cost-index">Cost Index</a>
-  </nav>
-  <div class="nav-r">
-    <a class="cta cta-sm" href="/#start">Start now <i aria-hidden="true">&rarr;</i></a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="sheet" data-menu><span class="sr">Menu</span><i aria-hidden="true"></i></button>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/" aria-label="Throttle home"><img class="l-b" src="/assets/brand/logo-small-black.svg" alt="" width="153" height="24"><img class="l-w" src="/assets/brand/logo-small-white.svg" alt="" width="153" height="24"></a>
+    <nav class="links" aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/blog">Blog</a>
+      <a href="/guides">Guides</a>
+      <a href="/cost-index">Cost Index</a>
+    </nav>
+    <a class="btn btn-s" href="/#start">Start now</a>
+    <button class="menu-btn" type="button" popovertarget="menu">Menu</button>
   </div>
 </header>
-<div class="sheet" id="sheet" hidden>
+<div class="menu black" id="menu" popover>
+  <div class="menu-top"><img src="/assets/brand/logo-small-white.svg" alt="Throttle" width="153" height="24"><button class="menu-btn" type="button" popovertarget="menu" popovertargetaction="hide">Close</button></div>
   <nav aria-label="Menu">
     <a href="/#how">How it works</a>
     <a href="/pricing">Pricing</a>
@@ -59,7 +58,7 @@
     <a href="/guides">Guides</a>
     <a href="/cost-index">Cost Index</a>
   </nav>
-  <a class="cta" href="/#start">Start now <i aria-hidden="true">&rarr;</i></a>
+  <a class="btn btn-white" href="/#start">Start now</a>
 </div>
 <!--/nav-->
 
@@ -67,13 +66,13 @@
 <article class="art">
   <header class="art-head">
     <div class="wrap art-head-in">
-      <p class="crumbs mono"><a href="/guides">Guides</a><span aria-hidden="true">/</span><span>Guide</span></p>
+      <p class="crumbs"><a href="/guides">Guides</a><span aria-hidden="true">/</span><span>Guide</span></p>
       <h1>vLLM cost per token: measure it, then change one flag at a time</h1>
       <p class="lede">vLLM gives you dozens of flags. Each one moves your cost per token, sometimes by 3×. Measure first, change one thing, measure again.</p>
-      <p class="byline"><span class="by-a"><img src="/assets/brand/icon-dark.svg" alt="" width="28" height="28"><span><b>Kushagra Kanaujia</b><span>Founder, Throttle</span></span></span><span class="by-m mono"><time datetime="2026-10-03">Oct 3, 2026</time><span>3 min read</span></span></p>
+      <p class="byline"><span class="by-a"><img src="/assets/brand/symbol-small-black.svg" alt="" width="26" height="26"><span>The founder, Throttle</span></span><span class="by-m"><time datetime="2026-10-03">Oct 3, 2026</time><span>3 min read</span></span></p>
     </div>
   </header>
-  <div class="art-body" data-light>
+  <div class="art-body">
     <div class="prose">
 <h2 id="baseline">Step 1: a baseline with vLLM defaults</h2>
 <p>Start vLLM the way you run it in production and leave everything else at its defaults:</p>
@@ -129,18 +128,18 @@ throttle check --url http://localhost:8000 \
 </article>
 
 <!--read-cta-->
-<section class="read-cta" aria-labelledby="rc-h">
+<section class="read-cta ember" aria-labelledby="rc-h">
   <div class="wrap rc-in">
     <div class="rc-main">
-      <h2 id="rc-h" class="h2">Stop renting your <em>AI.</em></h2>
-      <p class="body-l">Throttle tests every AI job in your app against other models, closed or open, on your own traffic. When one does the job as well for less, the job moves. If it errors or gives a broken answer, the request falls back.</p>
-      <div class="hero-actions">
-        <a class="cta" href="/#start">Start now <i aria-hidden="true">&rarr;</i></a>
-        <a class="ghost" href="/#how">How it works</a>
+      <h2 id="rc-h" class="h2">Switch AI models without breaking things.</h2>
+      <p class="lede">Throttle tests a cheaper model on your real requests. If it holds up, you switch. If not, nothing moves.</p>
+      <div class="act">
+        <a class="btn btn-white" href="/#start">Start now</a>
+        <a class="txt" href="/#how">How it works</a>
       </div>
     </div>
     <div class="rc-cli">
-      <p class="mono rc-k">Try it on your laptop</p>
+      <p class="rc-k">Try it on your laptop</p>
       <button class="copy" type="button" data-copy="pip install throttle-pro" aria-label="Copy the install command: pip install throttle-pro"><span class="copy-p" aria-hidden="true">$</span><code>pip install throttle-pro</code><span class="copy-state" aria-live="polite">copy</span></button>
       <p class="rc-fine">Open source (MIT). Then run <code>throttle demo</code> to watch the whole loop offline: no API key, no GPU, no network.</p>
     </div>
@@ -150,37 +149,35 @@ throttle check --url http://localhost:8000 \
 
 <section class="sec-more" aria-label="Related guides">
   <div class="wrap">
-    <h2 class="mono more-h">Related guides</h2>
+    <h2 class="h3">Related guides</h2>
   <ol class="entries">
     <li><a class="entry" href="/guides/llm-cost-per-million-tokens">
-      <span class="e-k mono">Calculator</span>
+      <span class="e-k">Calculator</span>
       <h3 class="e-t">LLM cost per million tokens: the formula, a calculator, and real numbers</h3>
       <span class="e-d">How to calculate LLM inference cost per million tokens from your GPU price and throughput, with a calculator, a worked example from a real AMD MI300X run, and the pitfalls that make the number wrong.</span>
-      <span class="e-m mono"><i aria-hidden="true">&rarr;</i></span>
-    </a></li>
+          </a></li>
     <li><a class="entry" href="/guides/tensor-parallel-cost">
-      <span class="e-k mono">Case study</span>
+      <span class="e-k">Case study</span>
       <h3 class="e-t">Tensor parallel size and cost: one GPU vs two for a 72B model</h3>
       <span class="e-d">Does tensor_parallel_size 2 make tokens cheaper? A measured 1:1 on AMD MI300X: Qwen2.5-72B cost $1.67 per million tokens on one GPU and $2.14 on two, 1.56× faster but 28% more per token.</span>
-      <span class="e-m mono"><i aria-hidden="true">&rarr;</i></span>
-    </a></li>
+          </a></li>
   </ol>
   </div>
 </section>
 </main>
 
 <!--foot-->
-<footer class="foot">
+<footer class="foot black">
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="logo" href="/" aria-label="Throttle home"><img src="/assets/brand/wordmark-dark.svg" alt="Throttle" width="118" height="28" loading="lazy"></a>
-        <p class="foot-line">Stop renting your AI.</p>
+        <a class="logo" href="/" aria-label="Throttle home"><img src="/assets/brand/logo-white.svg" alt="" width="220" height="34" loading="lazy"></a>
+        <p class="foot-line">Switch AI models without breaking things.</p>
       </div>
       <nav class="foot-cols" aria-label="Footer">
         <div><h2>Product</h2><ul>
           <li><a href="/#how">How it works</a></li>
-          <li><a href="/#compare">Why Throttle</a></li>
+          <li><a href="/compare">Why Throttle</a></li>
           <li><a href="/pricing">Pricing</a></li>
           <li><a href="/#start">Start now</a></li>
         </ul></div>
@@ -198,7 +195,7 @@ throttle check --url http://localhost:8000 \
       </nav>
     </div>
     <div class="foot-b">
-      <span>&copy; 2026 Throttle &middot; Open source, MIT</span>
+      <span>&copy; 2026 Throttle. Open source, MIT</span>
       <div class="badges">
         <a href="https://www.producthunt.com/products/throttle-3?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-throttle-4" target="_blank" rel="noopener noreferrer"><img alt="Throttle on Product Hunt" width="157" height="34" loading="lazy" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1260050&amp;theme=dark&amp;t=1790246355863"></a>
         <a href="https://fazier.com/launches/www.throttle-pro.com" target="_blank" rel="noopener noreferrer"><img alt="Throttle on Fazier" width="79" height="34" loading="lazy" src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&amp;theme=dark"></a>
@@ -209,6 +206,7 @@ throttle check --url http://localhost:8000 \
 </footer>
 <!--/foot-->
 
-<script src="/assets/js/light.js?v=e18cc69b" defer></script>
+<script src="/assets/js/ember.js?v=f34b1dcd" defer></script>
+<script src="/assets/js/site.js?v=b716fc61" defer></script>
 </body>
 </html>

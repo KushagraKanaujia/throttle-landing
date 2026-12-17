@@ -17,7 +17,7 @@
     out.innerHTML = tps > 0
       ? "<span class=\"calc-big\">" + money(perM) + "</span> per million output tokens" +
         "<span class=\"calc-sub\">" + money(hourly) + "/hr for " + gpus + " GPU" + (gpus > 1 ? "s" : "") +
-        (monthly > 0 ? " · " + money(perM * monthly / 1e6) + " per month at " + (monthly / 1e6).toLocaleString() + "M output tokens, if the GPU is busy all the time" : "") + "</span>"
+        (monthly > 0 ? ". " + money(perM * monthly / 1e6) + " per month at " + (monthly / 1e6).toLocaleString() + "M output tokens, if the GPU is busy all the time" : "") + "</span>"
       : "Enter output tokens per second to see the cost.";
   }
   form.addEventListener("input", update);
