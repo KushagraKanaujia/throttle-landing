@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PART = ROOT / "scripts/partials"
 PAGES = ["index.html", "compare.html", "pricing.html", "cost-index.html", "security.html", "privacy.html"] + sorted(
     str(p.relative_to(ROOT)) for d in ("blog", "guides") for p in (ROOT / d).glob("*.html"))
-ASSETS = ["assets/css/site.css", "assets/js/ember.js", "assets/js/site.js", "assets/js/calc.js", "assets/js/cost-index.js"]
+ASSETS = ["assets/css/site.css", "assets/css/home.css", "assets/js/ember.js", "assets/js/site.js", "assets/js/home.js", "assets/js/calc.js", "assets/js/cost-index.js"]
 
 
 def faq_ld(page):
