@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Throttle compared with gateways, routers and eval tools</title>
+<meta name="description" content="How Throttle compares with API gateways, smart routers, eval tools, fine-tuning platforms and building it yourself, with real test runs and sources.">
+<meta name="theme-color" content="#F2EDEC">
+<link rel="canonical" href="https://www.throttle-pro.com/compare">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Throttle">
+<meta property="og:title" content="Throttle compared with gateways, routers and eval tools">
+<meta property="og:description" content="How Throttle compares with API gateways, smart routers, eval tools, fine-tuning platforms and building it yourself, with real test runs and sources.">
+<meta property="og:url" content="https://www.throttle-pro.com/compare">
+<meta property="og:image" content="https://www.throttle-pro.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Throttle logo in white on a red gradient.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Throttle compared with gateways, routers and eval tools">
+<meta name="twitter:description" content="How Throttle compares with API gateways, smart routers, eval tools, fine-tuning platforms and building it yourself, with real test runs and sources.">
+<meta name="twitter:image" content="https://www.throttle-pro.com/assets/og.jpg">
+<!--faq-ld-->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "I already use a gateway or an eval tool. Do I still need this?", "acceptedAnswer": {"@type": "Answer", "text": "Keep them. A gateway carries your requests and an eval tool runs the tests you write. Throttle answers a different question: which model should do each job this week, on your traffic, and it moves the job when the answer changes. See how it compares."}}, {"@type": "Question", "name": "Is it open source?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Throttle code is on GitHub under the MIT license."}}]}</script>
+<!--/faq-ld-->
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-wide-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=beb0acc0">
+<script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")</script>
+</head>
+<body>
+<!--nav-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/" aria-label="Throttle home"><img class="l-b" src="/assets/brand/logo-small-black.svg" alt="" width="153" height="24"><img class="l-w" src="/assets/brand/logo-small-white.svg" alt="" width="153" height="24"></a>
+    <nav class="links" aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/blog">Blog</a>
+      <a href="/guides">Guides</a>
+      <a href="/cost-index">Cost Index</a>
+    </nav>
+    <a class="btn btn-s" href="/#start">Start now</a>
+    <button class="menu-btn" type="button" popovertarget="menu">Menu</button>
+  </div>
+</header>
+<div class="menu black" id="menu" popover>
+  <div class="menu-top"><img src="/assets/brand/logo-small-white.svg" alt="Throttle" width="153" height="24"><button class="menu-btn" type="button" popovertarget="menu" popovertargetaction="hide">Close</button></div>
+  <nav aria-label="Menu">
+    <a href="/#how">How it works</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/blog">Blog</a>
+    <a href="/guides">Guides</a>
+    <a href="/cost-index">Cost Index</a>
+  </nav>
+  <a class="btn btn-white" href="/#start">Start now</a>
+</div>
+<!--/nav-->
+
+<main id="main">
+
+<!-- ============ WHY TEAMS PICK THROTTLE: an honest comparison ============
+     Every competitor fact below was checked on the competitor's own pages on 2026-10-28:
+     LiteLLM   https://github.com/BerriAI/litellm (MIT, 100+ providers), https://docs.litellm.ai/docs/proxy/reliability (fallbacks),
+               https://docs.litellm.ai/docs/auto_router/ (complexity-tier auto router), https://www.litellm.ai/enterprise (custom pricing)
+     Portkey   https://portkey.ai/docs/product/ai-gateway/fallbacks, https://portkey.ai/docs/product/ai-gateway/conditional-routing,
+               https://portkey.ai/docs/guides/getting-started/a-b-test-prompts-and-models (live A/B), https://portkey.ai/pricing ($49/mo Production plan, 100k recorded logs; re-checked 10/28),
+               https://github.com/Portkey-AI/gateway (MIT gateway, self-host)
+     OpenRouter https://openrouter.ai/docs/guides/routing/model-fallbacks, https://openrouter.ai/docs/guides/routing/auto-model-selection,
+               https://openrouter.ai/pricing (Standard plan platform fee "5.5%", applied to credit purchases; re-checked 10/28)
+     Not Diamond https://www.notdiamond.ai/ ("train a custom router on your evaluation data"), https://www.notdiamond.ai/pricing (per million tokens routed)
+     Martian   https://docs.withmartian.com/ (model router over many models)
+     promptfoo https://www.promptfoo.dev/docs/intro/ (MIT, local), https://www.promptfoo.dev/docs/integrations/github-action/ (before/after on PRs)
+     Langfuse  https://langfuse.com/docs/evaluation/overview (scores live traces), https://langfuse.com/docs/evaluation/experiments/datasets,
+               https://langfuse.com/pricing, https://langfuse.com/ (MIT, self-host)
+     Together AI https://docs.together.ai/docs/fine-tuning-overview (LoRA/full fine-tuning, download weights), https://www.together.ai/pricing (per training token)
+     Throttle cells match throttle main (2fb17af) on 10/28; anything planned but not built is labelled "coming".
+     Where a group differs inside itself, the cell says "varies" or names who does what. -->
+<section id="compare" class="sec first" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <div class="cmp-side">
+      <div class="split even">
+      <h1 id="cmp-h" class="h1">Why teams pick Throttle.</h1>
+      <p class="lede">Good tools already exist for parts of this. Here is what each one is great at, and the one question none of them answers for you: which model should do each job, this week, on your traffic.</p>
+      </div>
+      <div class="cmp-tabs" role="tablist" aria-label="Compare Throttle with">
+        <button role="tab" id="ct-gw" aria-controls="cp-gw" aria-selected="true" type="button">API gateways<small>LiteLLM, Portkey, OpenRouter</small></button>
+        <button role="tab" id="ct-rt" aria-controls="cp-rt" aria-selected="false" tabindex="-1" type="button">Smart routers<small>Not Diamond, Martian</small></button>
+        <button role="tab" id="ct-ev" aria-controls="cp-ev" aria-selected="false" tabindex="-1" type="button">Eval tools<small>promptfoo, Langfuse</small></button>
+        <button role="tab" id="ct-ft" aria-controls="cp-ft" aria-selected="false" tabindex="-1" type="button">Fine-tuning platforms<small>Together AI and others</small></button>
+        <button role="tab" id="ct-diy" aria-controls="cp-diy" aria-selected="false" tabindex="-1" type="button">Build it yourself<small>A gateway, a test suite, a script</small></button>
+      </div>
+    </div>
+
+    <div class="cmp-panels">
+      <div class="cmp-panel" role="tabpanel" id="cp-gw" aria-labelledby="ct-gw" tabindex="0">
+        <h3 class="cp-h">API gateways <small>LiteLLM, Portkey, OpenRouter</small></h3>
+        <p class="cp-good"><b>Great at:</b> One API for hundreds of models, with retries and fallback. LiteLLM is a great free gateway you can run yourself.</p>
+        <table class="cmp">
+          <thead><tr><th scope="col"><span class="sr">What matters</span></th><th scope="col">Gateways</th><th scope="col" class="c-us">Throttle</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tests each AI job on your traffic before moving it</th><td data-who="Gateways">Not their job. You pick the model. Portkey can A/B test live traffic.</td><td class="c-us" data-who="Throttle">Yes. Every job, before anything moves.</td></tr>
+            <tr><th scope="row">Catches prompt and code changes in pull requests</th><td data-who="Gateways">No.</td><td class="c-us" data-who="Throttle">Yes. Flags every new or changed AI job in the pull request. A moved job whose prompt changed goes back to testing.</td></tr>
+            <tr><th scope="row">Falls back automatically</th><td data-who="Gateways">Yes. This is what they do best.</td><td class="c-us" data-who="Throttle">Yes, on errors and broken answers. Every fallback is logged.</td></tr>
+            <tr><th scope="row">Learns from misses, trains a model you own</th><td data-who="Gateways">No.</td><td class="c-us" data-who="Throttle">Saves every miss as a lesson for your model. Training on them is <span class="soon">coming</span>.</td></tr>
+            <tr><th scope="row">Runs in your cloud</th><td data-who="Gateways">Varies. LiteLLM and Portkey&rsquo;s gateway can. OpenRouter is hosted.</td><td class="c-us" data-who="Throttle">Yes. Prompts and answers never reach us.</td></tr>
+            <tr><th scope="row">Closed and open models</th><td data-who="Gateways">Yes, hundreds.</td><td class="c-us" data-who="Throttle">Yes. Any OpenAI-compatible model, closed or open.</td></tr>
+            <tr><th scope="row">Pricing</th><td data-who="Gateways">Free and open source (LiteLLM), per-log plans (Portkey, from $49/mo), or a 5.5% fee on credits (OpenRouter&rsquo;s standard plan).</td><td class="c-us" data-who="Throttle">Free to start. Enterprise: a share of verified savings.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cmp-panel" role="tabpanel" id="cp-rt" aria-labelledby="ct-rt" tabindex="0">
+        <h3 class="cp-h">Smart routers <small>Not Diamond, Martian</small></h3>
+        <p class="cp-good"><b>Great at:</b> Picking a model for each request across many models, without you writing the rules.</p>
+        <table class="cmp">
+          <thead><tr><th scope="col"><span class="sr">What matters</span></th><th scope="col">Smart routers</th><th scope="col" class="c-us">Throttle</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tests each AI job on your traffic before moving it</th><td data-who="Smart routers">A trained router guesses per request. Not Diamond can train it on your eval data.</td><td class="c-us" data-who="Throttle">Yes. Proof per job first, so there is nothing to guess.</td></tr>
+            <tr><th scope="row">Catches prompt and code changes in pull requests</th><td data-who="Smart routers">Not that we could find.</td><td class="c-us" data-who="Throttle">Yes. Flags every new or changed AI job in the pull request. A moved job whose prompt changed goes back to testing.</td></tr>
+            <tr><th scope="row">Falls back automatically</th><td data-who="Smart routers">Varies.</td><td class="c-us" data-who="Throttle">Yes, on errors and broken answers. Every fallback is logged.</td></tr>
+            <tr><th scope="row">Learns from misses, trains a model you own</th><td data-who="Smart routers">The router learns. The models stay someone else&rsquo;s.</td><td class="c-us" data-who="Throttle">Saves every miss as a lesson for your model. Training on them is <span class="soon">coming</span>.</td></tr>
+            <tr><th scope="row">Runs in your cloud</th><td data-who="Smart routers">Varies. Not Diamond offers a private deployment on its enterprise plan.</td><td class="c-us" data-who="Throttle">Yes. Prompts and answers never reach us.</td></tr>
+            <tr><th scope="row">Closed and open models</th><td data-who="Smart routers">Yes.</td><td class="c-us" data-who="Throttle">Yes. Any OpenAI-compatible model, closed or open.</td></tr>
+            <tr><th scope="row">Pricing</th><td data-who="Smart routers">Per token routed (Not Diamond).</td><td class="c-us" data-who="Throttle">Free to start. Enterprise: a share of verified savings.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cmp-panel" role="tabpanel" id="cp-ev" aria-labelledby="ct-ev" tabindex="0">
+        <h3 class="cp-h">Eval tools <small>promptfoo, Langfuse</small></h3>
+        <p class="cp-good"><b>Great at:</b> Writing tests for prompts and models, and tracing what your app does. Both are open source and excellent.</p>
+        <table class="cmp">
+          <thead><tr><th scope="col"><span class="sr">What matters</span></th><th scope="col">Eval tools</th><th scope="col" class="c-us">Throttle</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tests each AI job on your traffic before moving it</th><td data-who="Eval tools">Yes, on tests you write. Langfuse can also score live traces. Moving the traffic is still up to you.</td><td class="c-us" data-who="Throttle">Yes, and once a job passes, it moves with your approval.</td></tr>
+            <tr><th scope="row">Catches prompt and code changes in pull requests</th><td data-who="Eval tools">Yes, with a GitHub Action you set up.</td><td class="c-us" data-who="Throttle">Yes. Finds new and changed AI jobs in the pull request, with no tests to write.</td></tr>
+            <tr><th scope="row">Falls back automatically</th><td data-who="Eval tools">No. They don&rsquo;t sit in the request path.</td><td class="c-us" data-who="Throttle">Yes, on errors and broken answers. Every fallback is logged.</td></tr>
+            <tr><th scope="row">Learns from misses, trains a model you own</th><td data-who="Eval tools">Langfuse can turn bad traces into test sets. No training.</td><td class="c-us" data-who="Throttle">Saves every miss as a lesson for your model. Training on them is <span class="soon">coming</span>.</td></tr>
+            <tr><th scope="row">Runs in your cloud</th><td data-who="Eval tools">Yes. Both can be self-hosted.</td><td class="c-us" data-who="Throttle">Yes. Prompts and answers never reach us.</td></tr>
+            <tr><th scope="row">Closed and open models</th><td data-who="Eval tools">Yes.</td><td class="c-us" data-who="Throttle">Yes. Any OpenAI-compatible model, closed or open.</td></tr>
+            <tr><th scope="row">Pricing</th><td data-who="Eval tools">Free and open source, with paid cloud and enterprise plans.</td><td class="c-us" data-who="Throttle">Free to start. Enterprise: a share of verified savings.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cmp-panel" role="tabpanel" id="cp-ft" aria-labelledby="ct-ft" tabindex="0">
+        <h3 class="cp-h">Fine-tuning platforms <small>Together AI and others</small></h3>
+        <p class="cp-good"><b>Great at:</b> Training an open model on your data when you already know which job to train and have the examples.</p>
+        <table class="cmp">
+          <thead><tr><th scope="col"><span class="sr">What matters</span></th><th scope="col">Fine-tuning</th><th scope="col" class="c-us">Throttle</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tests each AI job on your traffic before moving it</th><td data-who="Fine-tuning">No. You bring the data and decide what to train.</td><td class="c-us" data-who="Throttle">Yes. Finds which jobs are worth it first.</td></tr>
+            <tr><th scope="row">Catches prompt and code changes in pull requests</th><td data-who="Fine-tuning">No.</td><td class="c-us" data-who="Throttle">Yes. Flags every new or changed AI job in the pull request. A moved job whose prompt changed goes back to testing.</td></tr>
+            <tr><th scope="row">Falls back automatically</th><td data-who="Fine-tuning">No.</td><td class="c-us" data-who="Throttle">Yes, on errors and broken answers. Every fallback is logged.</td></tr>
+            <tr><th scope="row">Learns from misses, trains a model you own</th><td data-who="Fine-tuning">Yes. Together AI lets you download the weights. Each run is a project you start.</td><td class="c-us" data-who="Throttle">Saves every miss as a lesson, with no project to start. Training on them is <span class="soon">coming</span>.</td></tr>
+            <tr><th scope="row">Runs in your cloud</th><td data-who="Fine-tuning">Training and hosting run on their cloud.</td><td class="c-us" data-who="Throttle">Yes. Prompts and answers never reach us.</td></tr>
+            <tr><th scope="row">Closed and open models</th><td data-who="Fine-tuning">Open models.</td><td class="c-us" data-who="Throttle">Yes. Any OpenAI-compatible model, closed or open.</td></tr>
+            <tr><th scope="row">Pricing</th><td data-who="Fine-tuning">Per training token, plus hosting.</td><td class="c-us" data-who="Throttle">Free to start. Enterprise: a share of verified savings.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cmp-panel" role="tabpanel" id="cp-diy" aria-labelledby="ct-diy" tabindex="0">
+        <h3 class="cp-h">Build it yourself <small>A gateway, a test suite, a script</small></h3>
+        <p class="cp-good"><b>Great at:</b> Full control. Plenty of strong teams do it, and the first version is not hard.</p>
+        <table class="cmp">
+          <thead><tr><th scope="col"><span class="sr">What matters</span></th><th scope="col">Build it</th><th scope="col" class="c-us">Throttle</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Tests each AI job on your traffic before moving it</th><td data-who="Build it">Yes, once. Then again for every new model, prompt and price.</td><td class="c-us" data-who="Throttle">Yes. Keeps every job&rsquo;s tests, and flags each change that needs them run again.</td></tr>
+            <tr><th scope="row">Catches prompt and code changes in pull requests</th><td data-who="Build it">If you wire it into CI and keep it up.</td><td class="c-us" data-who="Throttle">Yes. Flags every new or changed AI job in the pull request. A moved job whose prompt changed goes back to testing.</td></tr>
+            <tr><th scope="row">Falls back automatically</th><td data-who="Build it">Hand-wired. Worth testing often.</td><td class="c-us" data-who="Throttle">Yes, on errors and broken answers. Every fallback is logged.</td></tr>
+            <tr><th scope="row">Learns from misses, trains a model you own</th><td data-who="Build it">A training project per model.</td><td class="c-us" data-who="Throttle">Saves every miss as a lesson for your model. Training on them is <span class="soon">coming</span>.</td></tr>
+            <tr><th scope="row">Runs in your cloud</th><td data-who="Build it">Yes.</td><td class="c-us" data-who="Throttle">Yes. Prompts and answers never reach us.</td></tr>
+            <tr><th scope="row">Closed and open models</th><td data-who="Build it">Whatever you wire up.</td><td class="c-us" data-who="Throttle">Yes. Any OpenAI-compatible model, closed or open.</td></tr>
+            <tr><th scope="row">Pricing</th><td data-who="Build it">Engineer time, every week.</td><td class="c-us" data-who="Throttle">Free to start. Enterprise: a share of verified savings.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="cmp-note">From each company&rsquo;s own site, checked October 2026. Products change. If we got one wrong, <a href="mailto:kush@throttle-pro.com?subject=Comparison%20correction">tell us</a> and we&rsquo;ll fix it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="money" class="sec black" aria-labelledby="money-h">
+  <div class="wrap">
+    <div class="money-top">
+      <h2 id="money-h" class="h2">Cheaper only counts if it still works.</h2>
+      <div>
+        <p class="lede">Most &ldquo;savings&rdquo; are noise, or broken answers that cost less. Throttle checks both before it calls anything a win. These are real runs on rented GPUs, with the raw data on GitHub.</p>
+        <a class="txt" href="https://github.com/KushagraKanaujia/throttle/tree/main/validation/hotaisle-mi300x-20261001" target="_blank" rel="noopener">See the raw data</a>
+      </div>
+    </div>
+    <ol class="runs" aria-label="Three real results">
+      <li class="run black">
+        <p class="run-n">47%</p>
+        <div><h3>Looked cheaper, rejected</h3>
+        <p>vLLM&rsquo;s on-the-fly FP8 made Qwen2.5-72B look 47% cheaper per token. The answers had changed: every one ran to the length limit. The same setting on the 32B model broke one of four test answers into <code>!!!!</code>. Throttle called it OUTPUT CHANGED, not a saving.</p></div>
+      </li>
+      <li class="run red">
+        <p class="run-n">32%</p>
+        <div><h3>Cheaper, verified</h3>
+        <p>A pre-quantized FP8 checkpoint of the same 72B model, against BF16: $1.67 to $1.13 per million tokens, with correct answers.</p></div>
+      </li>
+      <li class="run clay">
+        <p class="run-n">27%</p>
+        <div><h3>Swing with nothing changed</h3>
+        <p>The same untouched server, checked four times, moved 27% one way and 11% the other. Throttle only calls a winner when a change beats that noise. <a href="/blog/i-changed-nothing-27-percent-more-expensive">Read the post</a></p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="verdicts" class="sec white" aria-labelledby="ver-h">
+  <div class="wrap duo">
+    <div class="stack">
+      <h2 id="ver-h" class="h2">What the verdicts look like.</h2>
+      <p class="lede">Every decision is logged, with the tests behind it, in plain words.</p>
+    </div>
+    <figure class="log" aria-labelledby="log-cap">
+      <p class="log-top"><span>Verdicts</span><code>throttle check</code></p>
+      <ol class="log-lines">
+        <li data-s="api"><span class="lm">72B</span><span class="lj">FP8 on the fly</span><span class="lv">output changed</span><span class="lr">looked 47% cheaper, answers changed</span></li>
+        <li data-s="api"><span class="lm">32B</span><span class="lj">FP8 on the fly</span><span class="lv">output changed</span><span class="lr">looked 41% cheaper, one of four answers was &ldquo;!!!!&rdquo;</span></li>
+        <li data-s="own"><span class="lm">72B</span><span class="lj">FP8 checkpoint</span><span class="lv">cheaper</span><span class="lr">$1.67 to $1.13 per 1M tokens, answers correct</span></li>
+        <li data-s="api"><span class="lm">72B</span><span class="lj">2 GPUs, not 1</span><span class="lv">more expensive</span><span class="lr">1.56&times; faster, 28% more per token</span></li>
+        <li data-s="test"><span class="lm">3B</span><span class="lj">nothing changed</span><span class="lv">no winner</span><span class="lr">+27%, then &minus;11%, inside the noise</span></li>
+      </ol>
+      <figcaption id="log-cap">Real runs: AMD MI300X on Hot Aisle, and a MacBook</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ IN THEIR WORDS: real problems, real quotes ============
+     Quotes are exact words, checked against their source on 2026-10-28 (HN via hn.algolia.com/api/v1/items/<id>, GitHub via gh issue view).
+     Stats checked on the primary source the same day. -->
+<section id="problems" class="sec" aria-labelledby="words-h">
+  <div class="wrap">
+    <div class="split even">
+      <h2 id="words-h" class="h2">The problems, in engineers&rsquo; own words.</h2>
+      <p class="lede">We read what teams running AI in production write on Hacker News and GitHub. The same problems kept coming up. Here they are in the words people used, and what Throttle does about each.</p>
+    </div>
+
+    <dl class="stats" aria-label="The numbers behind it">
+      <div class="stat"><dt class="st-n">52%</dt><dd><span>of teams run offline evals on a test set. Just over half.</span><a class="st-src" href="https://www.langchain.com/state-of-agent-engineering" target="_blank" rel="noopener">LangChain, 1,340 teams</a></dd></div>
+      <div class="stat"><dt class="st-n">45%</dt><dd><span>average gross margin on AI products in 2025.</span><a class="st-src" href="https://www.iconiq.com/growth/reports/state-of-ai-2026" target="_blank" rel="noopener">ICONIQ State of AI 2026</a></dd></div>
+      <div class="stat"><dt class="st-n">32%</dt><dd><span>of model pairs in an outside study where the model with the lower list price cost more in real use, by up to 28x. Not the same 32% as our FP8 run above.</span><a class="st-src" href="https://arxiv.org/abs/2603.23971" target="_blank" rel="noopener">Chen, Zaharia, Stoica et al. 2026</a></dd></div>
+      <div class="stat"><dt class="st-n">16%</dt><dd><span>of Sonnet 4 requests hit in the worst hour of a bug that Anthropic&rsquo;s own evals &ldquo;simply didn&rsquo;t capture&rdquo;.</span><a class="st-src" href="https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues" target="_blank" rel="noopener">Anthropic postmortem</a></dd></div>
+    </dl>
+
+    <ol class="words">
+      <li class="word">
+        <h3 class="w-p">Re-testing every release costs too much, so it gets skipped.</h3>
+        <blockquote class="w-q" cite="https://news.ycombinator.com/item?id=47029675"><p>&ldquo;Pin to a specific model version, run evals on every new release, and only upgrade when your test suite passes. But that&rsquo;s expensive engineering overhead that shouldn&rsquo;t be necessary.&rdquo;</p><footer><a href="https://news.ycombinator.com/item?id=47029675" target="_blank" rel="noopener">An engineer on Hacker News, Feb 2026</a></footer></blockquote>
+        <p class="w-a"><b>Throttle</b> <span class="w-t">Keeps every job&rsquo;s tests on your own traffic. A changed prompt sends the job back to testing, and trying a new model is one command. Watching prices for you is <span class="soon">coming</span>.</span></p>
+      </li>
+      <li class="word">
+        <h3 class="w-p">Nobody wants to find out later that the cheaper model was worse.</h3>
+        <blockquote class="w-q" cite="https://news.ycombinator.com/item?id=48490034"><p>&ldquo;The hard part with these routers is deciding the cheap model is &lsquo;good enough&rsquo; without already knowing the answer.&rdquo;</p><footer><a href="https://news.ycombinator.com/item?id=48490034" target="_blank" rel="noopener">An engineer on Hacker News, Jun 2026</a></footer></blockquote>
+        <p class="w-a"><b>Throttle</b> <span class="w-t">Nothing moves until it passes. Each job shows better, same or worse on real requests, with error bars one click away.</span></p>
+      </li>
+      <li class="word">
+        <h3 class="w-p">The model you rent changes under you.</h3>
+        <blockquote class="w-q" cite="https://news.ycombinator.com/item?id=48625385"><p>&ldquo;Tuesdays behaviour changes by Thursday, 10AMs production isn&rsquo;t possible at 11:30AM.&rdquo;</p><footer><a href="https://news.ycombinator.com/item?id=48625385" target="_blank" rel="noopener">An engineer on Hacker News, Jun 2026</a></footer></blockquote>
+        <p class="w-a"><b>Throttle</b> <span class="w-t">A model you own only changes when you say so, and its tests run again in one command. Another command checks for changes on the vendor&rsquo;s side, shutdown dates included.</span></p>
+      </li>
+      <li class="word">
+        <h3 class="w-p">The AI bill grows faster than revenue.</h3>
+        <blockquote class="w-q" cite="https://news.ycombinator.com/item?id=48980244"><p>&ldquo;Our competitors are giving half of their margin over to these large AI service providers&rdquo;</p><footer><a href="https://news.ycombinator.com/item?id=48980244" target="_blank" rel="noopener">A company owner on Hacker News, Jul 2026</a></footer></blockquote>
+        <p class="w-a"><b>Throttle</b> <span class="w-t">Every job that moves to your own model comes off the API bill. The monthly savings statement shows what you kept after GPU costs.</span></p>
+      </li>
+      <li class="word">
+        <h3 class="w-p">One cheap model does most jobs well, and fails a few.</h3>
+        <blockquote class="w-q" cite="https://news.ycombinator.com/item?id=44058601"><p>&ldquo;Gemini flash was pretty good for my needs (and significantly cheaper), but failed to follow the XML schema in the prompt that Claude could follow.&rdquo;</p><footer><a href="https://news.ycombinator.com/item?id=44058601" target="_blank" rel="noopener">A SaaS developer on Hacker News, May 2025</a></footer></blockquote>
+        <p class="w-a"><b>Throttle</b> <span class="w-t">Decides job by job, never all at once. Extraction can move while the agent stays where it works.</span></p>
+      </li>
+      <li class="word">
+        <h3 class="w-p">The fallback was there. It didn&rsquo;t fire.</h3>
+        <blockquote class="w-q" cite="https://github.com/BerriAI/litellm/issues/8632"><p>&ldquo;Today gemini was having issues and kept returning 500 errors, but the fallbacks didn&rsquo;t seem to kick in at all.&rdquo;</p><footer><a href="https://github.com/BerriAI/litellm/issues/8632" target="_blank" rel="noopener">An engineer in a GitHub issue, Feb 2025</a></footer></blockquote>
+        <p class="w-a"><b>Throttle</b> <span class="w-t">Fallback comes with every move. Errors, timeouts and broken answers go back to the API, and every fallback is logged with its reason, so you can see it work.</span></p>
+      </li>
+      <li class="word">
+        <h3 class="w-p">Owning GPUs brings its own bills.</h3>
+        <blockquote class="w-q" cite="https://news.ycombinator.com/item?id=47677447"><p>&ldquo;We&rsquo;re paying for servers that sit idle at night, you don&rsquo;t find enough sysadmins&rdquo;</p><footer><a href="https://news.ycombinator.com/item?id=47677447" target="_blank" rel="noopener">An engineer on Hacker News, Apr 2026</a></footer></blockquote>
+        <p class="w-a"><b>Throttle</b> <span class="w-t">Owning is not always the answer. Throttle counts GPU costs before it calls anything a saving, and when the API is still cheaper, it says keep it there.</span></p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq" class="sec white" aria-labelledby="faq-h">
+  <div class="wrap duo">
+    <h2 id="faq-h" class="h2">Two more questions.</h2>
+    <div class="faq">
+      <details><summary>I already use a gateway or an eval tool. Do I still need this?</summary><p>Keep them. A gateway carries your requests and an eval tool runs the tests you write. Throttle answers a different question: which model should do each job this week, on your traffic, and it moves the job when the answer changes. <a href="#cmp-h">See how it compares</a>.</p></details>
+      <details><summary>Is it open source?</summary><p>Yes. The Throttle code is on <a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">GitHub</a> under the MIT license.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!--read-cta-->
+<section class="read-cta ember" aria-labelledby="rc-h">
+  <div class="wrap rc-in">
+    <div class="rc-main">
+      <h2 id="rc-h" class="h2">Switch AI models without breaking things.</h2>
+      <p class="lede">Throttle tests a cheaper model on your real requests. If it holds up, you switch. If not, nothing moves.</p>
+      <div class="act">
+        <a class="btn btn-white" href="/#start">Start now</a>
+        <a class="txt" href="/#how">How it works</a>
+      </div>
+    </div>
+    <div class="rc-cli">
+      <p class="rc-k">Try it on your laptop</p>
+      <button class="copy" type="button" data-copy="pip install throttle-pro" aria-label="Copy the install command: pip install throttle-pro"><span class="copy-p" aria-hidden="true">$</span><code>pip install throttle-pro</code><span class="copy-state" aria-live="polite">copy</span></button>
+      <p class="rc-fine">Open source (MIT). Then run <code>throttle demo</code> to watch the whole loop offline: no API key, no GPU, no network.</p>
+    </div>
+  </div>
+</section>
+<!--/read-cta-->
+
+
+<!--foot-->
+<footer class="foot black">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/" aria-label="Throttle home"><img src="/assets/brand/logo-white.svg" alt="" width="220" height="34" loading="lazy"></a>
+        <p class="foot-line">Switch AI models without breaking things.</p>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div><h2>Product</h2><ul>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/compare">Why Throttle</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/#start">Start now</a></li>
+        </ul></div>
+        <div><h2>Read</h2><ul>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="/cost-index">Cost Index</a></li>
+        </ul></div>
+        <div><h2>Company</h2><ul>
+          <li><a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="/security">Security</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="mailto:kush@throttle-pro.com">kush@throttle-pro.com</a></li>
+        </ul></div>
+      </nav>
+    </div>
+    <div class="foot-b">
+      <span>&copy; 2026 Throttle. Open source, MIT</span>
+      <div class="badges">
+        <a href="https://www.producthunt.com/products/throttle-3?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-throttle-4" target="_blank" rel="noopener noreferrer"><img alt="Throttle on Product Hunt" width="157" height="34" loading="lazy" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1260050&amp;theme=dark&amp;t=1790246355863"></a>
+        <a href="https://fazier.com/launches/www.throttle-pro.com" target="_blank" rel="noopener noreferrer"><img alt="Throttle on Fazier" width="79" height="34" loading="lazy" src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&amp;theme=dark"></a>
+        <a href="https://dang.ai" target="_blank" rel="dofollow noopener"><img alt="Verified on DANG!" width="94" height="34" loading="lazy" src="https://assets.dang.ai/badges/dang-verified-dark.png"></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!--/foot-->
+
+<script src="/assets/js/ember.js?v=f34b1dcd" defer></script>
+<script src="/assets/js/site.js?v=b716fc61" defer></script>
+</body>
+</html>
