@@ -85,8 +85,8 @@
   <div class="wrap">
     <div class="cmp-side">
       <div class="split even">
-      <h1 id="cmp-h" class="h1">Why teams pick Throttle.</h1>
-      <p class="lede">Good tools already exist for parts of this. Here is what each one is great at, and the one question none of them answers for you: which model should do each job, this week, on your traffic.</p>
+      <h1 id="cmp-h" class="h1">How Throttle compares.</h1>
+      <p class="lede">Good tools already exist for parts of this. Here is what each one is great at, and where Throttle fits: showing you what a new model gets wrong on your own requests, before you switch.</p>
       </div>
       <div class="cmp-tabs" role="tablist" aria-label="Compare Throttle with">
         <button role="tab" id="ct-gw" aria-controls="cp-gw" aria-selected="true" type="button">API gateways<small>LiteLLM, Portkey, OpenRouter</small></button>
@@ -105,8 +105,8 @@
           <thead><tr><th scope="col"><span class="sr">What matters</span></th><th scope="col">Gateways</th><th scope="col" class="c-us">Throttle</th></tr></thead>
           <tbody>
             <tr><th scope="row">Tests each AI job on your traffic before moving it</th><td data-who="Gateways">Not their job. You pick the model. Portkey can A/B test live traffic.</td><td class="c-us" data-who="Throttle">Yes. Every job, before anything moves.</td></tr>
-            <tr><th scope="row">Catches prompt and code changes in pull requests</th><td data-who="Gateways">No.</td><td class="c-us" data-who="Throttle">Yes. Flags every new or changed AI job in the pull request. A moved job whose prompt changed goes back to testing.</td></tr>
-            <tr><th scope="row">Falls back automatically</th><td data-who="Gateways">Yes. This is what they do best.</td><td class="c-us" data-who="Throttle">Yes, on errors and broken answers. Every fallback is logged.</td></tr>
+            <tr><th scope="row">Catches prompt and code changes in pull requests</th><td data-who="Gateways">No.</td><td class="c-us" data-who="Throttle">Yes. Flags every new or changed AI job in the pull request. A moved job whose prompt changed goes back to testing at the next sync.</td></tr>
+            <tr><th scope="row">Falls back automatically</th><td data-who="Gateways">Yes. This is what they do best.</td><td class="c-us" data-who="Throttle">Yes, on errors and malformed answers. Every fallback is logged.</td></tr>
             <tr><th scope="row">Learns from misses, trains a model you own</th><td data-who="Gateways">No.</td><td class="c-us" data-who="Throttle">Saves every miss as a lesson for your model. Training on them is <span class="soon">coming</span>.</td></tr>
             <tr><th scope="row">Runs in your cloud</th><td data-who="Gateways">Varies. LiteLLM and Portkey&rsquo;s gateway can. OpenRouter is hosted.</td><td class="c-us" data-who="Throttle">Yes. Prompts and answers never reach us.</td></tr>
             <tr><th scope="row">Closed and open models</th><td data-who="Gateways">Yes, hundreds.</td><td class="c-us" data-who="Throttle">Yes. Any OpenAI-compatible model, closed or open.</td></tr>
@@ -122,8 +122,8 @@
           <thead><tr><th scope="col"><span class="sr">What matters</span></th><th scope="col">Smart routers</th><th scope="col" class="c-us">Throttle</th></tr></thead>
           <tbody>
             <tr><th scope="row">Tests each AI job on your traffic before moving it</th><td data-who="Smart routers">A trained router guesses per request. Not Diamond can train it on your eval data.</td><td class="c-us" data-who="Throttle">Yes. Proof per job first, so there is nothing to guess.</td></tr>
-            <tr><th scope="row">Catches prompt and code changes in pull requests</th><td data-who="Smart routers">Not that we could find.</td><td class="c-us" data-who="Throttle">Yes. Flags every new or changed AI job in the pull request. A moved job whose prompt changed goes back to testing.</td></tr>
-            <tr><th scope="row">Falls back automatically</th><td data-who="Smart routers">Varies.</td><td class="c-us" data-who="Throttle">Yes, on errors and broken answers. Every fallback is logged.</td></tr>
+            <tr><th scope="row">Catches prompt and code changes in pull requests</th><td data-who="Smart routers">Not that we could find.</td><td class="c-us" data-who="Throttle">Yes. Flags every new or changed AI job in the pull request. A moved job whose prompt changed goes back to testing at the next sync.</td></tr>
+            <tr><th scope="row">Falls back automatically</th><td data-who="Smart routers">Varies.</td><td class="c-us" data-who="Throttle">Yes, on errors and malformed answers. Every fallback is logged.</td></tr>
             <tr><th scope="row">Learns from misses, trains a model you own</th><td data-who="Smart routers">The router learns. The models stay someone else&rsquo;s.</td><td class="c-us" data-who="Throttle">Saves every miss as a lesson for your model. Training on them is <span class="soon">coming</span>.</td></tr>
             <tr><th scope="row">Runs in your cloud</th><td data-who="Smart routers">Varies. Not Diamond offers a private deployment on its enterprise plan.</td><td class="c-us" data-who="Throttle">Yes. Prompts and answers never reach us.</td></tr>
             <tr><th scope="row">Closed and open models</th><td data-who="Smart routers">Yes.</td><td class="c-us" data-who="Throttle">Yes. Any OpenAI-compatible model, closed or open.</td></tr>
@@ -140,7 +140,7 @@
           <tbody>
             <tr><th scope="row">Tests each AI job on your traffic before moving it</th><td data-who="Eval tools">Yes, on tests you write. Langfuse can also score live traces. Moving the traffic is still up to you.</td><td class="c-us" data-who="Throttle">Yes, and once a job passes, it moves with your approval.</td></tr>
             <tr><th scope="row">Catches prompt and code changes in pull requests</th><td data-who="Eval tools">Yes, with a GitHub Action you set up.</td><td class="c-us" data-who="Throttle">Yes. Finds new and changed AI jobs in the pull request, with no tests to write.</td></tr>
-            <tr><th scope="row">Falls back automatically</th><td data-who="Eval tools">No. They don&rsquo;t sit in the request path.</td><td class="c-us" data-who="Throttle">Yes, on errors and broken answers. Every fallback is logged.</td></tr>
+            <tr><th scope="row">Falls back automatically</th><td data-who="Eval tools">No. They don&rsquo;t sit in the request path.</td><td class="c-us" data-who="Throttle">Yes, on errors and malformed answers. Every fallback is logged.</td></tr>
             <tr><th scope="row">Learns from misses, trains a model you own</th><td data-who="Eval tools">Langfuse can turn bad traces into test sets. No training.</td><td class="c-us" data-who="Throttle">Saves every miss as a lesson for your model. Training on them is <span class="soon">coming</span>.</td></tr>
             <tr><th scope="row">Runs in your cloud</th><td data-who="Eval tools">Yes. Both can be self-hosted.</td><td class="c-us" data-who="Throttle">Yes. Prompts and answers never reach us.</td></tr>
             <tr><th scope="row">Closed and open models</th><td data-who="Eval tools">Yes.</td><td class="c-us" data-who="Throttle">Yes. Any OpenAI-compatible model, closed or open.</td></tr>
@@ -156,8 +156,8 @@
           <thead><tr><th scope="col"><span class="sr">What matters</span></th><th scope="col">Fine-tuning</th><th scope="col" class="c-us">Throttle</th></tr></thead>
           <tbody>
             <tr><th scope="row">Tests each AI job on your traffic before moving it</th><td data-who="Fine-tuning">No. You bring the data and decide what to train.</td><td class="c-us" data-who="Throttle">Yes. Finds which jobs are worth it first.</td></tr>
-            <tr><th scope="row">Catches prompt and code changes in pull requests</th><td data-who="Fine-tuning">No.</td><td class="c-us" data-who="Throttle">Yes. Flags every new or changed AI job in the pull request. A moved job whose prompt changed goes back to testing.</td></tr>
-            <tr><th scope="row">Falls back automatically</th><td data-who="Fine-tuning">No.</td><td class="c-us" data-who="Throttle">Yes, on errors and broken answers. Every fallback is logged.</td></tr>
+            <tr><th scope="row">Catches prompt and code changes in pull requests</th><td data-who="Fine-tuning">No.</td><td class="c-us" data-who="Throttle">Yes. Flags every new or changed AI job in the pull request. A moved job whose prompt changed goes back to testing at the next sync.</td></tr>
+            <tr><th scope="row">Falls back automatically</th><td data-who="Fine-tuning">No.</td><td class="c-us" data-who="Throttle">Yes, on errors and malformed answers. Every fallback is logged.</td></tr>
             <tr><th scope="row">Learns from misses, trains a model you own</th><td data-who="Fine-tuning">Yes. Together AI lets you download the weights. Each run is a project you start.</td><td class="c-us" data-who="Throttle">Saves every miss as a lesson, with no project to start. Training on them is <span class="soon">coming</span>.</td></tr>
             <tr><th scope="row">Runs in your cloud</th><td data-who="Fine-tuning">Training and hosting run on their cloud.</td><td class="c-us" data-who="Throttle">Yes. Prompts and answers never reach us.</td></tr>
             <tr><th scope="row">Closed and open models</th><td data-who="Fine-tuning">Open models.</td><td class="c-us" data-who="Throttle">Yes. Any OpenAI-compatible model, closed or open.</td></tr>
@@ -173,8 +173,8 @@
           <thead><tr><th scope="col"><span class="sr">What matters</span></th><th scope="col">Build it</th><th scope="col" class="c-us">Throttle</th></tr></thead>
           <tbody>
             <tr><th scope="row">Tests each AI job on your traffic before moving it</th><td data-who="Build it">Yes, once. Then again for every new model, prompt and price.</td><td class="c-us" data-who="Throttle">Yes. Keeps every job&rsquo;s tests, and flags each change that needs them run again.</td></tr>
-            <tr><th scope="row">Catches prompt and code changes in pull requests</th><td data-who="Build it">If you wire it into CI and keep it up.</td><td class="c-us" data-who="Throttle">Yes. Flags every new or changed AI job in the pull request. A moved job whose prompt changed goes back to testing.</td></tr>
-            <tr><th scope="row">Falls back automatically</th><td data-who="Build it">Hand-wired. Worth testing often.</td><td class="c-us" data-who="Throttle">Yes, on errors and broken answers. Every fallback is logged.</td></tr>
+            <tr><th scope="row">Catches prompt and code changes in pull requests</th><td data-who="Build it">If you wire it into CI and keep it up.</td><td class="c-us" data-who="Throttle">Yes. Flags every new or changed AI job in the pull request. A moved job whose prompt changed goes back to testing at the next sync.</td></tr>
+            <tr><th scope="row">Falls back automatically</th><td data-who="Build it">Hand-wired. Worth testing often.</td><td class="c-us" data-who="Throttle">Yes, on errors and malformed answers. Every fallback is logged.</td></tr>
             <tr><th scope="row">Learns from misses, trains a model you own</th><td data-who="Build it">A training project per model.</td><td class="c-us" data-who="Throttle">Saves every miss as a lesson for your model. Training on them is <span class="soon">coming</span>.</td></tr>
             <tr><th scope="row">Runs in your cloud</th><td data-who="Build it">Yes.</td><td class="c-us" data-who="Throttle">Yes. Prompts and answers never reach us.</td></tr>
             <tr><th scope="row">Closed and open models</th><td data-who="Build it">Whatever you wire up.</td><td class="c-us" data-who="Throttle">Yes. Any OpenAI-compatible model, closed or open.</td></tr>
@@ -282,7 +282,7 @@
       <li class="word">
         <h3 class="w-p">The fallback was there. It didn&rsquo;t fire.</h3>
         <blockquote class="w-q" cite="https://github.com/BerriAI/litellm/issues/8632"><p>&ldquo;Today gemini was having issues and kept returning 500 errors, but the fallbacks didn&rsquo;t seem to kick in at all.&rdquo;</p><footer><a href="https://github.com/BerriAI/litellm/issues/8632" target="_blank" rel="noopener">An engineer in a GitHub issue, Feb 2025</a></footer></blockquote>
-        <p class="w-a"><b>Throttle</b> <span class="w-t">Fallback comes with every move. Errors, timeouts and broken answers go back to the API, and every fallback is logged with its reason, so you can see it work.</span></p>
+        <p class="w-a"><b>Throttle</b> <span class="w-t">Fallback comes with every move. Errors, timeouts and malformed answers go back to the API, and every fallback is logged with its reason, so you can see it work.</span></p>
       </li>
       <li class="word">
         <h3 class="w-p">Owning GPUs brings its own bills.</h3>
