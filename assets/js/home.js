@@ -57,4 +57,38 @@
         }, fallback);
     });
   }
+
+  /* Tool call example: every row comes from the recorded run that scripts/build.py embeds. */
+  var store = document.getElementById("run-data"), asks = document.getElementById("asks");
+  if (store && asks) {
+    var run = JSON.parse(store.textContent), side = "candidate", pick = 0, el = function (id) { return document.getElementById(id); };
+    var WHY = {
+      R01: "In a live app, the subscription ends. The customer asked to keep it, and your logs show a successful call.",
+      R06: "The customer asked a question. The model tried to overwrite their address with made-up text.",
+      R12: "The model called nothing, so the question never reached the help search.",
+      R20: { current: "The customer only asked if they could skip. The current model tried to skip a box.", candidate: "The model called nothing. The current model gets this one wrong too." }
+    };
+    var show = function (calls) { return calls.length ? calls.map(function (c) { return c.name + "(" + Object.keys(c.arguments).map(function (k) { var v = String(c.arguments[k]); return /_id$/.test(k) ? v : "“" + v + "”"; }).join(", ") + ")"; }).join(" + ") : "no tool"; };
+    var rows = run.rows.map(function (row, i) {
+      var b = document.createElement("button"); b.type = "button"; b.append(row.ask, document.createElement("span"));
+      b.addEventListener("click", function () { pick = i; draw(); }); asks.append(b); return b;
+    });
+    var tabs = [].slice.call(document.querySelectorAll(".seg button"));
+    var draw = function () {
+      run.rows.forEach(function (row, i) { var ok = row[side].ok, m = rows[i].lastChild; m.textContent = ok ? "Right" : "Wrong"; m.className = ok ? "" : "miss"; rows[i].setAttribute("aria-pressed", String(i === pick)); });
+      tabs.forEach(function (t) { t.setAttribute("aria-pressed", String(t.dataset.side === side)); });
+      var row = run.rows[pick], now = row[side], why = WHY[row.id];
+      el("score").textContent = run.score[side] + " of " + run.total;
+      el("ask").textContent = "“" + row.ask + "”"; el("want").textContent = row.want;
+      el("call").className = "call " + (now.ok ? "good" : "bad"); el("call").firstElementChild.textContent = show(now.calls);
+      el("why").textContent = now.ok ? "This is the action the customer asked for." : typeof why === "string" ? why : why[side];
+    };
+    tabs.forEach(function (t) { t.addEventListener("click", function () { side = t.dataset.side; draw(); }); });
+    draw();
+  }
+  var copy = document.getElementById("copy");
+  if (copy) copy.addEventListener("click", function () {
+    navigator.clipboard.writeText(copy.dataset.copy).then(function () { copy.textContent = "Copied"; }, function () { copy.textContent = "Select it"; });
+    setTimeout(function () { copy.textContent = "Copy"; }, 1800);
+  });
 })();

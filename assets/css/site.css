@@ -618,3 +618,5 @@ html:not(.js) .cmp-tabs { display: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+.calls td code { white-space: nowrap; }

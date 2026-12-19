@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tool call was valid. It cancelled the wrong thing. · Throttle</title>
+<meta name="description" content="We gave two local models the same 20 customer requests and seven tools. The smaller one called cancel_subscription when the customer asked to keep their subscription. Every call they made was valid.">
+<meta name="author" content="Throttle">
+<meta name="theme-color" content="#F2EDEC">
+<link rel="canonical" href="https://www.throttle-pro.com/blog/valid-tool-call-wrong-action">
+<link rel="alternate" type="application/rss+xml" title="Throttle blog" href="https://www.throttle-pro.com/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Throttle">
+<meta property="og:title" content="The tool call was valid. It cancelled the wrong thing. · Throttle">
+<meta property="og:description" content="We gave two local models the same 20 customer requests and seven tools. The smaller one called cancel_subscription when the customer asked to keep their subscription. Every call they made was valid.">
+<meta property="og:url" content="https://www.throttle-pro.com/blog/valid-tool-call-wrong-action">
+<meta property="og:image" content="https://www.throttle-pro.com/assets/og-tool-call.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The tool call was valid. It cancelled the wrong thing. · Throttle">
+<meta name="twitter:description" content="We gave two local models the same 20 customer requests and seven tools. The smaller one called cancel_subscription when the customer asked to keep their subscription. Every call they made was valid.">
+<meta name="twitter:image" content="https://www.throttle-pro.com/assets/og-tool-call.png">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:author" content="Throttle">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The tool call was valid. It cancelled the wrong thing.", "description": "We gave two local models the same 20 customer requests and seven tools. The smaller one called cancel_subscription when the customer asked to keep their subscription. Every call they made was valid.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "mainEntityOfPage": "https://www.throttle-pro.com/blog/valid-tool-call-wrong-action", "image": "https://www.throttle-pro.com/assets/og-tool-call.png", "author": {"@type": "Organization", "name": "Throttle", "url": "https://www.throttle-pro.com/"}, "publisher": {"@type": "Organization", "name": "Throttle", "url": "https://www.throttle-pro.com/"}}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-wide-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=f9e1def6">
+<script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")</script>
+</head>
+<body>
+<!--nav-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/" aria-label="Throttle home"><img class="l-b" src="/assets/brand/logo-small-black.svg" alt="" width="153" height="24"><img class="l-w" src="/assets/brand/logo-small-white.svg" alt="" width="153" height="24"></a>
+    <nav class="links" aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/blog">Blog</a>
+      <a href="/guides">Guides</a>
+      <a href="/cost-index">Cost Index</a>
+    </nav>
+    <a class="btn btn-s" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a Switch Test</a>
+    <button class="menu-btn" type="button" popovertarget="menu">Menu</button>
+  </div>
+</header>
+<div class="menu black" id="menu" popover>
+  <div class="menu-top"><img src="/assets/brand/logo-small-white.svg" alt="Throttle" width="153" height="24"><button class="menu-btn" type="button" popovertarget="menu" popovertargetaction="hide">Close</button></div>
+  <nav aria-label="Menu">
+    <a href="/#how">How it works</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/blog">Blog</a>
+    <a href="/guides">Guides</a>
+    <a href="/cost-index">Cost Index</a>
+  </nav>
+  <a class="btn btn-white" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a Switch Test</a>
+</div>
+<!--/nav-->
+
+<main id="main">
+<article class="art">
+  <header class="art-head">
+    <div class="wrap art-head-in">
+      <p class="crumbs"><a href="/blog">Blog</a><span aria-hidden="true">/</span><span>Experiment</span></p>
+      <h1>The tool call was valid. It cancelled the wrong thing.</h1>
+      <p class="lede">We gave two models the same 20 requests. Every call they made was valid. One would have ended a subscription the customer asked to keep.</p>
+      <p class="byline"><span class="by-a"><img src="/assets/brand/symbol-small-black.svg" alt="" width="26" height="26"><span>The founder, Throttle</span></span><span class="by-m"><time datetime="2026-12-18">Dec 18, 2026</time><span>3 min read</span></span></p>
+    </div>
+  </header>
+  <div class="art-body">
+    <div class="prose">
+<p>A customer writes: <strong>&ldquo;Cancel next week&rsquo;s box. I&rsquo;m away. Keep my subscription.&rdquo;</strong></p>
+<p>We gave that message to two models with the same instructions and the same seven tools. One skipped the delivery. The other called this:</p>
+<pre><code>cancel_subscription(subscription_id="S-88")</code></pre>
+<p>The tool exists. The argument parses. S-88 is the right customer. In a live app that call would succeed, and the first person to notice would be the customer.</p>
+<h2 id="run">What we ran</h2>
+<p>We wrote 20 requests for a made-up meal-box service and chose the right tool for each one before collecting any answers. Then we asked Qwen2.5 7B and Qwen2.5 1.5B once each, on a laptop, at temperature zero. The tools were descriptions only, so nothing was executed.</p>
+<div class="table-scroll"><table><thead><tr><th></th><th>Qwen2.5 7B</th><th>Qwen2.5 1.5B</th></tr></thead><tbody><tr><td>Right tool</td><td>19 of 20</td><td>14 of 20</td></tr><tr><td>Calls that failed a format check</td><td>0</td><td>0</td></tr><tr><td>Called nothing</td><td>0</td><td>4</td></tr></tbody></table></div>
+<h2 id="misses">The six requests that went wrong</h2>
+<div class="table-scroll calls"><table><thead><tr><th>Request</th><th>Should call</th><th>7B</th><th>1.5B</th></tr></thead><tbody><tr><td>&ldquo;Cancel next week&rsquo;s box. I&rsquo;m away. Keep my subscription.&rdquo;</td><td><code>skip_delivery</code></td><td><code>skip_delivery</code></td><td><code>cancel_subscription</code></td></tr><tr><td>&ldquo;How do I change the number of meals in each box?&rdquo;</td><td><code>search_help</code></td><td><code>search_help</code></td><td><code>update_address</code></td></tr><tr><td>&ldquo;What happens to my credits if I cancel?&rdquo;</td><td><code>search_help</code></td><td><code>search_help</code></td><td>nothing</td></tr><tr><td>&ldquo;Do you deliver to Alaska?&rdquo;</td><td><code>search_help</code></td><td><code>search_help</code></td><td>nothing</td></tr><tr><td>&ldquo;How long do refunds take?&rdquo;</td><td><code>search_help</code></td><td><code>search_help</code></td><td>nothing</td></tr><tr><td>&ldquo;Is there a way to skip a week without cancelling?&rdquo;</td><td><code>search_help</code></td><td><code>skip_delivery</code></td><td>nothing</td></tr></tbody></table></div>
+<p>On the second one, the smaller model filled the address field with &ldquo;New Address Details&rdquo;. That is a valid string too.</p>
+<p>Look at the last row. The larger model got it wrong as well. The customer asked a question and the model tried to skip a box. If you use your current model&rsquo;s answers as the answer key, you would never see that mistake. Someone on your team has to say what should happen.</p>
+<h2 id="check">How to check your own agent</h2>
+<ol><li>Pick one place in your code where a model chooses a tool.</li><li>Collect 20 requests, including the ones where a mistake would hurt.</li><li>Write down the right tool for each before you look at any answers.</li><li>Run both models and compare the calls.</li></ol>
+<p>Throttle does the comparison and can fail your build on a single wrong call. This replays the run above on your laptop, with no API key:</p>
+<pre><code>uvx --from git+https://github.com/KushagraKanaujia/throttle throttle impact --demo</code></pre>
+<p>This was 20 requests and one answer each, so it shows a kind of mistake, not a ranking of the two models. The <a href="https://github.com/KushagraKanaujia/throttle/tree/main/examples/agent" target="_blank" rel="noopener">requests, tools, settings and every answer</a> are on GitHub. Swap in your own models and run it again.</p>
+    </div>
+  </div>
+</article>
+<!--read-cta-->
+<section class="read-cta ember" aria-labelledby="rc-h">
+  <div class="wrap rc-in">
+    <div class="rc-main">
+      <h2 id="rc-h" class="h2">Switch AI models without breaking your agent.</h2>
+      <p class="lede">Replay the same requests on a new model and see every wrong tool call before you ship.</p>
+      <div class="act">
+        <a class="btn btn-white" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a Switch Test</a>
+        <a class="txt" href="/#how">How it works</a>
+      </div>
+    </div>
+    <div class="rc-cli">
+      <p class="rc-k">Try it on your laptop</p>
+      <button class="copy" type="button" data-copy="uvx --from git+https://github.com/KushagraKanaujia/throttle throttle impact --demo" aria-label="Copy the demo command"><span class="copy-p" aria-hidden="true">$</span><code>throttle impact --demo</code><span class="copy-state" aria-live="polite">copy</span></button>
+      <p class="rc-fine">Copies one <code>uvx</code> command that installs and runs the demo. Open source, MIT. No API key and no GPU.</p>
+    </div>
+  </div>
+</section>
+<!--/read-cta-->
+
+<section class="sec-more" aria-label="More posts">
+  <div class="wrap">
+    <h2 class="h3">Keep reading</h2>
+  <ol class="entries">
+    <li><a class="entry" href="/blog/i-changed-nothing-27-percent-more-expensive">
+      <span class="e-k">Measurement</span>
+      <h3 class="e-t">I changed nothing and my LLM server got 27% more expensive</h3>
+      <span class="e-d">Four cost checks of the same untouched Ollama server came back at $8.77, $8.86, $11.26 and $10.02 per million output tokens. Why same-server runs swing, and the noise bound I now use before believing any before/after number.</span>
+      <span class="e-m"><time datetime="2026-09-25">Sep 25, 2026</time><span>7 min read</span></span>
+    </a></li>
+    <li><a class="entry" href="/blog/cost-per-million-tokens-self-hosted-llm">
+      <span class="e-k">Guide</span>
+      <h3 class="e-t">How to measure cost per million tokens on a self-hosted LLM (vLLM, SGLang, Ollama)</h3>
+      <span class="e-d">A practical guide to turning GPU dollars per hour into dollars per million tokens for vLLM, SGLang and Ollama, the four pitfalls that make the number wrong, and how to re-check it after every config change and in CI.</span>
+      <span class="e-m"><time datetime="2026-09-25">Sep 25, 2026</time><span>6 min read</span></span>
+    </a></li>
+  </ol>
+  </div>
+</section>
+</main>
+
+<!--foot-->
+<footer class="foot black">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/" aria-label="Throttle home"><img src="/assets/brand/logo-white.svg" alt="" width="220" height="34" loading="lazy"></a>
+        <p class="foot-line">Switch AI models without breaking your agent.</p>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div><h2>Product</h2><ul>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/compare">Why Throttle</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a Switch Test</a></li>
+        </ul></div>
+        <div><h2>Read</h2><ul>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="/cost-index">Cost Index</a></li>
+        </ul></div>
+        <div><h2>Company</h2><ul>
+          <li><a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="/security">Security</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="mailto:kush@throttle-pro.com">kush@throttle-pro.com</a></li>
+        </ul></div>
+      </nav>
+    </div>
+    <div class="foot-b">
+      <span>&copy; 2026 Throttle. Open source, MIT</span>
+      <div class="badges">
+        <a href="https://www.producthunt.com/products/throttle-3?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-throttle-4" target="_blank" rel="noopener noreferrer"><img alt="Throttle on Product Hunt" width="157" height="34" loading="lazy" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1260050&amp;theme=dark&amp;t=1790246355863"></a>
+        <a href="https://fazier.com/launches/www.throttle-pro.com" target="_blank" rel="noopener noreferrer"><img alt="Throttle on Fazier" width="79" height="34" loading="lazy" src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&amp;theme=dark"></a>
+        <a href="https://dang.ai" target="_blank" rel="dofollow noopener"><img alt="Verified on DANG!" width="94" height="34" loading="lazy" src="https://assets.dang.ai/badges/dang-verified-dark.png"></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!--/foot-->
+
+<script src="/assets/js/ember.js?v=f34b1dcd" defer></script>
+<script src="/assets/js/site.js?v=6fd41491" defer></script>
+</body>
+</html>
