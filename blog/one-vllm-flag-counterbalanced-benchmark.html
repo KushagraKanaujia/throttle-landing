@@ -231,7 +231,7 @@ phase two:  mean(C2, C3) vs B3
 <p>The plan prints the sequence, the request and token ceilings, and a spend cap. It also lists what a decision-grade run still needs from you, such as a pinned model revision and runtime-verified engine flags. <code>golden</code> currently supports <code>max_num_seqs</code> as the treatment. For quick day-to-day re-checks after any config change, use <code>throttle check</code>, which calibrates against run-to-run noise instead of interleaving (<a href="/blog/cost-per-million-tokens-self-hosted-llm">how that works</a>).</p>
 <pre class="lang-sh"><code>pipx install throttle-pro
 </code></pre>
-<p>The code is MIT-licensed: <a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">github.com/KushagraKanaujia/throttle</a>. If you run a counterbalanced comparison on your own hardware, I'd love to see it: <code>throttle check --share</code> prints a sanitized summary for a <a href="https://github.com/KushagraKanaujia/throttle/issues/new?template=share-results.yml" target="_blank" rel="noopener">results issue</a>.</p>
+<p>You can read the code: <a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">github.com/KushagraKanaujia/throttle</a>. If you run a counterbalanced comparison on your own hardware, I'd love to see it: <code>throttle check --share</code> prints a sanitized summary for a <a href="https://github.com/KushagraKanaujia/throttle/issues/new?template=share-results.yml" target="_blank" rel="noopener">results issue</a>.</p>
     </div>
   </div>
 </article>
@@ -249,8 +249,8 @@ phase two:  mean(C2, C3) vs B3
     </div>
     <div class="rc-cli">
       <p class="rc-k">Try it on your laptop</p>
-      <button class="copy" type="button" data-copy="uvx --from git+https://github.com/KushagraKanaujia/throttle throttle impact --demo" aria-label="Copy the demo command"><span class="copy-p" aria-hidden="true">$</span><code>throttle impact --demo</code><span class="copy-state" aria-live="polite">copy</span></button>
-      <p class="rc-fine">Copies one <code>uvx</code> command that installs and runs the demo. Open source, MIT. No API key and no GPU.</p>
+      <button class="copy" type="button" data-copy="uvx --from throttle-pro throttle impact --demo" aria-label="Copy the demo command"><span class="copy-p" aria-hidden="true">$</span><code>throttle impact --demo</code><span class="copy-state" aria-live="polite">copy</span></button>
+      <p class="rc-fine">Copies one <code>uvx</code> command that installs and runs the demo. No API key and no GPU.</p>
     </div>
   </div>
 </section>
@@ -306,7 +306,7 @@ phase two:  mean(C2, C3) vs B3
       </nav>
     </div>
     <div class="foot-b">
-      <span>&copy; 2026 Throttle. Open source, MIT</span>
+      <span>&copy; 2026 Throttle</span>
       <div class="badges">
         <a href="https://www.producthunt.com/products/throttle-3?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-throttle-4" target="_blank" rel="noopener noreferrer"><img alt="Throttle on Product Hunt" width="157" height="34" loading="lazy" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1260050&amp;theme=dark&amp;t=1790246355863"></a>
         <a href="https://fazier.com/launches/www.throttle-pro.com" target="_blank" rel="noopener noreferrer"><img alt="Throttle on Fazier" width="79" height="34" loading="lazy" src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&amp;theme=dark"></a>

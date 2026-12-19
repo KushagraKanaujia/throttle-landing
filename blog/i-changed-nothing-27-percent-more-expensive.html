@@ -114,7 +114,7 @@
 </table></div>
 <p>Run 3 says the server got 27% more expensive. Run 4 says it then got 11% cheaper. Nothing changed.</p>
 <p>If I had changed a flag between run 2 and run 3, I would have blamed the flag and rolled it back. If I had changed one between run 3 and run 4, I would have posted an 11% saving in Slack. Both would have been wrong, and both would have looked like data.</p>
-<p>This post is about why that happens and the rule I now apply before believing any before/after cost number. The tool in the output below is <a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">Throttle</a>, an open-source CLI I'm building, but the rule doesn't depend on it.</p>
+<p>This post is about why that happens and the rule I now apply before believing any before/after cost number. The tool in the output below is <a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">Throttle</a>, a command line tool I'm building, but the rule doesn't depend on it.</p>
 <h2 id="the-setup">The setup</h2>
 <p>A MacBook running Ollama locally with <code>llama3.2:3b</code>. Each check sent 3 blocks of 4 requests at concurrency 2, capped at 64 output tokens, temperature 0, with the same 8 built-in prompts and one warm-up request. All four checks finished within about 70 seconds of each other.</p>
 <pre class="lang-sh"><code>throttle check --url http://localhost:11434 --model llama3.2:3b \
@@ -196,8 +196,8 @@ throttle demo      # no GPU needed; every number is SIMULATED
     </div>
     <div class="rc-cli">
       <p class="rc-k">Try it on your laptop</p>
-      <button class="copy" type="button" data-copy="uvx --from git+https://github.com/KushagraKanaujia/throttle throttle impact --demo" aria-label="Copy the demo command"><span class="copy-p" aria-hidden="true">$</span><code>throttle impact --demo</code><span class="copy-state" aria-live="polite">copy</span></button>
-      <p class="rc-fine">Copies one <code>uvx</code> command that installs and runs the demo. Open source, MIT. No API key and no GPU.</p>
+      <button class="copy" type="button" data-copy="uvx --from throttle-pro throttle impact --demo" aria-label="Copy the demo command"><span class="copy-p" aria-hidden="true">$</span><code>throttle impact --demo</code><span class="copy-state" aria-live="polite">copy</span></button>
+      <p class="rc-fine">Copies one <code>uvx</code> command that installs and runs the demo. No API key and no GPU.</p>
     </div>
   </div>
 </section>
@@ -253,7 +253,7 @@ throttle demo      # no GPU needed; every number is SIMULATED
       </nav>
     </div>
     <div class="foot-b">
-      <span>&copy; 2026 Throttle. Open source, MIT</span>
+      <span>&copy; 2026 Throttle</span>
       <div class="badges">
         <a href="https://www.producthunt.com/products/throttle-3?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-throttle-4" target="_blank" rel="noopener noreferrer"><img alt="Throttle on Product Hunt" width="157" height="34" loading="lazy" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1260050&amp;theme=dark&amp;t=1790246355863"></a>
         <a href="https://fazier.com/launches/www.throttle-pro.com" target="_blank" rel="noopener noreferrer"><img alt="Throttle on Fazier" width="79" height="34" loading="lazy" src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&amp;theme=dark"></a>
