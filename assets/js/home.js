@@ -3,7 +3,7 @@
   /* Light on purpose: one scroll handler that only moves transform and opacity, and nothing runs off screen. */
   var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var top = document.querySelector(".top"), tones = [].slice.call(document.querySelectorAll("[data-tone]"));
-  var hero = document.querySelector(".hero"), film = hero.querySelector(".film"), copy = hero.querySelector(".copy");
+  var hero = document.querySelector(".hero"), film = hero && hero.querySelector(".film"), words = hero && hero.querySelector(".copy");
   var raf = 0, pull = document.querySelector(".pull"), pic, cap, head;
   if (pull && !rm && innerWidth > 820 && innerHeight > 560) { pull.classList.add("on"); pic = pull.querySelector(".glass"); cap = pull.querySelector("figcaption"); head = pull.querySelector("h2"); var im = pic.querySelector("img"); (window.requestIdleCallback || setTimeout)(function () { im.decode().catch(function () {}); }); }
   var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
@@ -12,16 +12,16 @@
     for (var i = 0, dark = false; i < tones.length; i++) { var r = tones[i].getBoundingClientRect(); if (r.top <= 36 && r.bottom > 36) { dark = tones[i].dataset.tone === "dark"; break; } }
     top.classList.toggle("dark", dark); top.classList.toggle("bar", y > h * .6);
     if (rm) return;
-    if (y < h * 1.2) { var q = clamp(y / h); film.style.transform = "scale(" + (1 + q * .12).toFixed(4) + ") translate3d(0," + (q * 8).toFixed(2) + "%,0)"; copy.style.opacity = (1 - q * 1.4).toFixed(3); copy.style.transform = "translate3d(0," + (q * -60).toFixed(1) + "px,0)"; }
+    if (film && words && y < h * 1.2) { var q = clamp(y / h); film.style.transform = "scale(" + (1 + q * .12).toFixed(4) + ") translate3d(0," + (q * 8).toFixed(2) + "%,0)"; words.style.opacity = (1 - q * 1.4).toFixed(3); words.style.transform = "translate3d(0," + (q * -60).toFixed(1) + "px,0)"; }
     if (pic) { var b = pull.getBoundingClientRect(); if (b.top < h && b.bottom > 0) { var t = clamp(-b.top / (b.height - h)), e = clamp((t - .08) / .62); e = e * e * (3 - 2 * e); pic.style.transform = "scale(" + (2.2 - 1.2 * e).toFixed(4) + ")"; cap.style.opacity = clamp((t - .6) / .2).toFixed(3); head.style.opacity = clamp((t - .5) / .2).toFixed(3); } }
   };
   var kick = function () { if (!raf) raf = requestAnimationFrame(frame); };
   addEventListener("scroll", kick, { passive: true }); addEventListener("resize", kick); kick();
 
   /* The film runs only while you can see it */
-  var v = hero.querySelector("video");
-  if (rm) { v.removeAttribute("autoplay"); v.pause(); }
-  else {
+  var v = hero && hero.querySelector("video");
+  if (v && rm) { v.removeAttribute("autoplay"); v.pause(); }
+  else if (v) {
     new IntersectionObserver(function (e) { e[0].isIntersecting ? v.play().catch(function () {}) : v.pause(); }).observe(v);
   }
 

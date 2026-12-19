@@ -78,11 +78,6 @@
   ],
   "redirects": [
     {
-      "source": "/pilot",
-      "destination": "/#start",
-      "statusCode": 302
-    },
-    {
       "source": "/upgrade",
       "destination": "/#start",
       "statusCode": 302
