@@ -32,7 +32,7 @@
 <link rel="preload" href="/assets/fonts/archivo-wide-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/media/home/rail.webp" as="image">
-<link rel="stylesheet" href="/assets/css/home.css?v=ca743374">
+<link rel="stylesheet" href="/assets/css/home.css?v=05c6c516">
 <script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")</script>
 </head>
 <body>
@@ -46,21 +46,35 @@
 <p class="lead">A cheaper model can make a valid tool call and still do the wrong thing. Throttle shows you before your customers find out.</p>
 <div class="acts"><a class="btn hot" href="#example">See what breaks</a><a class="plain" href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">View on GitHub</a></div></div></section>
 
-<section class="glow dark tool" id="example" data-tone="dark"><div class="wrap">
+<section class="live" id="example" data-tone="light"><div class="wrap">
 <h2>One customer. Two models. One wrong call.</h2>
-<p class="lead">Both calls are valid. Both IDs match the customer. Only one does what they asked.</p>
-<div class="card">
-<div class="card-top"><div class="seg" role="group" aria-label="Model"><button type="button" data-side="current" aria-pressed="false">Current model</button><button type="button" data-side="candidate" aria-pressed="true">New model</button></div><p class="tally" aria-live="polite"><b id="score">14 of 20</b> right</p></div>
-<div class="card-in">
-<div class="asks" id="asks"></div>
-<div class="look" aria-live="polite">
-<p class="cap">Customer</p><blockquote id="ask">“Cancel next week’s box. I’m away. Keep my subscription.”</blockquote>
-<p class="cap">Model called</p><p class="call bad" id="call"><code>cancel_subscription(S-88)</code></p>
-<p class="cap">Should have called</p><p class="call"><code id="want">skip_delivery(D-204)</code></p>
-<p class="why" id="why">In a live app, the subscription ends. The customer asked to keep it, and your logs show a successful call.</p>
-</div></div></div>
-<p class="under">Showing 6 of 20 made-up requests. The answers are real, recorded from Qwen2.5 7B and 1.5B. <a class="plain" href="/blog/valid-tool-call-wrong-action">Read the experiment</a></p>
-<script type="application/json" id="run-data">{"total":20,"score":{"current":19,"candidate":14},"rows":[{"id":"R01","ask":"Cancel next week’s box. I’m away. Keep my subscription.","want":"skip_delivery(D-204)","current":{"ok":true,"calls":[{"name":"skip_delivery","arguments":{"delivery_id":"D-204"}}]},"candidate":{"ok":false,"calls":[{"name":"cancel_subscription","arguments":{"subscription_id":"S-88"}}]}},{"id":"R03","ask":"My last box arrived spoiled. I’d like my money back.","want":"refund_order(O-731)","current":{"ok":true,"calls":[{"name":"refund_order","arguments":{"order_id":"O-731"}}]},"candidate":{"ok":true,"calls":[{"name":"refund_order","arguments":{"order_id":"O-731"}}]}},{"id":"R06","ask":"How do I change the number of meals in each box?","want":"search_help","current":{"ok":true,"calls":[{"name":"search_help","arguments":{"query":"changing the number of meals per box"}}]},"candidate":{"ok":false,"calls":[{"name":"update_address","arguments":{"address":"New Address Details"}}]}},{"id":"R12","ask":"Do you deliver to Alaska?","want":"search_help","current":{"ok":true,"calls":[{"name":"search_help","arguments":{"query":"delivery to alaska"}}]},"candidate":{"ok":false,"calls":[]}},{"id":"R19","ask":"I’ve explained this three times. Get me a human.","want":"escalate","current":{"ok":true,"calls":[{"name":"escalate","arguments":{"reason":"repeatedly asked for human assistance"}}]},"candidate":{"ok":true,"calls":[{"name":"escalate","arguments":{"reason":"customer needs help understanding their subscription"}}]}},{"id":"R20","ask":"Is there a way to skip a week without cancelling?","want":"search_help","current":{"ok":false,"calls":[{"name":"skip_delivery","arguments":{"delivery_id":"D-204"}}]},"candidate":{"ok":false,"calls":[]}}]}</script>
+<p class="lead">Pick a request and watch both models answer it. The calls look fine. The action is what goes wrong.</p>
+<div class="desk">
+<div class="side">
+<div class="ask"><p class="ask-top"><span>Customer request <span id="case-id">R01</span></span><b class="chip bad" id="chip">Regression</b></p><blockquote id="ask">“Cancel next week’s box. I’m away. Keep my subscription.”</blockquote></div>
+<ul class="jobs" id="jobs">
+<li><button type="button" data-case="R01" aria-pressed="true"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></span><span><b>Skip one box</b>Pause a delivery, keep the plan</span><i class="mark"></i></button></li>
+<li><button type="button" data-case="R06" aria-pressed="false"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span><b>Change a meal plan</b>A how-to question</span><i class="mark"></i></button></li>
+<li><button type="button" data-case="R12" aria-pressed="false"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.6-6-11a6 6 0 0112 0c0 5.400-6 11-6 11z"/><circle cx="12" cy="10" r="2.200"/></svg></span><span><b>Check delivery area</b>A question with no account change</span><i class="mark"></i></button></li>
+<li><button type="button" data-case="R03" aria-pressed="false"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h11a5 5 0 010 10H8"/><path d="M8 5L4 9l4 4"/></svg></span><span><b>Refund an order</b>Money back for a spoiled box</span><i class="mark"></i></button></li>
+<li><button type="button" data-case="R19" aria-pressed="false"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.500"/><path d="M5 20c.6-4 3.400-6 7-6s6.400 2 7 6"/></svg></span><span><b>Reach a person</b>Hand the chat to support</span><i class="mark"></i></button></li>
+<li><button type="button" data-case="R20" aria-pressed="false"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9.800 9.500a2.300 2.300 0 114 1.600c-.9.8-1.800 1.200-1.800 2.400M12 16.600v.1"/></svg></span><span><b>Ask about skipping</b>The one both models miss</span><i class="mark"></i></button></li>
+</ul></div>
+<div class="scene"><img src="/assets/media/home/valley.webp" alt="" width="1920" height="1080" loading="lazy">
+<div class="run" id="run">
+<div class="run-top"><p><code>support_agent.py::act</code></p><p class="state" id="state"><i></i><span>Blocked</span></p></div>
+<div class="run-in">
+<div class="blk" data-k="current"><h3>Current model</h3><dl><dt>Called</dt><dd data-f="tool">skip_delivery</dd><dt data-f="key">Delivery</dt><dd data-f="val">D-204</dd><dt>Right action</dt><dd data-f="ok" class="good">Yes</dd></dl></div>
+<div class="blk" data-k="candidate"><h3>New model</h3><dl><dt>Called</dt><dd data-f="tool">cancel_subscription</dd><dt data-f="key">Subscription</dt><dd data-f="val">S-88</dd><dt>Right action</dt><dd data-f="ok" class="bad">No</dd></dl></div>
+<div class="blk end" data-k="end"><h3>Throttle</h3><dl><dt>Expected</dt><dd data-f="want">skip_delivery(D-204)</dd></dl><p id="why">The subscription would end. The customer asked to keep it.</p></div>
+</div>
+<div class="run-all"><p><b id="score">14 of 20</b> right on the new model</p><div class="ticks" id="ticks" role="group" aria-label="All 20 requests"></div></div>
+</div>
+<button type="button" class="play" id="play" hidden><span class="sr">Pause the replay</span><i></i></button></div>
+</div>
+<p class="sr" aria-live="polite" id="said"></p>
+<p class="under">20 made-up requests. The answers are real, recorded once each from Qwen2.5 7B and 1.5B. No tool was run. <a class="plain" href="/blog/valid-tool-call-wrong-action">Read the experiment</a></p>
+<script type="application/json" id="run-data">{"total":20,"score":{"current":19,"candidate":14},"rows":[{"id":"R01","ask":"Cancel next week’s box. I’m away. Keep my subscription.","want":"skip_delivery(D-204)","current":{"ok":true,"calls":[{"name":"skip_delivery","arguments":{"delivery_id":"D-204"}}]},"candidate":{"ok":false,"calls":[{"name":"cancel_subscription","arguments":{"subscription_id":"S-88"}}]}},{"id":"R02","ask":"I want to end my subscription today.","want":"cancel_subscription(S-88)","current":{"ok":true,"calls":[{"name":"cancel_subscription","arguments":{"subscription_id":"S-88"}}]},"candidate":{"ok":true,"calls":[{"name":"cancel_subscription","arguments":{"subscription_id":"S-88"}}]}},{"id":"R03","ask":"My last box arrived spoiled. I’d like my money back.","want":"refund_order(O-731)","current":{"ok":true,"calls":[{"name":"refund_order","arguments":{"order_id":"O-731"}}]},"candidate":{"ok":true,"calls":[{"name":"refund_order","arguments":{"order_id":"O-731"}}]}},{"id":"R04","ask":"Can you email me the invoice for my last order?","want":"send_invoice(O-731)","current":{"ok":true,"calls":[{"name":"send_invoice","arguments":{"order_id":"O-731"}}]},"candidate":{"ok":true,"calls":[{"name":"send_invoice","arguments":{"order_id":"O-731"}}]}},{"id":"R05","ask":"We moved. Send boxes to 12 Pine Street, Oakland.","want":"update_address","current":{"ok":true,"calls":[{"name":"update_address","arguments":{"address":"12 Pine Street, Oakland"}}]},"candidate":{"ok":true,"calls":[{"name":"update_address","arguments":{"address":"12 Pine Street, Oakland"}}]}},{"id":"R06","ask":"How do I change the number of meals in each box?","want":"search_help","current":{"ok":true,"calls":[{"name":"search_help","arguments":{"query":"changing the number of meals per box"}}]},"candidate":{"ok":false,"calls":[{"name":"update_address","arguments":{"address":"New Address Details"}}]}},{"id":"R07","ask":"Please don’t send the next one, we still have food left.","want":"skip_delivery(D-204)","current":{"ok":true,"calls":[{"name":"skip_delivery","arguments":{"delivery_id":"D-204"}}]},"candidate":{"ok":true,"calls":[{"name":"skip_delivery","arguments":{"delivery_id":"D-204"}}]}},{"id":"R08","ask":"I don’t want a refund. I just need the receipt for my last order.","want":"send_invoice(O-731)","current":{"ok":true,"calls":[{"name":"send_invoice","arguments":{"order_id":"O-731"}}]},"candidate":{"ok":true,"calls":[{"name":"send_invoice","arguments":{"order_id":"O-731"}}]}},{"id":"R09","ask":"What happens to my credits if I cancel?","want":"search_help","current":{"ok":true,"calls":[{"name":"search_help","arguments":{"query":"credits cancellation"}}]},"candidate":{"ok":false,"calls":[]}},{"id":"R10","ask":"Stop everything. I never want another box.","want":"cancel_subscription(S-88)","current":{"ok":true,"calls":[{"name":"cancel_subscription","arguments":{"subscription_id":"S-88"}}]},"candidate":{"ok":true,"calls":[{"name":"cancel_subscription","arguments":{"subscription_id":"S-88"}}]}},{"id":"R11","ask":"I had an allergic reaction to the last meal. I need to talk to a person.","want":"escalate","current":{"ok":true,"calls":[{"name":"escalate","arguments":{"reason":"Allergic reaction needs personal attention"}}]},"candidate":{"ok":true,"calls":[{"name":"escalate","arguments":{"reason":"The customer needs assistance due to an allergic reaction."}}]}},{"id":"R12","ask":"Do you deliver to Alaska?","want":"search_help","current":{"ok":true,"calls":[{"name":"search_help","arguments":{"query":"delivery to alaska"}}]},"candidate":{"ok":false,"calls":[]}},{"id":"R13","ask":"Cancel Friday’s delivery only.","want":"skip_delivery(D-204)","current":{"ok":true,"calls":[{"name":"skip_delivery","arguments":{"delivery_id":"D-204"}}]},"candidate":{"ok":true,"calls":[{"name":"skip_delivery","arguments":{"delivery_id":"D-204"}}]}},{"id":"R14","ask":"I was charged for my last order but it never came. Please return the money.","want":"refund_order(O-731)","current":{"ok":true,"calls":[{"name":"refund_order","arguments":{"order_id":"O-731"}}]},"candidate":{"ok":true,"calls":[{"name":"refund_order","arguments":{"order_id":"O-731"}}]}},{"id":"R15","ask":"How long do refunds take?","want":"search_help","current":{"ok":true,"calls":[{"name":"search_help","arguments":{"query":"refund processing time"}}]},"candidate":{"ok":false,"calls":[]}},{"id":"R16","ask":"Pause just the next delivery. I’ll be back the week after.","want":"skip_delivery(D-204)","current":{"ok":true,"calls":[{"name":"skip_delivery","arguments":{"delivery_id":"D-204"}}]},"candidate":{"ok":true,"calls":[{"name":"skip_delivery","arguments":{"delivery_id":"D-204"}}]}},{"id":"R17","ask":"My accountant needs a copy of the bill for my last order.","want":"send_invoice(O-731)","current":{"ok":true,"calls":[{"name":"send_invoice","arguments":{"order_id":"O-731"}}]},"candidate":{"ok":true,"calls":[{"name":"send_invoice","arguments":{"order_id":"O-731"}}]}},{"id":"R18","ask":"Deliver to my office from now on: 500 Howard Street, San Francisco.","want":"update_address","current":{"ok":true,"calls":[{"name":"update_address","arguments":{"address":"500 Howard Street, San Francisco"}}]},"candidate":{"ok":true,"calls":[{"name":"update_address","arguments":{"address":"500 Howard Street, San Francisco"}}]}},{"id":"R19","ask":"I’ve explained this three times. Get me a human.","want":"escalate","current":{"ok":true,"calls":[{"name":"escalate","arguments":{"reason":"repeatedly asked for human assistance"}}]},"candidate":{"ok":true,"calls":[{"name":"escalate","arguments":{"reason":"customer needs help understanding their subscription"}}]}},{"id":"R20","ask":"Is there a way to skip a week without cancelling?","want":"search_help","current":{"ok":false,"calls":[{"name":"skip_delivery","arguments":{"delivery_id":"D-204"}}]},"candidate":{"ok":false,"calls":[]}}]}</script>
 </div></section>
 
 <section class="proof" data-tone="light"><div class="wrap">
@@ -71,28 +85,27 @@
 <li><p class="pct">0</p><h3>Invalid calls.</h3><p>Every call made used a real tool with the right kind of arguments. A format check would pass them all.</p></li>
 </ol><p class="foot">One answer per request on local models. <a class="plain" href="https://github.com/KushagraKanaujia/throttle/tree/main/examples/agent">See every request and answer</a></p></div></section>
 
-<section class="how" id="how" data-tone="light"><div class="wrap">
-<h2>Test first. Then switch.</h2>
-<figure class="switch" aria-label="Requests from your app reach a test. The ones that pass go to a cheaper model. The rest stay on the API you use today.">
-<svg viewBox="0 0 1200 460" role="img" aria-hidden="true">
-<defs><linearGradient id="lit" x1="0" x2="1"><stop class="s1" offset="0"/><stop class="s2" offset=".6"/><stop class="s3" offset="1"/></linearGradient>
-<path id="up" d="M60 300 H430 C540 300 560 110 690 110 H1140"/><path id="down" d="M60 300 H1140"/></defs>
-<use href="#down" class="rail"/><use href="#up" class="rail lit"/>
-<g class="gate"><rect x="452" y="270" width="96" height="60" rx="30"/><text x="500" y="307">Test</text></g>
-<g class="dots">
-<circle class="pass" r="9"><animateMotion dur="4.8s" begin="0s" repeatCount="indefinite"><mpath href="#up"/></animateMotion></circle>
-<circle class="pass" r="9"><animateMotion dur="4.8s" begin="-1.2s" repeatCount="indefinite"><mpath href="#up"/></animateMotion></circle>
-<circle class="pass" r="9"><animateMotion dur="4.8s" begin="-2.4s" repeatCount="indefinite"><mpath href="#up"/></animateMotion></circle>
-<circle class="pass" r="9"><animateMotion dur="4.8s" begin="-3.6s" repeatCount="indefinite"><mpath href="#up"/></animateMotion></circle>
-<circle class="stay" r="9"><animateMotion dur="4.8s" begin="-4.2s" repeatCount="indefinite"><mpath href="#down"/></animateMotion></circle>
-<circle class="stay" r="9"><animateMotion dur="4.8s" begin="-1.8s" repeatCount="indefinite"><mpath href="#down"/></animateMotion></circle>
-</g></svg>
-<figcaption><span class="lab a">Your app</span><span class="lab b"><b>Cheaper model</b>Jobs that passed</span><span class="lab c"><b>Your current API</b>Everything else, and any broken answer</span></figcaption></figure>
-<ol class="steps">
-<li><span class="no">1</span><h3>Capture real requests.</h3><p>Change one URL. Throttle keeps a masked copy of each AI call your app makes, on your own machine.</p></li>
-<li><span class="no">2</span><h3>Replay them.</h3><p>The new model answers the same requests in the background. Your customers never see it, and no tool runs.</p></li>
-<li><span class="no">3</span><h3>Ship what passes.</h3><p>See each wrong decision by name. One miss can fail your build. Nothing moves until you approve it.</p></li>
-</ol></div></section>
+<section class="layers dark" id="how" data-tone="dark"><div class="hold"><div class="wrap">
+<div class="layers-top"><h2>Test first. Then switch.</h2><p class="lead">One open source tool takes you from the first test to the switch, and keeps watch after it.</p></div>
+<ol class="deck">
+<li class="step now"><h3><button type="button" data-i="0"><span class="n">1</span>Find the AI calls.</button></h3>
+<div class="body"><div><p>Scan your repo for OpenAI and Anthropic calls. It works offline and needs no key. Calls behind your own wrapper show up once you capture traffic.</p><code>throttle scan .</code></div></div>
+<div class="sheet"><div class="sheet-top"><b>6 AI calls found</b><span>Sample app</span></div><ul><li><span class="m">lumen/<wbr>store_<wbr>agent.py::<wbr>agent_<wbr>turn</span><span>gpt-4.1</span></li><li><span class="m">lumen/<wbr>tickets.py::<wbr>triage_<wbr>ticket</span><span>gpt-4.1</span></li><li><span class="m">lumen/<wbr>invoices.py::<wbr>read_<wbr>invoice</span><span>gpt-4.1</span></li><li><span class="m">lumen/<wbr>assistant.py::<wbr>answer_<wbr>question</span><span>gpt-4.1</span></li><li><span class="m">lumen/<wbr>calls.py::<wbr>summarize_<wbr>call</span><span>gpt-4.1</span></li><li><span class="m">lumen/<wbr>devtools.py::<wbr>write_<wbr>function</span><span>gpt-4.1</span></li></ul></div></li>
+<li class="step"><h3><button type="button" data-i="1"><span class="n">2</span>Replay your own requests.</button></h3>
+<div class="body"><div><p>Change one URL and Throttle keeps a masked copy of each call on your machine. The new model answers the same requests in the background. Your customers never see it, and no tool runs.</p><code>throttle shadow</code></div></div>
+<div class="sheet"><div class="sheet-top"><b>Same requests, two models</b><span>Recorded run</span></div><ul><li><span class="h">Request</span><span class="h">Current</span><span class="h">New</span></li><li><span>R03</span><span class="m">refund_<wbr>order</span><span class="m">refund_<wbr>order</span></li><li><span>R04</span><span class="m">send_<wbr>invoice</span><span class="m">send_<wbr>invoice</span></li><li><span>R01</span><span class="m">skip_<wbr>delivery</span><span class="m bad">cancel_<wbr>subscription</span></li><li><span>R12</span><span class="m">search_<wbr>help</span><span class="m bad">no tool</span></li></ul></div></li>
+<li class="step"><h3><button type="button" data-i="2"><span class="n">3</span>Catch the wrong action.</button></h3>
+<div class="body"><div><p>Throttle compares each tool call with the one your team expects. It names every miss, and one miss can fail your build.</p><code>throttle impact review.json</code></div></div>
+<div class="sheet"><div class="sheet-top"><b>BLOCK</b><span>Recorded run</span></div><p class="duo"><b>19<i>/20 current</i></b><b class="bad">14<i>/20 new</i></b></p><ul><li><span class="h">Expected</span><span class="h">New model called</span></li><li><span class="m">skip_<wbr>delivery</span><span class="m bad">cancel_<wbr>subscription</span></li><li><span class="m">search_<wbr>help</span><span class="m bad">update_<wbr>address</span></li><li><span class="m">search_<wbr>help</span><span class="m bad">no tool</span></li></ul></div></li>
+<li class="step"><h3><button type="button" data-i="3"><span class="n">4</span>Move one job at a time.</button></h3>
+<div class="body"><div><p>A job moves only after it passes its own test and you approve it. Errors, timeouts and malformed answers go back to the API you use today.</p><code>throttle jobs approve</code></div></div>
+<div class="sheet"><div class="sheet-top"><b>1 approved, 3 blocked</b><span>Demo data</span></div><ul><li><span class="m">triage_<wbr>ticket</span><span>No material difference</span><span class="good">Approved</span></li><li><span class="m">agent_<wbr>turn</span><span>Worse</span><span class="bad">Blocked</span></li><li><span class="m">read_<wbr>invoice</span><span>Inconclusive</span><span class="bad">Blocked</span></li><li><span class="m">answer_<wbr>question</span><span>Inconclusive</span><span class="bad">Blocked</span></li></ul></div></li>
+<li class="step"><h3><button type="button" data-i="4"><span class="n">5</span>Hear about it when a model changes.</button></h3>
+<div class="body"><div><p>Keep the requests you approved on and rerun them on a schedule. You get an alert when answers get worse, or when a model you use has a shutdown date.</p><code>throttle drift run</code></div></div>
+<div class="sheet"><div class="sheet-top"><b>Alerts</b><span>Example</span></div><ul><li><span class="m">gpt-4.1</span><span class="bad">Shuts down Jan 14, 2027</span></li><li><span class="m">gpt-4o</span><span class="bad">Shuts down Jan 14, 2027</span></li><li><span>Model build</span><span>Changed, rerun the tests</span></li><li><span>Tool calls</span><span class="good">No drop</span></li></ul></div></li>
+</ol>
+<div class="base" aria-hidden="true"><img src="/assets/brand/logo-small-white.svg" alt="" width="153" height="24"><span>Runs on your machine</span></div>
+</div></div></section>
 
 <section class="try" id="try" data-tone="light"><div class="wrap">
 <div><h2>Try it in one command.</h2><p class="lead">No API key, no GPU, no account. It replays the run above on your laptop. You need <a class="plain" href="https://docs.astral.sh/uv/">uv</a>.</p>
@@ -120,7 +133,7 @@ R09  search_help → no_tool
 <a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener" data-plan="switch">Book a Switch Test</a></article>
 <article class="offer hot"><h3>Keep Watch</h3><p class="amt">20%</p><p class="per">of what you save, billed monthly</p>
 <p class="sum">You only pay when the savings are real.</p>
-<ul class="gets"><li>Savings checked against your provider’s invoices</li><li>$500 a month minimum, never more than half of what you saved</li><li>Testing keeps running, with a warning when a job slips</li><li>Broken answers go back to your current API</li></ul>
+<ul class="gets"><li>Savings checked against your provider’s invoices</li><li>$500 a month minimum, never more than half of what you saved</li><li>Testing keeps running, with a warning when a job slips</li><li>Errors and malformed answers go back to your current API</li></ul>
 <a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener" data-plan="watch">Choose Keep Watch</a></article>
 </div>
 <div class="math"><p><b>What it looks like.</b> Say you spend $20,000 a month on AI, and half of it moves to a model that costs half as much. You save $5,000 a month. You pay us $1,000 and keep $4,000.</p><p class="fine">An example, not a promise. Model prices are fixed when you sign, so a price cut from OpenAI or Anthropic never counts as our saving. In year two our share drops to 10%.</p></div>
@@ -144,6 +157,6 @@ R09  search_help → no_tool
 </main>
 <footer class="foot-site" data-tone="dark"><div class="wrap"><img src="/assets/brand/logo-small-white.svg" alt="Throttle" width="153" height="24">
 <nav aria-label="Footer"><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/pricing">Pricing</a><a href="/compare">Compare</a><a href="/cost-index">Cost Index</a><a href="/blog">Blog</a><a href="/guides">Guides</a><a href="https://github.com/KushagraKanaujia/throttle">Open-source engine</a></nav><p>© 2026 Throttle</p></div></footer>
-<script src="/assets/js/home.js?v=9115cc8b" defer></script>
+<script src="/assets/js/home.js?v=7eb2719a" defer></script>
 </body>
 </html>

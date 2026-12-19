@@ -18,12 +18,11 @@
   var kick = function () { if (!raf) raf = requestAnimationFrame(frame); };
   addEventListener("scroll", kick, { passive: true }); addEventListener("resize", kick); kick();
 
-  /* The film and the switch run only while you can see them */
-  var v = hero.querySelector("video"), svg = document.querySelector(".switch svg");
-  if (rm) { v.removeAttribute("autoplay"); v.pause(); if (svg) { svg.pauseAnimations(); svg.setCurrentTime(2.2); } }
+  /* The film runs only while you can see it */
+  var v = hero.querySelector("video");
+  if (rm) { v.removeAttribute("autoplay"); v.pause(); }
   else {
     new IntersectionObserver(function (e) { e[0].isIntersecting ? v.play().catch(function () {}) : v.pause(); }).observe(v);
-    if (svg) new IntersectionObserver(function (e) { e[0].isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations(); }, { rootMargin: "100px" }).observe(svg);
   }
 
   /* Price buttons pick the plan. The form posts to /api/assessment; if that is not set up, it opens a prefilled email so no lead is lost. */
@@ -58,33 +57,92 @@
     });
   }
 
-  /* Tool call example: every row comes from the recorded run that scripts/build.py embeds. */
-  var store = document.getElementById("run-data"), asks = document.getElementById("asks");
-  if (store && asks) {
-    var run = JSON.parse(store.textContent), side = "candidate", pick = 0, el = function (id) { return document.getElementById(id); };
-    var WHY = {
-      R01: "In a live app, the subscription ends. The customer asked to keep it, and your logs show a successful call.",
-      R06: "The customer asked a question. The model tried to overwrite their address with made-up text.",
-      R12: "The model called nothing, so the question never reached the help search.",
-      R20: { current: "The customer only asked if they could skip. The current model tried to skip a box.", candidate: "The model called nothing. The current model gets this one wrong too." }
-    };
-    var show = function (calls) { return calls.length ? calls.map(function (c) { return c.name + "(" + Object.keys(c.arguments).map(function (k) { var v = String(c.arguments[k]); return /_id$/.test(k) ? v : "“" + v + "”"; }).join(", ") + ")"; }).join(" + ") : "no tool"; };
-    var rows = run.rows.map(function (row, i) {
-      var b = document.createElement("button"); b.type = "button"; b.append(row.ask, document.createElement("span"));
-      b.addEventListener("click", function () { pick = i; draw(); }); asks.append(b); return b;
+  /* Live example: every value comes from the recorded run that scripts/build.py embeds. */
+  var store = document.getElementById("run-data"), panel = document.getElementById("run");
+  if (store && panel) {
+    var run = JSON.parse(store.textContent), byId = {}, el = function (id) { return document.getElementById(id); };
+    run.rows.forEach(function (r) { byId[r.id] = r; });
+    var NOTHING = "It called nothing, so the question was never looked up.";
+    var WHY = { R01: "The subscription would end. The customer asked to keep it.", R06: "It would replace the customer’s address with made-up text.", R09: NOTHING, R12: NOTHING, R15: NOTHING, R20: "Both models miss this one. An old mistake still blocks." };
+    var KEYS = { delivery_id: "Delivery", subscription_id: "Subscription", order_id: "Order", address: "Address", query: "Search", reason: "Reason" };
+    var picks = [].slice.call(document.querySelectorAll("#jobs button")), blocks = [].slice.call(panel.querySelectorAll(".blk"));
+    var scene = panel.parentNode, play = el("play"), timers = [], auto = !rm, seen = false, now = "R01";
+    var field = function (box, f) { return box.querySelector('[data-f="' + f + '"]'); };
+    var ticks = run.rows.map(function (r) {
+      var b = document.createElement("button"); b.type = "button"; b.className = r.candidate.ok ? "" : "bad";
+      b.setAttribute("aria-label", r.id + ", new model " + (r.candidate.ok ? "right" : "wrong")); b.title = r.id;
+      b.addEventListener("click", function () { choose(r.id); }); el("ticks").append(b); return b;
     });
-    var tabs = [].slice.call(document.querySelectorAll(".seg button"));
-    var draw = function () {
-      run.rows.forEach(function (row, i) { var ok = row[side].ok, m = rows[i].lastChild; m.textContent = ok ? "Right" : "Wrong"; m.className = ok ? "" : "miss"; rows[i].setAttribute("aria-pressed", String(i === pick)); });
-      tabs.forEach(function (t) { t.setAttribute("aria-pressed", String(t.dataset.side === side)); });
-      var row = run.rows[pick], now = row[side], why = WHY[row.id];
-      el("score").textContent = run.score[side] + " of " + run.total;
-      el("ask").textContent = "“" + row.ask + "”"; el("want").textContent = row.want;
-      el("call").className = "call " + (now.ok ? "good" : "bad"); el("call").firstElementChild.textContent = show(now.calls);
-      el("why").textContent = now.ok ? "This is the action the customer asked for." : typeof why === "string" ? why : why[side];
+    var state = function (text, kind) { el("state").className = "state " + kind; el("state").lastChild.textContent = text; };
+    var fill = function (box, side) {
+      var call = side.calls[0], key = call && Object.keys(call.arguments)[0], val = key ? String(call.arguments[key]) : "none";
+      field(box, "tool").textContent = call ? call.name : "no tool";
+      field(box, "key").textContent = key ? KEYS[key] || key : "Arguments";
+      field(box, "val").textContent = val; field(box, "val").title = val;
+      field(box, "ok").textContent = side.ok ? "Yes" : "No"; field(box, "ok").className = side.ok ? "good" : "bad";
     };
-    tabs.forEach(function (t) { t.addEventListener("click", function () { side = t.dataset.side; draw(); }); });
-    draw();
+    var show = function (id, animate) {
+      timers.forEach(clearTimeout); timers = []; now = id;
+      var r = byId[id], ok = r.candidate.ok, name = ok ? (r.current.ok ? "Kept" : "Fix") : r.current.ok ? "Regression" : "Unresolved";
+      el("case-id").textContent = id; el("ask").textContent = "“" + r.ask + "”";
+      picks.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.case === id)); });
+      var list = el("jobs"), on = picks.find(function (b) { return b.dataset.case === id; });
+      if (on && list.scrollWidth > list.clientWidth + 4) list.scrollTo({ left: on.offsetLeft - list.offsetLeft - 20, behavior: rm ? "auto" : "smooth" });
+      ticks.forEach(function (b, i) { b.setAttribute("aria-pressed", String(run.rows[i].id === id)); });
+      var finish = function () { state(ok ? "Passed" : "Blocked", ok ? "good" : ""); el("chip").textContent = name; el("chip").className = "chip " + (ok ? "good" : "bad"); };
+      var put = function () { fill(blocks[0], r.current); fill(blocks[1], r.candidate); field(blocks[2], "want").textContent = r.want; el("why").textContent = WHY[id] || "Right action. This request passes."; };
+      if (!animate) { put(); blocks.forEach(function (b) { b.classList.remove("wait"); }); finish(); return; }
+      state("Replaying", "busy"); el("chip").textContent = "Replaying"; el("chip").className = "chip";
+      blocks.forEach(function (b) { b.classList.add("wait"); });
+      timers.push(setTimeout(put, 240));
+      blocks.forEach(function (b, i) { timers.push(setTimeout(function () { b.classList.remove("wait"); if (i === 2) finish(); }, 320 + i * 620)); });
+    };
+    var next = 0, wait = function () {
+      clearTimeout(next); if (!auto || !seen) return;
+      next = setTimeout(function () { var i = picks.findIndex(function (b) { return b.dataset.case === now; }); show(picks[(i + 1) % picks.length].dataset.case, true); wait(); }, 6500);
+    };
+    var setAuto = function (on) { auto = on; play.classList.toggle("off", !on); play.firstChild.textContent = on ? "Pause the replay" : "Play the replay"; wait(); };
+    var choose = function (id) {
+      setAuto(false); show(id, !rm); var r = byId[id];
+      el("said").textContent = id + ". New model " + (r.candidate.ok ? "right" : "wrong") + ". " + el("ask").textContent;
+    };
+    picks.forEach(function (b) {
+      var ok = byId[b.dataset.case].candidate.ok, m = b.querySelector(".mark"); m.textContent = ok ? "Right" : "Wrong"; m.className = ok ? "mark" : "mark bad";
+      b.addEventListener("click", function () { choose(b.dataset.case); });
+    });
+    play.addEventListener("click", function () { setAuto(!auto); });
+    el("score").textContent = run.score.candidate + " of " + run.total; show("R01", false);
+    if (!rm) {
+      play.hidden = false;
+      new IntersectionObserver(function (e) { var was = seen; seen = e[0].isIntersecting; scene.classList.toggle("seen", seen); if (seen && !was && auto) show(now, true); wait(); }, { threshold: .35 }).observe(scene);
+    }
+  }
+
+  /* Layers: scroll picks the sheet. Phones, short windows and reduced motion get the plain stacked list. */
+  var layers = document.querySelector(".layers");
+  if (layers) {
+    var steps = [].slice.call(layers.querySelectorAll(".step")), big = matchMedia("(min-width: 1080px) and (min-height: 680px)"), at = -1;
+    steps.forEach(function (s, i) { s.style.setProperty("--i", i); });
+    var pickStep = function (i) {
+      if (i === at) return; at = i; layers.style.setProperty("--at", i);
+      steps.forEach(function (s, n) { s.classList.toggle("now", n === i); s.classList.toggle("gone", n < i); s.querySelector("button").setAttribute("aria-expanded", String(n === i)); });
+    };
+    var read = function () {
+      if (!layers.classList.contains("on")) return;
+      var b = layers.getBoundingClientRect(); pickStep(Math.min(steps.length - 1, Math.floor(clamp(-b.top / (b.height - innerHeight)) * steps.length)));
+    };
+    var mode = function () {
+      var on = big.matches && !rm; layers.classList.toggle("on", on);
+      layers.style.setProperty("--z", Math.min(1.24, Math.max(.8, Math.min(innerWidth / 1440, innerHeight / 860))).toFixed(3));
+      steps.forEach(function (s) { var b = s.querySelector("button"); b.disabled = !on; if (!on) b.removeAttribute("aria-expanded"); });
+      at = -1; read();
+    };
+    steps.forEach(function (s, i) {
+      s.querySelector("button").addEventListener("click", function () {
+        var b = layers.getBoundingClientRect(); scrollTo({ top: scrollY + b.top + (b.height - innerHeight) * (i + .5) / steps.length, behavior: "smooth" });
+      });
+    });
+    addEventListener("scroll", read, { passive: true }); addEventListener("resize", mode); mode();
   }
   var copy = document.getElementById("copy");
   if (copy) copy.addEventListener("click", function () {

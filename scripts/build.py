@@ -36,11 +36,8 @@ def put(page, name, content):
     return pat.sub(lambda m: m.group(1) + "\n" + content.rstrip("\n") + "\n" + m.group(2), page)
 
 
-SHOWN = ["R01", "R03", "R06", "R12", "R19", "R20"]
-
-
 def run_data():
-    """The six rows on the homepage, from the recorded run. Scores count all 20 requests."""
+    """All 20 rows of the recorded run, for the live example on the homepage."""
     cases = json.loads((ROOT / "assets/data/agent-20.json").read_text())["cases"]
     asks = json.loads((ROOT / "assets/data/agent-settings.json").read_text())["requests"]
 
@@ -51,12 +48,11 @@ def run_data():
 
     rows = []
     for case in cases:
-        if case["id"] in SHOWN:
-            row = {"id": case["id"], "ask": asks[case["id"]].replace("'", "\u2019"),
-                   "want": case["expected"] + ("(" + ", ".join(case["arguments"].values()) + ")" if "arguments" in case else "")}
-            for side in ("current", "candidate"):
-                row[side] = {"ok": right(case, side), "calls": case[side]}
-            rows.append(row)
+        row = {"id": case["id"], "ask": asks[case["id"]].replace("'", "\u2019"),
+               "want": case["expected"] + ("(" + ", ".join(case["arguments"].values()) + ")" if "arguments" in case else "")}
+        for side in ("current", "candidate"):
+            row[side] = {"ok": right(case, side), "calls": case[side]}
+        rows.append(row)
     doc = {"total": len(cases), "score": {s: sum(right(c, s) for c in cases) for s in ("current", "candidate")}, "rows": rows}
     return json.dumps(doc, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
