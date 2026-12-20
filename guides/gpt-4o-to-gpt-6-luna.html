@@ -104,8 +104,11 @@ Use 'max_completion_tokens' instead.</code></pre>
 
 <h2 id="find">Find the lines in your code</h2>
 <pre class="lang-sh"><code>pip install -U throttle-pro
-throttle scan . --to gpt-6-luna</code></pre>
-<p>It prints each line the new model would refuse, with the fix. It reads your code on your computer, needs no API key and calls no model. It checks direct OpenAI and Anthropic calls in Python, JavaScript and TypeScript. It can miss a setting your app picks while it runs, so send one real request before you switch.</p>
+throttle scan .</code></pre>
+<p>It lists the lines that name a model with a shutdown date, in most languages and in config files. For direct OpenAI and Anthropic calls in Python, JavaScript and TypeScript, it also lists each setting the new model refuses, with the fix.</p>
+<p>It reads your code on your computer, needs no API key and calls no model. It looks for exact names, and it can miss a setting your app picks while it runs. Send one real request before you switch.</p>
+<p>To keep old names from coming back, fail the build on them:</p>
+<pre class="lang-sh"><code>throttle scan . --check</code></pre>
 
 <h2 id="actions">Then check what the new model does</h2>
 <p>An error is easy to notice. A wrong action is not. A customer asks to skip a week, and the new model cancels the subscription. That call returns no error.</p>
