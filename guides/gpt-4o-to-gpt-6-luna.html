@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving from GPT-4o to GPT-6 Luna: what breaks · Throttle</title>
+<meta name="description" content="OpenAI shuts down gpt-4o and gpt-4.1 on January 14, 2027. Four settings that stop working on gpt-6-luna, the exact errors, and the fix for each.">
+<meta name="author" content="Throttle">
+<meta name="theme-color" content="#F2EDEC">
+<link rel="canonical" href="https://www.throttle-pro.com/guides/gpt-4o-to-gpt-6-luna">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Throttle">
+<meta property="og:title" content="Moving from GPT-4o to GPT-6 Luna: what breaks · Throttle">
+<meta property="og:description" content="OpenAI shuts down gpt-4o and gpt-4.1 on January 14, 2027. Four settings that stop working on gpt-6-luna, the exact errors, and the fix for each.">
+<meta property="og:url" content="https://www.throttle-pro.com/guides/gpt-4o-to-gpt-6-luna">
+<meta property="og:image" content="https://www.throttle-pro.com/assets/og.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Moving from GPT-4o to GPT-6 Luna: what breaks · Throttle">
+<meta name="twitter:description" content="OpenAI shuts down gpt-4o and gpt-4.1 on January 14, 2027. Four settings that stop working on gpt-6-luna, the exact errors, and the fix for each.">
+<meta name="twitter:image" content="https://www.throttle-pro.com/assets/og.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Moving from GPT-4o or GPT-4.1 to GPT-6 Luna: what breaks", "description": "OpenAI shuts down gpt-4o and gpt-4.1 on January 14, 2027. Four settings that stop working on gpt-6-luna, the exact errors, and the fix for each.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "mainEntityOfPage": "https://www.throttle-pro.com/guides/gpt-4o-to-gpt-6-luna", "image": "https://www.throttle-pro.com/assets/og.jpg", "wordCount": 354, "keywords": "gpt-4o shutdown, gpt-4.1 to gpt-6-luna, function tools with reasoning_effort are not supported", "author": {"@type": "Organization", "name": "Throttle", "url": "https://www.throttle-pro.com/"}, "publisher": {"@type": "Organization", "name": "Throttle", "url": "https://www.throttle-pro.com/", "logo": {"@type": "ImageObject", "url": "https://www.throttle-pro.com/assets/favicon.svg"}}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When do gpt-4o and gpt-4.1 shut down?", "acceptedAnswer": {"@type": "Answer", "text": "OpenAI lists January 14, 2027 for gpt-4o, gpt-4o-mini, gpt-4.1 and gpt-4.1-mini, and names gpt-6-luna as the replacement. Dates can move, so check OpenAI's deprecations page."}}, {"@type": "Question", "name": "Why does gpt-6-luna say function tools with reasoning_effort are not supported?", "acceptedAnswer": {"@type": "Answer", "text": "On Chat Completions, gpt-6-luna accepts tools only when reasoning_effort is none, and it uses medium unless you change it. Set it to none, or move the call to the Responses API."}}, {"@type": "Question", "name": "Can I keep temperature on gpt-6-luna?", "acceptedAnswer": {"@type": "Answer", "text": "Only with reasoning effort set to none. With reasoning on, remove temperature, top_p and logprobs."}}, {"@type": "Question", "name": "Is fixing the errors enough?", "acceptedAnswer": {"@type": "Answer", "text": "No. The errors are the part you can see. The new model can also call a different tool for the same request, with no error at all. Test that before you switch."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Guides", "item": "https://www.throttle-pro.com/guides"}, {"@type": "ListItem", "position": 2, "name": "Moving from GPT-4o or GPT-4.1 to GPT-6 Luna: what breaks", "item": "https://www.throttle-pro.com/guides/gpt-4o-to-gpt-6-luna"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-wide-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=f9e1def6">
+<script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")</script>
+</head>
+<body>
+<!--nav-->
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/" aria-label="Throttle home"><img class="l-b" src="/assets/brand/logo-small-black.svg" alt="" width="153" height="24"><img class="l-w" src="/assets/brand/logo-small-white.svg" alt="" width="153" height="24"></a>
+    <nav class="links" aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/blog">Blog</a>
+      <a href="/guides">Guides</a>
+      <a href="/cost-index">Cost Index</a>
+    </nav>
+    <a class="btn btn-s" href="/pilot">Start a pilot</a>
+    <button class="menu-btn" type="button" popovertarget="menu">Menu</button>
+  </div>
+</header>
+<div class="menu black" id="menu" popover>
+  <div class="menu-top"><img src="/assets/brand/logo-small-white.svg" alt="Throttle" width="153" height="24"><button class="menu-btn" type="button" popovertarget="menu" popovertargetaction="hide">Close</button></div>
+  <nav aria-label="Menu">
+    <a href="/#how">How it works</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/blog">Blog</a>
+    <a href="/guides">Guides</a>
+    <a href="/cost-index">Cost Index</a>
+  </nav>
+  <a class="btn btn-white" href="/pilot">Start a pilot</a>
+</div>
+<!--/nav-->
+
+<main id="main">
+<article class="art">
+  <header class="art-head">
+    <div class="wrap art-head-in">
+      <p class="crumbs"><a href="/guides">Guides</a><span aria-hidden="true">/</span><span>Guide</span></p>
+      <h1>Moving from GPT-4o or GPT-4.1 to <span style="white-space:nowrap">GPT-6 Luna</span>: what breaks</h1>
+      <p class="lede">Changing the model name is often not enough. Here are the four settings that stop working, and what to do about each.</p>
+      <p class="byline"><span class="by-a"><img src="/assets/brand/symbol-small-black.svg" alt="" width="26" height="26"><span>The founder, Throttle</span></span><span class="by-m"><time datetime="2026-12-19">Dec 19, 2026</time><span>2 min read</span></span></p>
+    </div>
+  </header>
+  <div class="art-body">
+    <div class="prose">
+<p>OpenAI <a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">shuts down</a> <code>gpt-4o</code>, <code>gpt-4o-mini</code>, <code>gpt-4.1</code> and <code>gpt-4.1-mini</code> on January 14, 2027. It names <code>gpt-6-luna</code> as the replacement.</p>
+<p>Many people change the model name and get an HTTP 400. On December 19, 2026, GitHub search showed the first error below in 284 issues, across 232 projects.</p>
+
+<h2 id="tools">1. Tools on Chat Completions</h2>
+<pre><code>Function tools with reasoning_effort are not supported for gpt-6-luna
+in /v1/chat/completions.</code></pre>
+<p>Luna thinks before it answers unless you tell it not to. On Chat Completions it <a href="https://developers.openai.com/api/docs/models/gpt-6-luna" target="_blank" rel="noopener">takes tools only with that turned off</a>.</p>
+<pre class="lang-py"><code>client.chat.completions.create(
+    model="gpt-6-luna",
+    reasoning_effort="none",
+    tools=tools,
+    messages=messages,
+)</code></pre>
+<p>If you want tools and reasoning together, move the call to the Responses API.</p>
+
+<h2 id="temperature">2. Temperature, top_p and logprobs</h2>
+<pre><code>Unsupported value: 'temperature' does not support 0.2 with this model.
+Only the default (1) value is supported.</code></pre>
+<p>Luna refuses these <a href="https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md" target="_blank" rel="noopener">while reasoning is on</a>. Set <code>reasoning_effort="none"</code> to keep them, or remove them.</p>
+
+<h2 id="max-tokens">3. max_tokens</h2>
+<pre><code>Unsupported parameter: 'max_tokens' is not supported with this model.
+Use 'max_completion_tokens' instead.</code></pre>
+<p>Rename it. Then check the number. The new limit also counts hidden reasoning, so a low one can return an empty answer.</p>
+
+<h2 id="minimal">4. Reasoning effort “minimal”</h2>
+<p>Some code written for the first GPT-5 models sends <code>"minimal"</code>. Luna does not take it. OpenAI suggests starting with <code>"low"</code>.</p>
+
+<h2 id="find">Find the lines in your code</h2>
+<pre class="lang-sh"><code>pip install -U throttle-pro
+throttle scan .</code></pre>
+<p>It lists the lines that name a model with a shutdown date, in most languages and in config files. For direct OpenAI and Anthropic calls in Python, JavaScript and TypeScript, it also lists each setting the new model refuses, with the fix.</p>
+<p>It reads your code on your computer, needs no API key and calls no model. It looks for exact names, and it can miss a setting your app picks while it runs. Send one real request before you switch.</p>
+<p>To keep old names from coming back, fail the build on them:</p>
+<pre class="lang-sh"><code>throttle scan . --check</code></pre>
+
+<h2 id="actions">Then check what the new model does</h2>
+<p>An error is easy to notice. A wrong action is not. A customer asks to skip a week, and the new model cancels the subscription. That call returns no error.</p>
+<p>Take five requests your agent must get right. Save what each model calls, then compare them:</p>
+<pre class="lang-sh"><code>throttle impact --example > review.json
+throttle impact review.json</code></pre>
+<p>See <a href="/#how">how the comparison works</a>, or <a href="/pilot">bring us the five requests</a>.</p>
+
+<h2 id="faq">FAQ</h2>
+<div class="faq">
+<details><summary>When do gpt-4o and gpt-4.1 shut down?</summary><p>OpenAI lists January 14, 2027 for gpt-4o, gpt-4o-mini, gpt-4.1 and gpt-4.1-mini, and names gpt-6-luna as the replacement. Dates can move, so check OpenAI&#x27;s deprecations page.</p></details>
+<details><summary>Why does gpt-6-luna say function tools with reasoning_effort are not supported?</summary><p>On Chat Completions, gpt-6-luna accepts tools only when reasoning_effort is none, and it uses medium unless you change it. Set it to none, or move the call to the Responses API.</p></details>
+<details><summary>Can I keep temperature on gpt-6-luna?</summary><p>Only with reasoning effort set to none. With reasoning on, remove temperature, top_p and logprobs.</p></details>
+<details><summary>Is fixing the errors enough?</summary><p>No. The errors are the part you can see. The new model can also call a different tool for the same request, with no error at all. Test that before you switch.</p></details>
+</div>
+    </div>
+  </div>
+</article>
+
+<!--read-cta-->
+<section class="read-cta ember" aria-labelledby="rc-h">
+  <div class="wrap rc-in">
+    <div class="rc-main">
+      <h2 id="rc-h" class="h2">Switch AI models without breaking your agent.</h2>
+      <p class="lede">Replay the same requests on a new model and see every wrong tool call before you ship.</p>
+      <div class="act">
+        <a class="btn btn-white" href="/pilot">Start a pilot</a>
+        <a class="txt" href="/#how">How it works</a>
+      </div>
+    </div>
+    <div class="rc-cli">
+      <p class="rc-k">Try it on your laptop</p>
+      <button class="copy" type="button" data-copy="uvx --from throttle-pro throttle impact --demo" aria-label="Copy the demo command"><span class="copy-p" aria-hidden="true">$</span><code>throttle impact --demo</code><span class="copy-state" aria-live="polite">copy</span></button>
+      <p class="rc-fine">Copies one <code>uvx</code> command that installs and runs the demo. No API key and no GPU.</p>
+    </div>
+  </div>
+</section>
+<!--/read-cta-->
+
+<section class="sec-more" aria-label="Related guides">
+  <div class="wrap">
+    <h2 class="h3">Related guides</h2>
+  <ol class="entries">
+    <li><a class="entry" href="/guides/llm-cost-per-million-tokens">
+      <span class="e-k">Calculator</span>
+      <h3 class="e-t">LLM cost per million tokens: the formula, a calculator, and real numbers</h3>
+      <span class="e-d">How to calculate LLM inference cost per million tokens from your GPU price and throughput, with a calculator, a worked example from a real AMD MI300X run, and the pitfalls that make the number wrong.</span>
+          </a></li>
+    <li><a class="entry" href="/guides/tensor-parallel-cost">
+      <span class="e-k">Case study</span>
+      <h3 class="e-t">Tensor parallel size and cost: one GPU vs two for a 72B model</h3>
+      <span class="e-d">Does tensor_parallel_size 2 make tokens cheaper? A measured 1:1 on AMD MI300X: Qwen2.5-72B cost $1.67 per million tokens on one GPU and $2.14 on two, 1.56× faster but 28% more per token.</span>
+          </a></li>
+  </ol>
+  </div>
+</section>
+</main>
+
+<!--foot-->
+<footer class="foot black">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/" aria-label="Throttle home"><img src="/assets/brand/logo-white.svg" alt="" width="220" height="34" loading="lazy"></a>
+        <p class="foot-line">Switch AI models without breaking your agent.</p>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div><h2>Product</h2><ul>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/compare">Why Throttle</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/pilot">Start a pilot</a></li>
+        </ul></div>
+        <div><h2>Read</h2><ul>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="/cost-index">Cost Index</a></li>
+        </ul></div>
+        <div><h2>Company</h2><ul>
+          <li><a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="/security">Security</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="mailto:kush@throttle-pro.com">kush@throttle-pro.com</a></li>
+        </ul></div>
+      </nav>
+    </div>
+    <div class="foot-b">
+      <span>&copy; 2026 Throttle</span>
+      <div class="badges">
+        <a href="https://www.producthunt.com/products/throttle-3?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-throttle-4" target="_blank" rel="noopener noreferrer"><img alt="Throttle on Product Hunt" width="157" height="34" loading="lazy" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1260050&amp;theme=dark&amp;t=1790246355863"></a>
+        <a href="https://fazier.com/launches/www.throttle-pro.com" target="_blank" rel="noopener noreferrer"><img alt="Throttle on Fazier" width="79" height="34" loading="lazy" src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&amp;theme=dark"></a>
+        <a href="https://dang.ai" target="_blank" rel="dofollow noopener"><img alt="Verified on DANG!" width="94" height="34" loading="lazy" src="https://assets.dang.ai/badges/dang-verified-dark.png"></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!--/foot-->
+
+<script src="/assets/js/ember.js?v=f34b1dcd" defer></script>
+<script src="/assets/js/site.js?v=6fd41491" defer></script>
+</body>
+</html>
