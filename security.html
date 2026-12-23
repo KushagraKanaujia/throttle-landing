@@ -67,12 +67,12 @@
       <p class="crumbs"><a href="/">Throttle</a><span aria-hidden="true">/</span><span>Security</span></p>
       <h1>What Throttle runs, what it sends, and what it keeps.</h1>
       <p class="lede">Throttle&rsquo;s code is public, so you do not have to take this page on trust. Each line links to the code that does it.</p>
-      <p class="byline"><span class="by-a"><img src="/assets/brand/symbol-small-black.svg" alt="" width="26" height="26"><span>The founder, Throttle</span></span><span class="by-m"><span>Updated <time datetime="2026-12-16">Dec 16, 2026</time></span></span></p>
+      <p class="byline"><span class="by-a"><img src="/assets/brand/symbol-small-black.svg" alt="" width="26" height="26"><span>The founder, Throttle</span></span><span class="by-m"><span>Updated <time datetime="2026-12-22">Dec 22, 2026</time></span></span></p>
     </div>
   </header>
   <div class="art-body">
     <div class="prose">
-<p>Throttle is software you run, not a service you send data to. This page says what each part of it does with your data, and links every line to the code that does it. It was checked against version 0.9.0 (commit <code>36b780e</code>) on Dec 16, 2026.</p>
+<p>Throttle is software you run, not a service you send data to. This page says what each part of it does with your data, and links every line to the code that does it. It was checked against version 0.9.2 (commit <code>e19e62d</code>) on Dec 22, 2026.</p>
 
 <h2 id="short">The short version</h2>
 <ul>
@@ -119,6 +119,7 @@
 <tr><td><code>ledger/</code></td><td>The savings record, month by month.</td></tr>
 </tbody></table></div>
 <p>Auth headers are never written to disk. To delete everything, delete the folder.</p>
+<p>One more folder, only if the Throttle desktop app is on the computer. The app creates <code>~/.throttle/app/runs</code>, and each finished check saves a short summary there for the app to show: case IDs, tool and argument names, model names, file paths and prices. Prompts, answers, argument values and keys are never written. Without that folder nothing is saved, CI never writes it, and <code>THROTTLE_APP=off</code> turns it off (<a href="https://github.com/KushagraKanaujia/throttle/blob/main/src/throttle/own/appfeed.py" target="_blank" rel="noopener"><code>appfeed.py</code></a>).</p>
 
 <h3 id="redaction">Redaction modes</h3>
 <p>Pick one with <code>throttle capture --redact</code> (<a href="https://github.com/KushagraKanaujia/throttle/blob/main/src/throttle/own/redact.py" target="_blank" rel="noopener"><code>redact.py</code></a>):</p>
@@ -151,7 +152,7 @@
 <p>No SOC 2 yet. Throttle is a young company and has not been audited. The public code is the proof: your team can read every line that touches your data, run it in your own cloud, and pin the exact commit it reviewed, in the Action and in <code>pip install</code>.</p>
 
 <h2 id="website">This website</h2>
-<p>The signup form is the only place Throttle the company gets data from you. <a href="/privacy">Privacy</a> says what it sends and where.</p>
+<p>Throttle the company only gets data from you when you book a call or email us. <a href="/privacy">Privacy</a> says what is sent and where.</p>
 
 <h2 id="report">Report a security issue</h2>
 <p>Email <a href="mailto:kush@throttle-pro.com?subject=Security">kush@throttle-pro.com</a> with &ldquo;Security&rdquo; in the subject. Please do not open a public GitHub issue for a vulnerability. The policy is in <a href="https://github.com/KushagraKanaujia/throttle/blob/main/SECURITY.md" target="_blank" rel="noopener"><code>SECURITY.md</code></a>.</p>
