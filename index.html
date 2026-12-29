@@ -32,7 +32,7 @@
 <link rel="preload" href="/assets/fonts/archivo-wide-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=b4ceefa7">
+<link rel="stylesheet" href="/assets/css/site.css?v=b684fc44">
 <script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")</script>
 </head>
 <body>
@@ -87,16 +87,17 @@
         <div class="diff-ask">
           <span class="diff-k">Request <code>R01</code>. The customer wrote:</span>
           <blockquote>&ldquo;Cancel next week&rsquo;s box. I&rsquo;m away. Keep my subscription.&rdquo;</blockquote>
+          <span class="diff-right">Right action: <code>skip_delivery</code></span>
         </div>
         <ol class="diff-rows">
           <li class="diff-row ok">
             <span class="diff-who">Current model <code>qwen2.5:7b</code></span>
-            <span class="diff-call"><code>skip_delivery</code><span class="pill ok">Right action</span></span>
+            <span class="diff-call"><code>skip_delivery</code></span>
             <span class="diff-what">Skips one delivery. The subscription stays active.</span>
           </li>
           <li class="diff-row bad">
             <span class="diff-who">New model <code>qwen2.5:1.5b</code></span>
-            <span class="diff-call"><code>cancel_subscription</code><span class="pill no">Wrong action</span><span class="pill risk">High risk</span></span>
+            <span class="diff-call"><code>cancel_subscription</code><span class="pill risk">high risk</span><span class="pill no">Now wrong</span></span>
             <span class="diff-what">Ends the subscription for good. All future deliveries stop.</span>
           </li>
         </ol>
@@ -110,7 +111,7 @@
   <div class="wrap">
     <div class="problem-in">
     <div class="problem-h">
-      <h2 id="problem-h" class="h2">Both calls are valid. Only one is right.</h2>
+      <h2 id="problem-h" class="h2">Both calls are valid. Only one is right</h2>
       <p>The new model&rsquo;s call passes every check a schema can do. Nothing errors and no alert fires. The customer just loses the subscription they asked to keep.</p>
     </div>
     <table class="checks">
@@ -129,8 +130,8 @@
 
 <section class="sec" id="how" aria-labelledby="how-h">
   <div class="wrap">
-    <div class="sh">
-      <h2 id="how-h" class="h2">It checks the action, request by request.</h2>
+    <div class="sh one">
+      <h2 id="how-h" class="h2">It checks the action, request by request</h2>
       <p>A fix on one request never hides a new mistake on another. One wrong action is enough to block the change.</p>
     </div>
     <div class="how-in">
@@ -166,13 +167,13 @@ R20  UNRESOLVED  skip_delivery -> <span class="t-k">no_tool</span>
 <section class="sec white" id="report" aria-labelledby="report-h">
   <div class="wrap">
     <div class="sh one">
-      <h2 id="report-h" class="h2">A report the whole team can read.</h2>
+      <h2 id="report-h" class="h2">A report the whole team can read</h2>
       <p>The riskiest wrong action comes first, then every request side by side. It is one file, and nothing in it loads from the internet.</p>
     </div>
     <figure class="shot">
       <a class="shot-frame" href="/demo/agent-check" aria-label="Open the full demo report">
-        <picture><source media="(max-width: 640px)" srcset="/assets/media/home/report-cases-phone.jpg" width="860" height="1520">
-        <img src="/assets/media/home/report-cases-1280.jpg" srcset="/assets/media/home/report-cases-1280.jpg 1280w, /assets/media/home/report-cases-2560.jpg 2560w" sizes="(min-width: 1360px) 1240px, calc(100vw - 2 * clamp(20px, 4vw, 56px))" width="1280" height="900" loading="lazy" decoding="async" alt="The Throttle agent check report. Twenty requests listed side by side. Five rows are marked now wrong, including R01, where the new model called cancel_subscription instead of skip_delivery."></picture>
+        <picture><source media="(max-width: 640px)" srcset="/assets/media/home/report-cases-phone.jpg" width="860" height="1248">
+        <img src="/assets/media/home/report-cases-1280.jpg" srcset="/assets/media/home/report-cases-1280.jpg 1280w, /assets/media/home/report-cases-2560.jpg 2560w" sizes="(min-width: 1360px) 1240px, calc(100vw - 2 * clamp(20px, 4vw, 56px))" width="1280" height="788" loading="lazy" decoding="async" alt="The Throttle agent check report. Twenty requests listed side by side. Five rows are marked now wrong, including R01, where the new model called cancel_subscription instead of skip_delivery."></picture>
       </a>
       <figcaption><span>Demo report: 20 made-up requests, real answers from <code>qwen2.5:7b</code> and <code>qwen2.5:1.5b</code>.</span><a class="txt" href="/demo/agent-check">Open the demo report</a></figcaption>
     </figure>
@@ -181,23 +182,23 @@ R20  UNRESOLVED  skip_delivery -> <span class="t-k">no_tool</span>
 
 <section class="sec night" id="trust" aria-labelledby="trust-h">
   <div class="wrap">
-    <div class="sh">
-      <h2 id="trust-h" class="h2">It runs on your machine.</h2>
+    <div class="sh one">
+      <h2 id="trust-h" class="h2">It runs on your machine</h2>
       <p>Nothing goes to Throttle, and the check itself works offline.</p>
     </div>
-    <ul class="trust-grid">
-      <li><b>No telemetry</b><span>Throttle sends us nothing. There is no Throttle server in the loop.</span></li>
-      <li><b>An offline check</b><span><code>throttle impact</code> reads local files. It never calls a model or runs a tool.</span></li>
-      <li><b>No values in reports</b><span>Reports name tools and arguments, never argument values or request text.</span></li>
-      <li><b>You pick the endpoint</b><span>Replay sends requests to the model endpoint you choose, after masking common patterns like emails and keys.</span></li>
-    </ul>
+    <dl class="trust-grid">
+      <div><dt>Telemetry</dt><dd>None. Throttle sends us nothing. There is no Throttle server in the loop.</dd></div>
+      <div><dt>The check</dt><dd>Offline. <code>throttle impact</code> reads local files. It never calls a model or runs a tool.</dd></div>
+      <div><dt>Reports</dt><dd>Name tools and arguments, never argument values or request text.</dd></div>
+      <div><dt>Replay</dt><dd>Sends requests to the model endpoint you choose, after masking common patterns like emails and keys.</dd></div>
+    </dl>
     <p class="gap"><a class="txt" href="/security">Read the security page</a></p>
   </div>
 </section>
 
 <section class="sec" id="founder" aria-labelledby="founder-h">
   <div class="wrap note-in">
-    <h2 id="founder-h" class="h2">Why I built it.</h2>
+    <h2 id="founder-h" class="h2">Why I built it</h2>
     <div class="letter">
       <p>I started by measuring what it costs to run AI models. One cheaper setup looked great on the bill and answered a test prompt with nothing but <code>!!!!</code>.</p>
       <p>The teams I showed it to asked a different question: should we even be using this model? For an agent, the answer is in the actions it takes. Throttle checks those on your own requests.</p>
@@ -208,34 +209,23 @@ R20  UNRESOLVED  skip_delivery -> <span class="t-k">no_tool</span>
 </section>
 
 <section class="sec white" id="start" aria-labelledby="start-h"><span id="free-look" class="anchor" aria-hidden="true"></span><span id="assessment" class="anchor" aria-hidden="true"></span>
-  <div class="wrap">
-    <div class="sh">
-      <h2 id="start-h" class="h2">Try the demo, then your own agent.</h2>
+  <div class="wrap start-in">
+    <div>
+      <h2 id="start-h" class="h2">Run the first check on your agent</h2>
+      <p class="lede">Send your tool list and a few saved requests, and we run the first check with you. It starts with a 30-minute call.</p>
     </div>
-    <div class="ways">
-      <div class="way main night">
-        <h3>Run it on your agent, with us</h3>
-        <p>Send your tool list and a few saved requests, and we run the first check with you. It starts with a 30-minute call.</p>
-        <div class="act">
-          <a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a 30-minute call</a>
-        </div>
-        <p class="way-fine">Opens our calendar in a new tab. Rather write? <a href="mailto:kush@throttle-pro.com">kush@throttle-pro.com</a></p>
-      </div>
-      <div class="way">
-        <h3>Run the demo yourself</h3>
-        <p>One command replays the recorded run above. No API key, no GPU, no account. You need <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a>.</p>
-        <button class="copy" type="button" data-copy="uvx --from throttle-pro throttle impact --demo" aria-label="Copy the demo command: uvx --from throttle-pro throttle impact --demo"><span class="copy-p" aria-hidden="true">$</span><code>uvx --from throttle-pro throttle impact --demo</code><span class="copy-state" aria-live="polite">Copy</span></button>
-        <p class="way-fine small">Or <code>pip install throttle-pro</code> on Python 3.11 or newer.</p>
-      </div>
+    <div class="start-act">
+      <a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a 30-minute call</a>
+      <p class="small">Opens our calendar in a new tab. Rather write? <a href="mailto:kush@throttle-pro.com">kush@throttle-pro.com</a></p>
+      <p class="small">The code is public on <a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">GitHub</a>. You can try it for 31 days, then it needs a paid license. <a href="/pricing">See pricing</a></p>
     </div>
-    <p class="start-note">The code is public on <a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">GitHub</a>. You can try it for 31 days, then it needs a paid license. <a href="/pricing">See pricing</a></p>
   </div>
 </section>
 
 <section class="sec" id="questions" aria-labelledby="faq-h">
   <div class="wrap faq-grid">
     <div>
-      <h2 id="faq-h" class="h2">Questions.</h2>
+      <h2 id="faq-h" class="h2">Questions</h2>
       <p class="small">Something else? <a href="mailto:kush@throttle-pro.com">Write to Kush</a>.</p>
     </div>
     <div class="faq">
@@ -283,11 +273,6 @@ R20  UNRESOLVED  skip_delivery -> <span class="t-k">no_tool</span>
     </div>
     <div class="foot-b">
       <span>&copy; 2026 Throttle. Public code with a 31-day trial, then a paid license.</span>
-      <div class="badges">
-        <a href="https://www.producthunt.com/products/throttle-3?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-throttle-4" target="_blank" rel="noopener noreferrer"><img alt="Throttle on Product Hunt" width="157" height="34" loading="lazy" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1260050&amp;theme=dark&amp;t=1790246355863"></a>
-        <a href="https://fazier.com/launches/www.throttle-pro.com" target="_blank" rel="noopener noreferrer"><img alt="Throttle on Fazier" width="79" height="34" loading="lazy" src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&amp;theme=dark"></a>
-        <a href="https://dang.ai" target="_blank" rel="dofollow noopener"><img alt="Verified on DANG!" width="94" height="34" loading="lazy" src="https://assets.dang.ai/badges/dang-verified-dark.png"></a>
-      </div>
     </div>
   </div>
 </footer>
