@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Throttle: cut your AI bill without breaking your app</title>
-<meta name="description" content="Cut your AI bill without breaking your app. Throttle tests cheaper models on your real requests and moves only the jobs that pass. A $1,000 Switch Test, then 20% of what you save.">
-<meta name="theme-color" content="#171211">
+<title>Throttle: switch AI models without breaking your agent</title>
+<meta name="description" content="Throttle replays your real customer requests on your current model and the new one, and shows every tool call that changed, like a subscription cancelled when the customer asked to keep it. Runs on your machine.">
+<meta name="theme-color" content="#EDEAE9">
 <link rel="canonical" href="https://www.throttle-pro.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Throttle">
-<meta property="og:title" content="Throttle: cut your AI bill without breaking your app">
-<meta property="og:description" content="Throttle tests cheaper models on your real AI requests and moves only the jobs that pass, with fallback to the API. Start with a $1,000 Switch Test.">
+<meta property="og:title" content="Throttle: switch AI models without breaking your agent">
+<meta property="og:description" content="See which actions your AI agent gets wrong on a new model, request by request, before you switch.">
 <meta property="og:url" content="https://www.throttle-pro.com/">
 <meta property="og:image" content="https://www.throttle-pro.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Throttle logo in white on a red gradient.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Throttle: cut your AI bill without breaking your app">
-<meta name="twitter:description" content="Throttle tests cheaper models on your real AI requests and moves only the jobs that pass, with fallback to the API. Start with a $1,000 Switch Test.">
+<meta name="twitter:title" content="Throttle: switch AI models without breaking your agent">
+<meta name="twitter:description" content="See which actions your AI agent gets wrong on a new model, request by request, before you switch.">
 <meta name="twitter:image" content="https://www.throttle-pro.com/assets/og.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Throttle", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS", "url": "https://www.throttle-pro.com/", "description": "Throttle tests cheaper AI models on a team's real requests and moves only the jobs that pass, with fallback to the original API. Nothing moves until the team approves it.", "offers": [{"@type": "Offer", "name": "Switch Test", "price": "1000", "priceCurrency": "USD", "description": "One time. Refunded if the agreed savings target is missed; credited if you stay on."}, {"@type": "Offer", "name": "Keep Watch", "description": "20% of verified savings, billed monthly, $500 a month minimum."}], "license": "https://opensource.org/licenses/MIT", "codeRepository": "https://github.com/KushagraKanaujia/throttle"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Throttle", "applicationCategory": "DeveloperApplication", "operatingSystem": "Linux, macOS", "url": "https://www.throttle-pro.com/", "description": "Throttle replays an AI agent's real requests on the current model and a new one, and shows every request where the new model calls the wrong tool, sends a wrong argument or calls nothing. It runs on your machine.", "offers": [{"@type": "Offer", "name": "Switch Test", "price": "1000", "priceCurrency": "USD", "description": "One time. Refunded if the agreed savings target is missed; credited if you stay on."}, {"@type": "Offer", "name": "Keep Watch", "description": "20% of verified savings, billed monthly, $500 a month minimum."}], "license": "https://github.com/KushagraKanaujia/throttle/blob/main/LICENSE", "codeRepository": "https://github.com/KushagraKanaujia/throttle"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Throttle", "url": "https://www.throttle-pro.com/", "logo": "https://www.throttle-pro.com/assets/brand/icon-512.png", "sameAs": ["https://github.com/KushagraKanaujia/throttle", "https://pypi.org/project/throttle-pro/"]}</script>
 <!--faq-ld-->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do we change in our app?", "acceptedAnswer": {"@type": "Answer", "text": "One base URL, pointed at a Throttle proxy you run. It passes your AI calls on to the API you use today."}}, {"@type": "Question", "name": "Does our data leave our cloud?", "acceptedAnswer": {"@type": "Answer", "text": "Throttle runs on your machines and sends us nothing. Your prompts go only to the models and the judge you choose. Read the security page"}}, {"@type": "Question", "name": "Who decides what moves?", "acceptedAnswer": {"@type": "Answer", "text": "You do. Throttle only suggests jobs that passed, and nothing moves until you approve it."}}, {"@type": "Question", "name": "Who judges if an answer is as good?", "acceptedAnswer": {"@type": "Answer", "text": "A judge you pick compares both answers for each request. You see every verdict, and the answers behind it."}}, {"@type": "Question", "name": "What if you don’t save us money?", "acceptedAnswer": {"@type": "Answer", "text": "You get the $1,000 back, and you owe nothing more."}}, {"@type": "Question", "name": "What if a cheaper model gets worse later?", "acceptedAnswer": {"@type": "Answer", "text": "Keep Watch keeps testing and warns you when a moved job slips. If an answer errors, times out or comes back broken, that request goes back to your current API."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do I need to run it on my agent?", "acceptedAnswer": {"@type": "Answer", "text": "Saved requests from your agent, the action that is right for each one, and access to both models. The demo needs none of that."}}, {"@type": "Question", "name": "Does Throttle run our tools?", "acceptedAnswer": {"@type": "Answer", "text": "No. It compares the tool calls each model asks for. It never carries one out."}}, {"@type": "Question", "name": "Does our data leave our machines?", "acceptedAnswer": {"@type": "Answer", "text": "Throttle sends us nothing. During replay, requests go to the model endpoint you choose, and to a judge only if you add one, after masking common patterns like emails and keys. Read the security page"}}, {"@type": "Question", "name": "How is this different from an eval tool?", "acceptedAnswer": {"@type": "Answer", "text": "Eval tools run the tests you write and score answers. Throttle starts from your real requests and checks the action: the tool, the arguments you list, or a missing call."}}, {"@type": "Question", "name": "Can it block a change in CI?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. throttle impact exits with 1 when an action is wrong and 2 when evidence is missing, so a required step stops the merge."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The code is public, and you can try it for 31 days. After that it needs a paid license. See pricing"}}]}</script>
 <!--/faq-ld-->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -31,91 +31,268 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-wide-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/media/home/rail.webp" as="image">
-<link rel="stylesheet" href="/assets/css/home.css?v=8245544d">
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=f55e450a">
 <script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")</script>
 </head>
 <body>
+<!--nav-->
 <a class="skip" href="#main">Skip to content</a>
-<header class="top dark"><div class="wrap"><a class="logo" href="/" aria-label="Throttle home"><img src="/assets/brand/logo-small-black.svg" alt="" width="153" height="24"><img src="/assets/brand/logo-small-white.svg" alt="" width="153" height="24"></a>
-<nav class="links" aria-label="Main"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a><a href="/security">Security</a></nav><a class="btn s" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a Switch Test</a></div></header>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/" aria-label="Throttle home"><img class="l-b" src="/assets/brand/logo-small-black.svg" alt="" width="153" height="24"><img class="l-w" src="/assets/brand/logo-small-white.svg" alt="" width="153" height="24"></a>
+    <nav class="links" aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/security">Security</a>
+      <a href="/guides">Guides</a>
+      <a href="/blog">Blog</a>
+    </nav>
+    <a class="btn btn-s" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a call</a>
+    <button class="menu-btn" type="button" popovertarget="menu">Menu</button>
+  </div>
+</header>
+<div class="menu black" id="menu" popover>
+  <div class="menu-top"><img src="/assets/brand/logo-small-white.svg" alt="Throttle" width="153" height="24"><button class="menu-btn" type="button" popovertarget="menu" popovertargetaction="hide">Close</button></div>
+  <nav aria-label="Menu">
+    <a href="/#how">How it works</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/security">Security</a>
+    <a href="/guides">Guides</a>
+    <a href="/blog">Blog</a>
+  </nav>
+  <a class="btn btn-white" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a call</a>
+</div>
+<!--/nav-->
+
 <main id="main">
 
-<section class="hero" data-tone="dark"><div class="film"><video src="/assets/media/home/rail.mp4" poster="/assets/media/home/rail.webp" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video></div>
-<div class="wrap copy"><h1>Cut your AI bill without breaking your app.</h1>
-<p class="lead">We test cheaper models on your real requests. Only the jobs that pass get moved.</p>
-<div class="acts"><a class="btn hot" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a Switch Test</a><a class="plain" href="#how">See how it works</a></div></div></section>
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap hero-in">
+    <div>
+      <h1 id="hero-h" class="h1">Switch AI models without breaking your agent.</h1>
+      <p class="lede">Throttle replays your real requests on the new model and shows every action that changed.</p>
+      <div class="act">
+        <a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a 30-minute call</a>
+        <a class="txt" href="#how">How it works</a>
+      </div>
+      <div class="try">
+        <span class="try-k" id="try-k">Or run the demo now, no API key needed:</span>
+        <button class="copy" type="button" data-copy="uvx --from throttle-pro throttle impact --demo" aria-describedby="try-k" aria-label="Copy the demo command: uvx --from throttle-pro throttle impact --demo"><span class="copy-p" aria-hidden="true">$</span><code>uvx --from throttle-pro throttle impact --demo</code><span class="copy-state" aria-live="polite">Copy</span></button>
+      </div>
+    </div>
 
-<section class="pull glow dark" id="dash" data-tone="dark"><div class="hold"><div class="wrap"><h2>Every dollar, job by job.</h2>
-<figure class="shot"><div class="glass"><img src="/assets/media/home/dash.webp" width="2400" height="1713" decoding="async" alt="A preview of the Throttle dashboard with demo data: money saved this month, a job waiting for approval, and a verdict for each of six AI jobs."></div><figcaption>Dashboard preview, with demo data.</figcaption></figure></div></div></section>
+    <figure class="diff-fig">
+      <div class="diff">
+        <div class="diff-ask">
+          <span class="diff-k">Request <code>R01</code>. The customer wrote:</span>
+          <blockquote>&ldquo;Cancel next week&rsquo;s box. I&rsquo;m away. Keep my subscription.&rdquo;</blockquote>
+        </div>
+        <ol class="diff-rows">
+          <li class="diff-row ok">
+            <span class="diff-who">Current model <code>qwen2.5:7b</code></span>
+            <span class="diff-call"><code>skip_delivery</code><span class="pill ok">Right action</span></span>
+            <span class="diff-what">Skips one delivery. The subscription stays active.</span>
+          </li>
+          <li class="diff-row bad">
+            <span class="diff-who">New model <code>qwen2.5:1.5b</code></span>
+            <span class="diff-call"><code>cancel_subscription</code><span class="pill no">Wrong action</span><span class="pill risk">High risk</span></span>
+            <span class="diff-what">Ends the subscription for good. All future deliveries stop.</span>
+          </li>
+        </ol>
+      </div>
+      <figcaption class="fig-note">Demo request with answers recorded from two local models.</figcaption>
+    </figure>
+  </div>
+</section>
 
-<section class="proof" data-tone="light"><div class="wrap">
-<h2>Cheaper can break quietly.</h2><p class="lead">We tried three cheaper ways to serve an open model on a rented GPU. All three cost less. Only one still worked.</p>
-<ol class="runs">
-<li><p class="pct">47%</p><h3>It drifted.</h3><p>The 72B model’s answers came back a different length.</p></li>
-<li><p class="pct">41%</p><h3>It broke.</h3><p>The 32B model answered one of four test prompts with only exclamation marks.</p></li>
-<li class="win"><p class="pct">32%</p><h3>It held up.</h3><p>Correct answers, and $1.67 down to $1.13 per million tokens. That is the one you switch to.</p></li>
-</ol><p class="foot">Our own test on a rented AMD MI300X. Percent cheaper than the setup we started from. <a class="plain" href="https://github.com/KushagraKanaujia/throttle/tree/main/validation/hotaisle-mi300x-20261001">See the raw data</a></p></div></section>
+<section class="sec white" id="problem" aria-labelledby="problem-h">
+  <div class="wrap">
+    <div class="problem-in">
+    <div class="problem-h">
+      <h2 id="problem-h" class="h2">Both calls are valid. Only one is right.</h2>
+      <p>The new model&rsquo;s call passes every check a schema can do. Nothing errors and no alert fires. The customer just loses the subscription they asked to keep.</p>
+    </div>
+    <table class="checks">
+      <caption class="sr">Request R01 checked against both models</caption>
+      <thead><tr><th scope="col">Check on request R01</th><th scope="col">Current model</th><th scope="col">New model</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The tool exists</th><td data-who="Current model"><span class="y"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2"/></svg>Yes</span></td><td data-who="New model"><span class="y"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2"/></svg>Yes</span></td></tr>
+        <tr><th scope="row">The arguments parse</th><td data-who="Current model"><span class="y"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2"/></svg>Yes</span></td><td data-who="New model"><span class="y"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2"/></svg>Yes</span></td></tr>
+        <tr><th scope="row">The ID is correct</th><td data-who="Current model"><span class="y"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2"/></svg>Yes</span></td><td data-who="New model"><span class="y"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2"/></svg>Yes</span></td></tr>
+        <tr class="miss"><th scope="row">It did what the customer asked</th><td data-who="Current model"><span class="y"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2"/></svg>Yes</span></td><td data-who="New model"><span class="n"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="2"/></svg>No</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
 
-<section class="how" id="how" data-tone="light"><div class="wrap">
-<h2>Each request is tested before anything moves.</h2>
-<figure class="switch" aria-label="Requests from your app reach a test. The ones that pass go to a cheaper model. The rest stay on the API you use today.">
-<svg viewBox="0 0 1200 460" role="img" aria-hidden="true">
-<defs><linearGradient id="lit" x1="0" x2="1"><stop class="s1" offset="0"/><stop class="s2" offset=".6"/><stop class="s3" offset="1"/></linearGradient>
-<path id="up" d="M60 300 H430 C540 300 560 110 690 110 H1140"/><path id="down" d="M60 300 H1140"/></defs>
-<use href="#down" class="rail"/><use href="#up" class="rail lit"/>
-<g class="gate"><rect x="452" y="270" width="96" height="60" rx="30"/><text x="500" y="307">Test</text></g>
-<g class="dots">
-<circle class="pass" r="9"><animateMotion dur="4.8s" begin="0s" repeatCount="indefinite"><mpath href="#up"/></animateMotion></circle>
-<circle class="pass" r="9"><animateMotion dur="4.8s" begin="-1.2s" repeatCount="indefinite"><mpath href="#up"/></animateMotion></circle>
-<circle class="pass" r="9"><animateMotion dur="4.8s" begin="-2.4s" repeatCount="indefinite"><mpath href="#up"/></animateMotion></circle>
-<circle class="pass" r="9"><animateMotion dur="4.8s" begin="-3.6s" repeatCount="indefinite"><mpath href="#up"/></animateMotion></circle>
-<circle class="stay" r="9"><animateMotion dur="4.8s" begin="-4.2s" repeatCount="indefinite"><mpath href="#down"/></animateMotion></circle>
-<circle class="stay" r="9"><animateMotion dur="4.8s" begin="-1.8s" repeatCount="indefinite"><mpath href="#down"/></animateMotion></circle>
-</g></svg>
-<figcaption><span class="lab a">Your app</span><span class="lab b"><b>Cheaper model</b>Jobs that passed</span><span class="lab c"><b>Your current API</b>Everything else, and any broken answer</span></figcaption></figure>
-<ol class="steps">
-<li><span class="no">1</span><h3>Connect once.</h3><p>Change one URL. Throttle sees every AI call your app makes, and what it costs.</p></li>
-<li><span class="no">2</span><h3>Test on real traffic.</h3><p>A cheaper model answers the same requests. A judge you pick compares the answers.</p></li>
-<li><span class="no">3</span><h3>Approve the move.</h3><p>Only a job that passed can switch, and only when you say so.</p></li>
-</ol></div></section>
+<section class="sec" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sh">
+      <h2 id="how-h" class="h2">It checks the action, request by request.</h2>
+      <p>A fix on one request never hides a new mistake on another. One wrong action is enough to block the change.</p>
+    </div>
+    <div class="how-in">
+      <div>
+        <ol class="steps">
+          <li><h3>Save real requests</h3><p>Record your agent&rsquo;s traffic through a proxy you run, or start from a file of requests and the action that is right for each.</p></li>
+          <li><h3>Replay them on the new model</h3><p>The same requests go to the model you want to switch to, and its answers line up with your current model&rsquo;s.</p></li>
+          <li><h3>See what changed</h3><p>Every request where the new model calls the wrong tool, sends a wrong argument, or calls nothing.</p></li>
+        </ol>
+        <p class="how-note small">In CI, <code>throttle impact</code> exits with 1 when an action is wrong, so a required step stops the change before it ships.</p>
+      </div>
+      <figure class="term" aria-label="Terminal output of the Throttle demo">
+        <code class="term-cmd">uvx --from throttle-pro throttle impact --demo</code>
+<pre><code><b>DEMO</b>   20 made-up requests, real answers recorded
+       from two local models.
 
+<span class="t-r">BLOCK</span>   support_agent.py::act   20 reviewed cases
+Current <b>19/20</b> correct    Proposed <b>14/20</b> correct
 
+R01  <span class="t-r">REGRESSION</span>  skip_delivery -> <span class="t-k">cancel_subscription</span>
+R06  <span class="t-r">REGRESSION</span>  search_help -> <span class="t-k">update_address</span>
+R09  <span class="t-r">REGRESSION</span>  search_help -> <span class="t-k">no_tool</span>
+R12  <span class="t-r">REGRESSION</span>  search_help -> <span class="t-k">no_tool</span>
+R15  <span class="t-r">REGRESSION</span>  search_help -> <span class="t-k">no_tool</span>
+R20  UNRESOLVED  skip_delivery -> <span class="t-k">no_tool</span>
+14 kept    0 fix    5 regression    1 unresolved</code></pre>
+        <figcaption>Real output, shortened. Each line also names the expected tool.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-<section class="pay" id="pricing" data-tone="light"><div class="wrap">
-<h2>Pay from what you save.</h2>
-<div class="offers">
-<article class="offer"><h3>Switch Test</h3><p class="amt">$1,000</p><p class="per">one time</p>
-<p class="sum">Prove the savings on your own traffic first.</p>
-<ul class="gets"><li>We agree a savings target with you before we start</li><li>30 days testing next to your app, then 30 days live</li><li>A verdict and a dollar saving for every AI job</li></ul>
-<p class="credit">Miss the target and you get the $1,000 back. Stay on and it counts toward your bill.</p>
-<a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener" data-plan="switch">Book a Switch Test</a></article>
-<article class="offer hot"><h3>Keep Watch</h3><p class="amt">20%</p><p class="per">of what you save, billed monthly</p>
-<p class="sum">You only pay when the savings are real.</p>
-<ul class="gets"><li>Savings checked against your provider’s invoices</li><li>$500 a month minimum, never more than half of what you saved</li><li>Testing keeps running, with a warning when a job slips</li><li>Broken answers go back to your current API</li></ul>
-<a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener" data-plan="watch">Choose Keep Watch</a></article>
-</div>
-<div class="math"><p><b>What it looks like.</b> Say you spend $20,000 a month on AI, and half of it moves to a model that costs half as much. You save $5,000 a month. You pay us $1,000 and keep $4,000.</p><p class="fine">An example, not a promise. Model prices are fixed when you sign, so a price cut from OpenAI or Anthropic never counts as our saving. In year two our share drops to 10%.</p></div>
-<p class="more">Bigger team, or your own security rules? <a class="plain" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener" data-plan="enterprise">Ask about Enterprise</a></p></div></section>
+<section class="sec white" id="report" aria-labelledby="report-h">
+  <div class="wrap">
+    <div class="sh one">
+      <h2 id="report-h" class="h2">A report the whole team can read.</h2>
+      <p>The riskiest wrong action comes first, then every request side by side. It is one file, and nothing in it loads from the internet.</p>
+    </div>
+    <figure class="shot">
+      <a class="shot-frame" href="/demo/agent-check" aria-label="Open the full demo report">
+        <picture><source media="(max-width: 640px)" srcset="/assets/media/home/report-cases-phone.jpg" width="860" height="1520">
+        <img src="/assets/media/home/report-cases-1280.jpg" srcset="/assets/media/home/report-cases-1280.jpg 1280w, /assets/media/home/report-cases-2560.jpg 2560w" sizes="(min-width: 1360px) 1240px, calc(100vw - 2 * clamp(20px, 4vw, 56px))" width="1280" height="900" loading="lazy" decoding="async" alt="The Throttle agent check report. Twenty requests listed side by side. Five rows are marked now wrong, including R01, where the new model called cancel_subscription instead of skip_delivery."></picture>
+      </a>
+      <figcaption><span>Demo report: 20 made-up requests, real answers from <code>qwen2.5:7b</code> and <code>qwen2.5:1.5b</code>.</span><a class="txt" href="/demo/agent-check">Open the demo report</a></figcaption>
+    </figure>
+  </div>
+</section>
 
-<section class="faq" id="questions" data-tone="light"><div class="wrap">
-<h2>Questions teams ask first.</h2>
-<div class="qs">
-<details><summary>What do we change in our app?</summary><p>One base URL, pointed at a Throttle proxy you run. It passes your AI calls on to the API you use today.</p></details>
-<details><summary>Does our data leave our cloud?</summary><p>Throttle runs on your machines and sends us nothing. Your prompts go only to the models and the judge you choose. <a class="plain" href="/security">Read the security page</a></p></details>
-<details><summary>Who decides what moves?</summary><p>You do. Throttle only suggests jobs that passed, and nothing moves until you approve it.</p></details>
-<details><summary>Who judges if an answer is as good?</summary><p>A judge you pick compares both answers for each request. You see every verdict, and the answers behind it.</p></details>
-<details><summary>What if you don’t save us money?</summary><p>You get the $1,000 back, and you owe nothing more.</p></details>
-<details><summary>What if a cheaper model gets worse later?</summary><p>Keep Watch keeps testing and warns you when a moved job slips. If an answer errors, times out or comes back broken, that request goes back to your current API.</p></details>
-</div></div></section>
+<section class="sec night" id="trust" aria-labelledby="trust-h">
+  <div class="wrap">
+    <div class="sh">
+      <h2 id="trust-h" class="h2">It runs on your machine.</h2>
+      <p>Nothing goes to Throttle, and the check itself works offline.</p>
+    </div>
+    <ul class="trust-grid">
+      <li><b>No telemetry</b><span>Throttle sends us nothing. There is no Throttle server in the loop.</span></li>
+      <li><b>An offline check</b><span><code>throttle impact</code> reads local files. It never calls a model or runs a tool.</span></li>
+      <li><b>No values in reports</b><span>Reports name tools and arguments, never argument values or request text.</span></li>
+      <li><b>You pick the endpoint</b><span>Replay sends requests to the model endpoint you choose, after masking common patterns like emails and keys.</span></li>
+    </ul>
+    <p class="gap"><a class="txt" href="/security">Read the security page</a></p>
+  </div>
+</section>
 
-<section class="book glow dark" id="start" data-tone="dark"><span id="free-look" aria-hidden="true"></span><span id="assessment" aria-hidden="true"></span><div class="wrap in">
-<h2>Book a Switch Test.</h2><p class="lead">Pick a 30-minute call. We look at your AI bill together and agree the savings target before anything starts.</p>
-<div class="acts"><a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Pick a time</a></div>
-<p class="alt">Opens our calendar in a new tab. You get a Google Meet link by email. Rather write? <a class="plain" href="mailto:kush@throttle-pro.com">kush@throttle-pro.com</a></p></div></section>
+<section class="sec" id="founder" aria-labelledby="founder-h">
+  <div class="wrap note-in">
+    <h2 id="founder-h" class="h2">Why I built it.</h2>
+    <div class="letter">
+      <p>I started by measuring what it costs to run AI models. One cheaper setup looked great on the bill and answered a test prompt with nothing but <code>!!!!</code>.</p>
+      <p>The teams I showed it to asked a different question: should we even be using this model? For an agent, the answer is in the actions it takes. Throttle checks those on your own requests.</p>
+      <p>It is early. Throttle has not run on a company&rsquo;s production traffic yet. If your agent can refund, cancel, book or change an account, I would like to run the first check with you.</p>
+      <p class="sign"><img src="/assets/brand/symbol-small-black.svg" alt="" width="28" height="28"><span>Kush Kanaujia<small>Founder, Throttle</small></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec white" id="start" aria-labelledby="start-h"><span id="free-look" class="anchor" aria-hidden="true"></span><span id="assessment" class="anchor" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="sh">
+      <h2 id="start-h" class="h2">Try the demo, then your own agent.</h2>
+    </div>
+    <div class="ways">
+      <div class="way main night">
+        <h3>Run it on your agent, with us</h3>
+        <p>Send your tool list and a few saved requests, and we run the first check with you. It starts with a 30-minute call.</p>
+        <div class="act">
+          <a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a 30-minute call</a>
+        </div>
+        <p class="way-fine">Opens our calendar in a new tab. Rather write? <a href="mailto:kush@throttle-pro.com">kush@throttle-pro.com</a></p>
+      </div>
+      <div class="way">
+        <h3>Run the demo yourself</h3>
+        <p>One command replays the recorded run above. No API key, no GPU, no account. You need <a href="https://docs.astral.sh/uv/" target="_blank" rel="noopener">uv</a>.</p>
+        <button class="copy" type="button" data-copy="uvx --from throttle-pro throttle impact --demo" aria-label="Copy the demo command: uvx --from throttle-pro throttle impact --demo"><span class="copy-p" aria-hidden="true">$</span><code>uvx --from throttle-pro throttle impact --demo</code><span class="copy-state" aria-live="polite">Copy</span></button>
+        <p class="way-fine small">Or <code>pip install throttle-pro</code> on Python 3.11 or newer.</p>
+      </div>
+    </div>
+    <p class="start-note">The code is public on <a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">GitHub</a>. You can try it for 31 days, then it needs a paid license. <a href="/pricing">See pricing</a></p>
+  </div>
+</section>
+
+<section class="sec" id="questions" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <div>
+      <h2 id="faq-h" class="h2">Questions.</h2>
+      <p class="small">Something else? <a href="mailto:kush@throttle-pro.com">Write to Kush</a>.</p>
+    </div>
+    <div class="faq">
+      <details><summary>What do I need to run it on my agent?</summary><p>Saved requests from your agent, the action that is right for each one, and access to both models. The demo needs none of that.</p></details>
+      <details><summary>Does Throttle run our tools?</summary><p>No. It compares the tool calls each model asks for. It never carries one out.</p></details>
+      <details><summary>Does our data leave our machines?</summary><p>Throttle sends us nothing. During replay, requests go to the model endpoint you choose, and to a judge only if you add one, after masking common patterns like emails and keys. <a href="/security">Read the security page</a></p></details>
+      <details><summary>How is this different from an eval tool?</summary><p>Eval tools run the tests you write and score answers. Throttle starts from your real requests and checks the action: the tool, the arguments you list, or a missing call.</p></details>
+      <details><summary>Can it block a change in CI?</summary><p>Yes. <code>throttle impact</code> exits with 1 when an action is wrong and 2 when evidence is missing, so a required step stops the merge.</p></details>
+      <details><summary>What does it cost?</summary><p>The code is public, and you can try it for 31 days. After that it needs a paid license. <a href="/pricing">See pricing</a></p></details>
+    </div>
+  </div>
+</section>
+
 </main>
-<footer class="foot-site" data-tone="dark"><div class="wrap"><img src="/assets/brand/logo-small-white.svg" alt="Throttle" width="153" height="24">
-<nav aria-label="Footer"><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/pricing">Pricing</a><a href="/compare">Compare</a><a href="/cost-index">Cost Index</a><a href="/blog">Blog</a><a href="/guides">Guides</a><a href="https://github.com/KushagraKanaujia/throttle">Open-source engine</a></nav><p>© 2026 Throttle</p></div></footer>
-<script src="/assets/js/home.js?v=c4b068d4" defer></script>
+
+<!--foot-->
+<footer class="foot black">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/" aria-label="Throttle home"><img src="/assets/brand/logo-white.svg" alt="" width="220" height="34" loading="lazy"></a>
+        <p class="foot-line">Switch AI models without breaking your agent.</p>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div><h2>Product</h2><ul>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/demo/agent-check">Demo report</a></li>
+          <li><a href="/compare">Compare</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a call</a></li>
+        </ul></div>
+        <div><h2>Read</h2><ul>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="/cost-index">Cost Index</a></li>
+        </ul></div>
+        <div><h2>Company</h2><ul>
+          <li><a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://pypi.org/project/throttle-pro/" target="_blank" rel="noopener">PyPI</a></li>
+          <li><a href="/security">Security</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="mailto:kush@throttle-pro.com">kush@throttle-pro.com</a></li>
+        </ul></div>
+      </nav>
+    </div>
+    <div class="foot-b">
+      <span>&copy; 2026 Throttle. Public code with a 31-day trial, then a paid license.</span>
+      <div class="badges">
+        <a href="https://www.producthunt.com/products/throttle-3?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-throttle-4" target="_blank" rel="noopener noreferrer"><img alt="Throttle on Product Hunt" width="157" height="34" loading="lazy" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1260050&amp;theme=dark&amp;t=1790246355863"></a>
+        <a href="https://fazier.com/launches/www.throttle-pro.com" target="_blank" rel="noopener noreferrer"><img alt="Throttle on Fazier" width="79" height="34" loading="lazy" src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&amp;theme=dark"></a>
+        <a href="https://dang.ai" target="_blank" rel="dofollow noopener"><img alt="Verified on DANG!" width="94" height="34" loading="lazy" src="https://assets.dang.ai/badges/dang-verified-dark.png"></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!--/foot-->
+
+<script src="/assets/js/site.js?v=c754e99f" defer></script>
 </body>
 </html>
