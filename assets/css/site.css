@@ -111,7 +111,7 @@ section:has(> .anchor) { position: relative; }
 .act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
 
 /* The copy-a-command control */
-.copy { display: inline-flex; align-items: center; gap: var(--s4); min-height: 52px; min-width: 0; max-width: 100%; padding: 0 var(--s1) 0 var(--s4); border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--ink); text-align: left; transition: transform 120ms var(--out), border-color 160ms var(--out), background-color 160ms var(--out); }
+.copy { display: inline-flex; align-items: center; gap: var(--s3); min-height: 52px; min-width: 0; max-width: 100%; padding: 0 var(--s1) 0 var(--s4); border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--ink); text-align: left; transition: transform 120ms var(--out), border-color 160ms var(--out), background-color 160ms var(--out); }
 .copy:active { transform: scale(.98); }
 .copy code { flex: 1; min-width: 0; font-size: .875rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }
 .copy-p { color: var(--soft); font-family: var(--mono); font-size: .9375rem; }

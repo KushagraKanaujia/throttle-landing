@@ -4,30 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Security and data flow · Throttle</title>
-<meta name="description" content="What Throttle runs, what leaves your cloud, and what it stores, with a link to the open source code for each line. No telemetry. Keys never stored.">
+<meta name="description" content="What Throttle runs, what leaves your cloud, and what it stores, with a link to the public code for each line. No telemetry. Keys never stored.">
 <meta name="author" content="Throttle">
 <meta name="theme-color" content="#F2EDEC">
 <link rel="canonical" href="https://www.throttle-pro.com/security">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Throttle">
 <meta property="og:title" content="Security and data flow · Throttle">
-<meta property="og:description" content="What Throttle runs, what leaves your cloud, and what it stores, with a link to the open source code for each line. No telemetry. Keys never stored.">
+<meta property="og:description" content="What Throttle runs, what leaves your cloud, and what it stores, with a link to the public code for each line. No telemetry. Keys never stored.">
 <meta property="og:url" content="https://www.throttle-pro.com/security">
 <meta property="og:image" content="https://www.throttle-pro.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Security and data flow · Throttle">
-<meta name="twitter:description" content="What Throttle runs, what leaves your cloud, and what it stores, with a link to the open source code for each line. No telemetry. Keys never stored.">
+<meta name="twitter:description" content="What Throttle runs, what leaves your cloud, and what it stores, with a link to the public code for each line. No telemetry. Keys never stored.">
 <meta name="twitter:image" content="https://www.throttle-pro.com/assets/og.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Security", "url": "https://www.throttle-pro.com/security", "description": "What Throttle runs, what leaves your cloud, and what it stores, with a link to the open source code for each line. No telemetry. Keys never stored.", "dateModified": "2026-12-16", "publisher": {"@type": "Organization", "name": "Throttle", "url": "https://www.throttle-pro.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Security", "url": "https://www.throttle-pro.com/security", "description": "What Throttle runs, what leaves your cloud, and what it stores, with a link to the public code for each line. No telemetry. Keys never stored.", "dateModified": "2026-12-16", "publisher": {"@type": "Organization", "name": "Throttle", "url": "https://www.throttle-pro.com/"}}</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-wide-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=f55e450a">
+<link rel="stylesheet" href="/assets/css/site.css?v=b4ceefa7">
 <script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")</script>
 </head>
 <body>
@@ -66,7 +66,7 @@
     <div class="wrap art-head-in">
       <p class="crumbs"><a href="/">Throttle</a><span aria-hidden="true">/</span><span>Security</span></p>
       <h1>What Throttle runs, what it sends, and what it keeps.</h1>
-      <p class="lede">Throttle is open source, so you do not have to take this page on trust. Each line links to the code that does it.</p>
+      <p class="lede">The code is public, so you do not have to take this page on trust. Each line links to the code that does it.</p>
       <p class="byline"><span class="by-a"><img src="/assets/brand/symbol-small-black.svg" alt="" width="26" height="26"><span>The founder, Throttle</span></span><span class="by-m"><span>Updated <time datetime="2026-12-16">Dec 16, 2026</time></span></span></p>
     </div>
   </header>
@@ -145,10 +145,10 @@
 <p>You can pin any job to the API or undo a move at any time (<a href="https://github.com/KushagraKanaujia/throttle/blob/main/src/throttle/own/jobs.py" target="_blank" rel="noopener"><code>jobs.py</code></a>).</p>
 
 <h2 id="nothing-to-shut-down">Nothing to shut down</h2>
-<p>Your data, your models, your CI. Throttle is a tool you run, so there is no account to close and no data of yours on our side to get back. To stop, point your API base URL back at the API and remove the Action. The code is MIT licensed, so it keeps working whether or not you pay us.</p>
+<p>Your data, your models, your CI. Throttle is a tool you run, so there is no account to close and no data of yours on our side to get back. To stop, point your API base URL back at the API and remove the Action. The code is public, so your team can keep reading it whether or not you pay us. Running it after the 31-day trial needs a paid license.</p>
 
 <h2 id="audits">Audits</h2>
-<p>No SOC 2 yet. Throttle is a young company and has not been audited. The MIT code is the proof: your team can read every line that touches your data, run it in your own cloud, and pin the exact commit it reviewed, in the Action and in <code>pip install</code>.</p>
+<p>No SOC 2 yet. Throttle is a young company and has not been audited. The public code is the proof: your team can read every line that touches your data, run it in your own cloud, and pin the exact commit it reviewed, in the Action and in <code>pip install</code>.</p>
 
 <h2 id="website">This website</h2>
 <p>The signup form is the only place Throttle the company gets data from you. <a href="/privacy">Privacy</a> says what it sends and where.</p>
@@ -159,7 +159,7 @@
   </div>
 </article>
 <!--read-cta-->
-<section class="read-cta ember" aria-labelledby="rc-h">
+<section class="read-cta night" aria-labelledby="rc-h">
   <div class="wrap rc-in">
     <div class="rc-main">
       <h2 id="rc-h" class="h2">Switch AI models without breaking your agent.</h2>
