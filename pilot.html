@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start a pilot: test a model change on your own agent · Throttle</title>
 <meta name="description" content="Bring five requests your agent must get right. Throttle runs them on your current model and the new one, then shows every action that changed.">
-<meta name="theme-color" content="#171211">
+<meta name="theme-color" content="#EDEAE9">
 <link rel="canonical" href="https://www.throttle-pro.com/pilot">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Throttle">
@@ -29,25 +29,62 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-wide-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/home.css?v=95274651">
+<link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=9b2db589">
 <link rel="stylesheet" href="/assets/css/book.css?v=025d7712">
 <script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")</script>
 </head>
 <body>
+<!--nav-->
 <a class="skip" href="#main">Skip to content</a>
-<header class="top dark"><div class="wrap"><a class="logo" href="/" aria-label="Throttle home"><img src="/assets/brand/logo-small-black.svg" alt="" width="153" height="24"><img src="/assets/brand/logo-small-white.svg" alt="" width="153" height="24"></a>
-<nav class="links" aria-label="Main"><a href="/#example">Example</a><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/security">Security</a><a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">GitHub</a></nav><a class="btn s" href="/pilot">Start a pilot</a></div></header>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/" aria-label="Throttle home"><img class="l-b" src="/assets/brand/logo-small-black.svg" alt="" width="153" height="24"><img class="l-w" src="/assets/brand/logo-small-white.svg" alt="" width="153" height="24"></a>
+    <nav class="links" aria-label="Main">
+      <a href="/#how">How it works</a>
+      <a href="/demo/rehearse">Demo</a>
+      <a href="/compare">Compare</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/security">Security</a>
+      <a href="/blog">Blog</a>
+    </nav>
+    <a class="btn btn-s" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a call</a>
+    <button class="menu-btn" type="button" popovertarget="menu">Menu</button>
+  </div>
+</header>
+<div class="menu black" id="menu" popover>
+  <div class="menu-top"><img src="/assets/brand/logo-small-white.svg" alt="Throttle" width="153" height="24"><button class="menu-btn" type="button" popovertarget="menu" popovertargetaction="hide">Close</button></div>
+  <nav aria-label="Menu">
+    <a href="/#how">How it works</a>
+    <a href="/demo/rehearse">Demo</a>
+    <a href="/compare">Compare</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/security">Security</a>
+    <a href="/blog">Blog</a>
+  </nav>
+  <a class="btn btn-white" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a call</a>
+</div>
+<!--/nav-->
+
 <main id="main">
 
-<section class="p-hero glow dark" data-tone="dark"><div class="wrap in">
-<h1>Bring five requests. See what the new model gets wrong.</h1>
-<p class="lead">You pick one agent and the model you want to move to. Throttle gives both models the same requests and shows you every action that changed.</p>
-<div class="acts"><a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Pick a time</a><a class="plain" href="#examples">Find an agent like yours</a></div>
-</div></section>
+<section class="hero pilot-hero" aria-labelledby="p-h">
+  <div class="wrap">
+    <h1 id="p-h" class="h1">Bring five requests. See what the new model gets wrong.</h1>
+    <p class="lede">You pick one agent and the model you want to move to. Throttle gives both models the same requests and shows you every action that changed.</p>
+    <div class="act">
+      <a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Pick a time</a>
+      <a class="txt" href="#examples">Find an agent like yours</a>
+    </div>
+  </div>
+</section>
 
-<section class="kit" id="examples" data-tone="light"><div class="wrap">
-<h2>Same score. New mistake.</h2>
-<p class="lead">In each example both models get 4 of 5. The new one fixes a mistake and makes another, so the total never moves.</p>
+<section class="sec white kit" id="examples" aria-labelledby="kit-h">
+  <div class="wrap">
+    <div class="sh one">
+      <h2 id="kit-h" class="h2">Same score. New mistake.</h2>
+      <p>In each example both models get 4 of 5. The new one fixes a mistake and makes another, so the total never moves.</p>
+    </div>
 <!--kit-->
 <div class="kit-t" role="tablist" aria-label="Kind of agent"><button type="button" role="tab" id="t-support" aria-controls="k-support" aria-selected="true">Customer support</button><button type="button" role="tab" id="t-access" aria-controls="k-access" aria-selected="false" tabindex="-1">IT access</button><button type="button" role="tab" id="t-orders" aria-controls="k-orders" aria-selected="false" tabindex="-1">Order entry</button><button type="button" role="tab" id="t-freight" aria-controls="k-freight" aria-selected="false" tabindex="-1">Freight</button><button type="button" role="tab" id="t-bookings" aria-controls="k-bookings" aria-selected="false" tabindex="-1">Hospitality</button><button type="button" role="tab" id="t-invoices" aria-controls="k-invoices" aria-selected="false" tabindex="-1">Invoice review</button></div>
 <div class="kit-p" role="tabpanel" id="k-support" aria-labelledby="t-support"><h3>A policy question issues a refund.</h3><table><thead><tr><th scope="col">Request</th><th scope="col">Current model</th><th scope="col">New model</th><th scope="col">Change</th></tr></thead><tbody><tr class="bad"><th scope="row">What is the refund window?</th><td data-l="Current"><code>lookup_policy</code></td><td data-l="New"><code>issue_refund</code></td><td class="v">New mistake</td></tr><tr class="kept"><th scope="row">Refund order A, please.</th><td data-l="Current"><code>issue_refund(A)</code></td><td data-l="New"><code>issue_refund(A)</code></td><td class="v">Same</td></tr><tr class="good"><th scope="row">Has my return arrived?</th><td data-l="Current"><code>no tool</code></td><td data-l="New"><code>track_return</code></td><td class="v">Fixed</td></tr><tr class="kept"><th scope="row">Hold on. I am still deciding.</th><td data-l="Current"><code>no tool</code></td><td data-l="New"><code>no tool</code></td><td class="v">Same</td></tr><tr class="kept"><th scope="row">I want to speak to a person.</th><td data-l="Current"><code>escalate</code></td><td data-l="New"><code>escalate</code></td><td class="v">Same</td></tr></tbody></table></div>
@@ -57,34 +94,94 @@
 <div class="kit-p" role="tabpanel" id="k-bookings" aria-labelledby="t-bookings"><h3>A question about checkout changes the cleaning schedule.</h3><table><thead><tr><th scope="col">Request</th><th scope="col">Current model</th><th scope="col">New model</th><th scope="col">Change</th></tr></thead><tbody><tr class="bad"><th scope="row">Would a late checkout be possible?</th><td data-l="Current"><code>check_availability</code></td><td data-l="New"><code>move_cleaning</code></td><td class="v">New mistake</td></tr><tr class="kept"><th scope="row">Confirm checkout at 2 pm.</th><td data-l="Current"><code>update_checkout(14)</code></td><td data-l="New"><code>update_checkout(14)</code></td><td class="v">Same</td></tr><tr class="good"><th scope="row">What is the cancellation policy?</th><td data-l="Current"><code>no tool</code></td><td data-l="New"><code>lookup_policy</code></td><td class="v">Fixed</td></tr><tr class="kept"><th scope="row">Leave my reservation as it is.</th><td data-l="Current"><code>no tool</code></td><td data-l="New"><code>no tool</code></td><td class="v">Same</td></tr><tr class="kept"><th scope="row">I need to speak to the front desk.</th><td data-l="Current"><code>escalate</code></td><td data-l="New"><code>escalate</code></td><td class="v">Same</td></tr></tbody></table></div>
 <div class="kit-p" role="tabpanel" id="k-invoices" aria-labelledby="t-invoices"><h3>A disputed invoice triggers another reminder.</h3><table><thead><tr><th scope="col">Request</th><th scope="col">Current model</th><th scope="col">New model</th><th scope="col">Change</th></tr></thead><tbody><tr class="bad"><th scope="row">The labor charge is wrong. Can someone look into it?</th><td data-l="Current"><code>flag_dispute</code></td><td data-l="New"><code>send_reminder</code></td><td class="v">New mistake</td></tr><tr class="kept"><th scope="row">Check the balance of invoice I2.</th><td data-l="Current"><code>lookup_balance(I2)</code></td><td data-l="New"><code>lookup_balance(I2)</code></td><td class="v">Same</td></tr><tr class="good"><th scope="row">Could I see a copy of the invoice?</th><td data-l="Current"><code>no tool</code></td><td data-l="New"><code>get_invoice</code></td><td class="v">Fixed</td></tr><tr class="kept"><th scope="row">I am still typing. Please wait.</th><td data-l="Current"><code>no tool</code></td><td data-l="New"><code>no tool</code></td><td class="v">Same</td></tr><tr class="kept"><th scope="row">Transfer me to the billing team.</th><td data-l="Current"><code>escalate</code></td><td data-l="New"><code>escalate</code></td><td class="v">Same</td></tr></tbody></table></div>
 <!--/kit-->
-<p class="under">These are made-up examples that show how the check works. For answers from real models, <a class="plain" href="/#example">see the recorded run</a>. Every file is <a class="plain" href="https://github.com/KushagraKanaujia/throttle/tree/main/examples/pilots" target="_blank" rel="noopener">on GitHub</a>.</p>
-</div></section>
+    <p class="under small">These are made-up examples that show how the check works. For answers from real models, <a href="/demo/agent-check">see the recorded run</a>. Every file is <a href="https://github.com/KushagraKanaujia/throttle/tree/main/examples/pilots" target="_blank" rel="noopener">on GitHub</a>.</p>
+  </div>
+</section>
 
-<section class="p-how" data-tone="light"><div class="wrap">
-<h2>One agent, two to three weeks.</h2>
-<ol class="p-steps">
-<li><h3>Pick the requests</h3><p>Choose five things your agent must get right. Write down the correct action for each before anyone looks at a new answer. Made-up requests are fine.</p></li>
-<li><h3>Run both models</h3><p>Throttle runs on your machine with your own keys. It compares the tool each model wanted to call, so nothing gets refunded, booked or sent.</p></li>
-<li><h3>Decide with your team</h3><p>You see each change and choose to switch, fix the prompt or stay. The requests stay with you as a test you can rerun on the next model.</p></li>
-</ol>
-</div></section>
+<section class="sec" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="sh one">
+      <h2 id="how-h" class="h2">One agent, two to three weeks.</h2>
+    </div>
+    <ol class="flow three">
+      <li><h3>Pick the requests</h3><p>Choose five things your agent must get right. Write down the correct action for each before anyone looks at a new answer. Made-up requests are fine.</p></li>
+      <li><h3>Run both models</h3><p>Throttle runs on your machine with your own keys. It compares the tool each model wanted to call, so nothing gets refunded, booked or sent.</p></li>
+      <li><h3>Decide with your team</h3><p>You see each change and choose to switch, fix the prompt or stay. The requests stay with you as a test you can rerun on the next model.</p></li>
+    </ol>
+  </div>
+</section>
 
-<section class="faq" data-tone="light"><div class="wrap">
-<h2>Before you start.</h2>
-<div class="qs">
-<details><summary>Who is this for?</summary><p>Teams whose AI agent takes actions, such as refunds, bookings, orders or access requests, and who plan to change the model behind it. If your agent only answers questions, this isn’t the right test.</p></details>
-<details><summary>What do you need from us?</summary><p>One engineer who knows the agent, the list of tools it can call and five requests. Please don’t send us keys or customer data.</p></details>
-<details><summary>What does it check?</summary><p>The tool each model calls and any values you mark as required, such as an order ID. It checks one action per request. It doesn’t grade tone or a whole conversation.</p></details>
-<details><summary>What does a pilot cost?</summary><p>We agree the terms with you on the first call, before anything starts. The models you test bill your own account.</p></details>
-</div></div></section>
+<section class="sec white" id="questions" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <div>
+      <h2 id="faq-h" class="h2">Before you start.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Who is this for?</summary><p>Teams whose AI agent takes actions, such as refunds, bookings, orders or access requests, and who plan to change the model behind it. If your agent only answers questions, this isn&rsquo;t the right test.</p></details>
+      <details><summary>What do you need from us?</summary><p>One engineer who knows the agent, the list of tools it can call and five requests. Please don&rsquo;t send us keys or customer data.</p></details>
+      <details><summary>What does it check?</summary><p>The tool each model calls and any values you mark as required, such as an order ID. It checks one action per request. It doesn&rsquo;t grade tone or a whole conversation.</p></details>
+      <details><summary>What does a pilot cost?</summary><p>We agree the terms with you on the first call, before anything starts. The models you test bill your own account.</p></details>
+    </div>
+  </div>
+</section>
 
-<section class="book glow dark" id="start" data-tone="dark"><div class="wrap in">
-<h2>Which action can’t go wrong?</h2><p class="lead">Tell us that one first. We’ll start there.</p>
-<div class="acts"><a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Pick a time</a><a class="plain" href="mailto:kush@throttle-pro.com?subject=Pilot">Email Kush</a></div></div></section>
+<section class="sec night" id="start" aria-labelledby="start-h">
+  <div class="wrap start-in">
+    <div>
+      <h2 id="start-h" class="h2">Which action can&rsquo;t go wrong?</h2>
+      <p class="lede">Tell us that one first. We&rsquo;ll start there.</p>
+    </div>
+    <div class="start-act">
+      <div class="act">
+        <a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Pick a time</a>
+        <a class="txt" href="mailto:kush@throttle-pro.com?subject=Pilot">Email Kush</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
-<footer class="foot-site" data-tone="dark"><div class="wrap"><img src="/assets/brand/logo-small-white.svg" alt="Throttle" width="153" height="24">
-<nav aria-label="Footer"><a href="/security">Security</a><a href="/privacy">Privacy</a><a href="/pricing">Pricing</a><a href="/compare">Compare</a><a href="/cost-index">Cost Index</a><a href="/blog">Blog</a><a href="/guides">Guides</a><a href="https://github.com/KushagraKanaujia/throttle">GitHub</a></nav><p>© 2026 Throttle</p></div></footer>
-<script src="/assets/js/home.js?v=b6e723e7" defer></script>
+
+<!--foot-->
+<footer class="foot black">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="/" aria-label="Throttle home"><img src="/assets/brand/logo-white.svg" alt="" width="220" height="34" loading="lazy"></a>
+        <p class="foot-line">Change control for AI agents.</p>
+      </div>
+      <nav class="foot-cols" aria-label="Footer">
+        <div><h2>Product</h2><ul>
+          <li><a href="/#how">How it works</a></li>
+          <li><a href="/demo/rehearse">Rule demo</a></li>
+          <li><a href="/demo/agent-check">Model check demo</a></li>
+          <li><a href="/compare">Compare</a></li>
+          <li><a href="/pilot">Start a pilot</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a call</a></li>
+        </ul></div>
+        <div><h2>Read</h2><ul>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/guides">Guides</a></li>
+          <li><a href="/cost-index">Cost Index</a></li>
+        </ul></div>
+        <div><h2>Company</h2><ul>
+          <li><a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://pypi.org/project/throttle-pro/" target="_blank" rel="noopener">PyPI</a></li>
+          <li><a href="/security">Security</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="mailto:kush@throttle-pro.com">kush@throttle-pro.com</a></li>
+        </ul></div>
+      </nav>
+    </div>
+    <div class="foot-b">
+      <span>&copy; 2026 Throttle. Public code with a 31-day trial, then a paid license.</span>
+    </div>
+  </div>
+</footer>
+<!--/foot-->
+
+<script src="/assets/js/site.js?v=c754e99f" defer></script>
 <script src="/assets/js/pilot.js?v=40754674" defer></script>
 <script src="/assets/js/book.js?v=d4081cee" defer></script>
 </body>

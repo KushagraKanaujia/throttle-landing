@@ -55,8 +55,8 @@
       var text = b.getAttribute("data-copy");
       var done = function () {
         if (!st) return;
-        st.textContent = "copied"; clearTimeout(t);
-        t = setTimeout(function () { st.textContent = "copy"; }, 1800);
+        st.textContent = "Copied"; clearTimeout(t);
+        t = setTimeout(function () { st.textContent = "Copy"; }, 1800);
       };
       if (navigator.clipboard && w.isSecureContext) navigator.clipboard.writeText(text).then(done, function () {});
       else { var ta = d.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0"; d.body.appendChild(ta); ta.select(); try { d.execCommand("copy"); done(); } catch (e) {} d.body.removeChild(ta); }
