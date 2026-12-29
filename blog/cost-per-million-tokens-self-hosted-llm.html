@@ -30,7 +30,8 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-wide-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=cd6c4765">
+<link rel="stylesheet" href="/assets/css/site.css?v=9b2db589">
+<link rel="stylesheet" href="/assets/css/book.css?v=025d7712">
 <script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")</script>
 </head>
 <body>
@@ -79,7 +80,7 @@
     <div class="prose">
 <p>API providers price per million tokens. When you self-host, you pay per GPU hour. To compare the two, or to know whether last week's config change helped, you need your own number in the provider's unit: <strong>dollars per million tokens, measured on your server, at your load</strong>.</p>
 <p class="note">Just want the number from your GPU price and throughput? Use the <a href="/guides/llm-cost-per-million-tokens#calculator">cost per million tokens calculator</a>.</p>
-<p>This guide covers the math, the four mistakes that make the number wrong, and a step-by-step way to measure it on vLLM, SGLang or Ollama. The commands use <a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">Throttle</a>, a CLI I build, but the method works with any load generator and a stopwatch.</p>
+<p>This guide covers the math, the four mistakes that make the number wrong, and a step-by-step way to measure it on vLLM, SGLang or Ollama. The commands use <a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">Throttle</a>, a command line tool I build, but the method works with any load generator and a stopwatch.</p>
 <h2 id="the-formula">The formula</h2>
 <pre class="lang-formula"><code>$/M tokens = (GPU $/hour × number of GPUs × wall-clock hours) ÷ tokens × 1,000,000
 </code></pre>
@@ -230,7 +231,7 @@ done
 <li class="todo">Change believed only if it beats the noise bound and the intervals don't overlap</li>
 <li class="todo">Re-checked automatically after every deploy</li>
 </ul>
-<p>Throttle runs entirely on your machine, and the code is public: <a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">github.com/KushagraKanaujia/throttle</a>. If you measure something interesting, <code>throttle check --share</code> prints a sanitized summary you can post as a <a href="https://github.com/KushagraKanaujia/throttle/issues/new?template=share-results.yml" target="_blank" rel="noopener">results issue</a>.</p>
+<p>Throttle runs entirely on your machine, and you can read the code: <a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">github.com/KushagraKanaujia/throttle</a>. If you measure something interesting, <code>throttle check --share</code> prints a sanitized summary you can post as a <a href="https://github.com/KushagraKanaujia/throttle/issues/new?template=share-results.yml" target="_blank" rel="noopener">results issue</a>.</p>
     </div>
   </div>
 </article>
@@ -290,6 +291,7 @@ done
           <li><a href="/demo/rehearse">Rule demo</a></li>
           <li><a href="/demo/agent-check">Model check demo</a></li>
           <li><a href="/compare">Compare</a></li>
+          <li><a href="/pilot">Start a pilot</a></li>
           <li><a href="/pricing">Pricing</a></li>
           <li><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a call</a></li>
         </ul></div>
@@ -316,5 +318,6 @@ done
 
 <script src="/assets/js/ember.js?v=f34b1dcd" defer></script>
 <script src="/assets/js/site.js?v=c754e99f" defer></script>
+<script src="/assets/js/book.js?v=d4081cee" defer></script>
 </body>
 </html>

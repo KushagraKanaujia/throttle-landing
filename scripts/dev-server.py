@@ -13,4 +13,5 @@ class H(http.server.SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     os.chdir(os.path.join(os.path.dirname(__file__), ".."))
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8780
+    http.server.ThreadingHTTPServer.request_queue_size = 128  # the default of 5 drops connections when several pages load at once
     http.server.ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()

@@ -3,8 +3,15 @@
 <channel>
   <title>Throttle blog</title>
   <link>https://www.throttle-pro.com/blog</link>
-  <description>Measuring what self-hosted LLM inference really costs.</description>
+  <description>What breaks when you switch AI models, and what they really cost to run.</description>
   <language>en</language>
+  <item>
+    <title>The tool call was valid. It cancelled the wrong thing.</title>
+    <link>https://www.throttle-pro.com/blog/valid-tool-call-wrong-action</link>
+    <guid>https://www.throttle-pro.com/blog/valid-tool-call-wrong-action</guid>
+    <pubDate>Fri, 18 Dec 2026 16:00:00 +0000</pubDate>
+    <description>We gave two local models the same 20 customer requests and seven tools. The smaller one called cancel_subscription when the customer asked to keep their subscription. Every call they made was valid.</description>
+  </item>
   <item>
     <title>I changed nothing and my LLM server got 27% more expensive</title>
     <link>https://www.throttle-pro.com/blog/i-changed-nothing-27-percent-more-expensive</link>

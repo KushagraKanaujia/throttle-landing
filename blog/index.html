@@ -28,7 +28,8 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-wide-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=cd6c4765">
+<link rel="stylesheet" href="/assets/css/site.css?v=9b2db589">
+<link rel="stylesheet" href="/assets/css/book.css?v=025d7712">
 <script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")</script>
 </head>
 <body>
@@ -67,13 +68,19 @@
 <section class="head" aria-labelledby="r-h">
   <div class="wrap">
     <h1 id="r-h" class="h1">Notes from real runs.</h1>
-    <p class="lede">What AI really costs to run, why the number moves when nothing changed, and how to tell a real saving from noise. Every figure comes from a recorded run.</p>
+    <p class="lede">What breaks when you switch AI models, what it really costs to run them, and how to tell a real result from noise. Every figure comes from a recorded run.</p>
   </div>
 </section>
 
 <section class="sec white" aria-label="Posts">
   <div class="wrap">
   <ol class="entries">
+    <li><a class="entry" href="/blog/valid-tool-call-wrong-action">
+      <span class="e-k">Experiment</span>
+      <h2 class="e-t">The tool call was valid. It cancelled the wrong thing.</h2>
+      <span class="e-d">We gave two local models the same 20 customer requests and seven tools. The smaller one called cancel_subscription when the customer asked to keep their subscription. Every call they made was valid.</span>
+      <span class="e-m"><time datetime="2026-12-18">Dec 18, 2026</time><span>3 min read</span></span>
+    </a></li>
     <li><a class="entry" href="/blog/i-changed-nothing-27-percent-more-expensive">
       <span class="e-k">Measurement</span>
       <h2 class="e-t">I changed nothing and my LLM server got 27% more expensive</h2>
@@ -131,6 +138,7 @@
           <li><a href="/demo/rehearse">Rule demo</a></li>
           <li><a href="/demo/agent-check">Model check demo</a></li>
           <li><a href="/compare">Compare</a></li>
+          <li><a href="/pilot">Start a pilot</a></li>
           <li><a href="/pricing">Pricing</a></li>
           <li><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a call</a></li>
         </ul></div>
@@ -157,5 +165,6 @@
 
 <script src="/assets/js/ember.js?v=f34b1dcd" defer></script>
 <script src="/assets/js/site.js?v=c754e99f" defer></script>
+<script src="/assets/js/book.js?v=d4081cee" defer></script>
 </body>
 </html>

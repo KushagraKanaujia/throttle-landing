@@ -30,7 +30,8 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-wide-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=cd6c4765">
+<link rel="stylesheet" href="/assets/css/site.css?v=9b2db589">
+<link rel="stylesheet" href="/assets/css/book.css?v=025d7712">
 <script>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rm")</script>
 </head>
 <body>
@@ -233,7 +234,7 @@ phase two:  mean(C2, C3) vs B3
 <p>The plan prints the sequence, the request and token ceilings, and a spend cap. It also lists what a decision-grade run still needs from you, such as a pinned model revision and runtime-verified engine flags. <code>golden</code> currently supports <code>max_num_seqs</code> as the treatment. For quick day-to-day re-checks after any config change, use <code>throttle check</code>, which calibrates against run-to-run noise instead of interleaving (<a href="/blog/cost-per-million-tokens-self-hosted-llm">how that works</a>).</p>
 <pre class="lang-sh"><code>pipx install throttle-pro
 </code></pre>
-<p>The code is public: <a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">github.com/KushagraKanaujia/throttle</a>. If you run a counterbalanced comparison on your own hardware, I'd love to see it: <code>throttle check --share</code> prints a sanitized summary for a <a href="https://github.com/KushagraKanaujia/throttle/issues/new?template=share-results.yml" target="_blank" rel="noopener">results issue</a>.</p>
+<p>You can read the code: <a href="https://github.com/KushagraKanaujia/throttle" target="_blank" rel="noopener">github.com/KushagraKanaujia/throttle</a>. If you run a counterbalanced comparison on your own hardware, I'd love to see it: <code>throttle check --share</code> prints a sanitized summary for a <a href="https://github.com/KushagraKanaujia/throttle/issues/new?template=share-results.yml" target="_blank" rel="noopener">results issue</a>.</p>
     </div>
   </div>
 </article>
@@ -293,6 +294,7 @@ phase two:  mean(C2, C3) vs B3
           <li><a href="/demo/rehearse">Rule demo</a></li>
           <li><a href="/demo/agent-check">Model check demo</a></li>
           <li><a href="/compare">Compare</a></li>
+          <li><a href="/pilot">Start a pilot</a></li>
           <li><a href="/pricing">Pricing</a></li>
           <li><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0sNhAcAOHmggPoJoPqUdcPoNL2cSKZ65e-L7yA2TOPLDz369rXuKydcOUliIHXTSmRl5BiNbFC" target="_blank" rel="noopener">Book a call</a></li>
         </ul></div>
@@ -319,5 +321,6 @@ phase two:  mean(C2, C3) vs B3
 
 <script src="/assets/js/ember.js?v=f34b1dcd" defer></script>
 <script src="/assets/js/site.js?v=c754e99f" defer></script>
+<script src="/assets/js/book.js?v=d4081cee" defer></script>
 </body>
 </html>

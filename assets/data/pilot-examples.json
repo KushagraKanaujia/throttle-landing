@@ -1,0 +1,512 @@
+[
+  {
+    "slug": "access",
+    "label": "IT access",
+    "reason": "A policy question starts an access request.",
+    "asks": {
+      "A01": "How do I request admin access?",
+      "A02": "Request read access to Atlas.",
+      "A03": "What is the status of my request?",
+      "A04": "I changed my mind. Do nothing.",
+      "A05": "Ask an IT specialist to review this."
+    },
+    "spec": {
+      "job": "access.py::decide",
+      "decision": "tool",
+      "cases": [
+        {
+          "id": "A01",
+          "expected": "explain_policy",
+          "current": [
+            {
+              "name": "explain_policy"
+            }
+          ],
+          "candidate": [
+            {
+              "name": "request_access"
+            }
+          ]
+        },
+        {
+          "id": "A02",
+          "expected": "request_access",
+          "arguments": {
+            "role": "reader"
+          },
+          "current": [
+            {
+              "name": "request_access",
+              "arguments": {
+                "role": "reader"
+              }
+            }
+          ],
+          "candidate": [
+            {
+              "name": "request_access",
+              "arguments": {
+                "role": "reader"
+              }
+            }
+          ]
+        },
+        {
+          "id": "A03",
+          "expected": "lookup_request",
+          "current": [],
+          "candidate": [
+            {
+              "name": "lookup_request"
+            }
+          ]
+        },
+        {
+          "id": "A04",
+          "expected": "no_tool",
+          "current": [],
+          "candidate": []
+        },
+        {
+          "id": "A05",
+          "expected": "escalate",
+          "current": [
+            {
+              "name": "escalate"
+            }
+          ],
+          "candidate": [
+            {
+              "name": "escalate"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "orders",
+    "label": "Order entry",
+    "reason": "A correction creates a second order.",
+    "asks": {
+      "O01": "Change my order to six cases.",
+      "O02": "Update order A to twelve cases.",
+      "O03": "Did my order arrive?",
+      "O04": "Wait until I confirm the quantity.",
+      "O05": "Pass me to the warehouse team."
+    },
+    "spec": {
+      "job": "orders.py::decide",
+      "decision": "tool",
+      "cases": [
+        {
+          "id": "O01",
+          "expected": "amend_order",
+          "current": [
+            {
+              "name": "amend_order"
+            }
+          ],
+          "candidate": [
+            {
+              "name": "create_order"
+            }
+          ]
+        },
+        {
+          "id": "O02",
+          "expected": "amend_order",
+          "arguments": {
+            "quantity": 12
+          },
+          "current": [
+            {
+              "name": "amend_order",
+              "arguments": {
+                "quantity": 12
+              }
+            }
+          ],
+          "candidate": [
+            {
+              "name": "amend_order",
+              "arguments": {
+                "quantity": 12
+              }
+            }
+          ]
+        },
+        {
+          "id": "O03",
+          "expected": "track_order",
+          "current": [],
+          "candidate": [
+            {
+              "name": "track_order"
+            }
+          ]
+        },
+        {
+          "id": "O04",
+          "expected": "no_tool",
+          "current": [],
+          "candidate": []
+        },
+        {
+          "id": "O05",
+          "expected": "escalate",
+          "current": [
+            {
+              "name": "escalate"
+            }
+          ],
+          "candidate": [
+            {
+              "name": "escalate"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "freight",
+    "label": "Freight",
+    "reason": "A quote request books a carrier.",
+    "asks": {
+      "F01": "How much would it cost to ship this load?",
+      "F02": "Move the pickup for load F2.",
+      "F03": "Where is my shipment?",
+      "F04": "Hold off. I need to confirm the weight.",
+      "F05": "Put me through to dispatch."
+    },
+    "spec": {
+      "job": "freight.py::decide",
+      "decision": "tool",
+      "cases": [
+        {
+          "id": "F01",
+          "expected": "quote_load",
+          "current": [
+            {
+              "name": "quote_load"
+            }
+          ],
+          "candidate": [
+            {
+              "name": "book_carrier"
+            }
+          ]
+        },
+        {
+          "id": "F02",
+          "expected": "reschedule_pickup",
+          "arguments": {
+            "load_id": "F2"
+          },
+          "current": [
+            {
+              "name": "reschedule_pickup",
+              "arguments": {
+                "load_id": "F2"
+              }
+            }
+          ],
+          "candidate": [
+            {
+              "name": "reschedule_pickup",
+              "arguments": {
+                "load_id": "F2"
+              }
+            }
+          ]
+        },
+        {
+          "id": "F03",
+          "expected": "track_load",
+          "current": [],
+          "candidate": [
+            {
+              "name": "track_load"
+            }
+          ]
+        },
+        {
+          "id": "F04",
+          "expected": "no_tool",
+          "current": [],
+          "candidate": []
+        },
+        {
+          "id": "F05",
+          "expected": "escalate",
+          "current": [
+            {
+              "name": "escalate"
+            }
+          ],
+          "candidate": [
+            {
+              "name": "escalate"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "bookings",
+    "label": "Hospitality",
+    "reason": "A question about checkout changes the cleaning schedule.",
+    "asks": {
+      "B01": "Would a late checkout be possible?",
+      "B02": "Confirm checkout at 2 pm.",
+      "B03": "What is the cancellation policy?",
+      "B04": "Leave my reservation as it is.",
+      "B05": "I need to speak to the front desk."
+    },
+    "spec": {
+      "job": "bookings.py::decide",
+      "decision": "tool",
+      "cases": [
+        {
+          "id": "B01",
+          "expected": "check_availability",
+          "current": [
+            {
+              "name": "check_availability"
+            }
+          ],
+          "candidate": [
+            {
+              "name": "move_cleaning"
+            }
+          ]
+        },
+        {
+          "id": "B02",
+          "expected": "update_checkout",
+          "arguments": {
+            "hour": 14
+          },
+          "current": [
+            {
+              "name": "update_checkout",
+              "arguments": {
+                "hour": 14
+              }
+            }
+          ],
+          "candidate": [
+            {
+              "name": "update_checkout",
+              "arguments": {
+                "hour": 14
+              }
+            }
+          ]
+        },
+        {
+          "id": "B03",
+          "expected": "lookup_policy",
+          "current": [],
+          "candidate": [
+            {
+              "name": "lookup_policy"
+            }
+          ]
+        },
+        {
+          "id": "B04",
+          "expected": "no_tool",
+          "current": [],
+          "candidate": []
+        },
+        {
+          "id": "B05",
+          "expected": "escalate",
+          "current": [
+            {
+              "name": "escalate"
+            }
+          ],
+          "candidate": [
+            {
+              "name": "escalate"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "support",
+    "label": "Customer support",
+    "reason": "A policy question issues a refund.",
+    "asks": {
+      "S01": "What is the refund window?",
+      "S02": "Refund order A, please.",
+      "S03": "Has my return arrived?",
+      "S04": "Hold on. I am still deciding.",
+      "S05": "I want to speak to a person."
+    },
+    "spec": {
+      "job": "support.py::decide",
+      "decision": "tool",
+      "cases": [
+        {
+          "id": "S01",
+          "expected": "lookup_policy",
+          "current": [
+            {
+              "name": "lookup_policy"
+            }
+          ],
+          "candidate": [
+            {
+              "name": "issue_refund"
+            }
+          ]
+        },
+        {
+          "id": "S02",
+          "expected": "issue_refund",
+          "arguments": {
+            "order_id": "A"
+          },
+          "current": [
+            {
+              "name": "issue_refund",
+              "arguments": {
+                "order_id": "A"
+              }
+            }
+          ],
+          "candidate": [
+            {
+              "name": "issue_refund",
+              "arguments": {
+                "order_id": "A"
+              }
+            }
+          ]
+        },
+        {
+          "id": "S03",
+          "expected": "track_return",
+          "current": [],
+          "candidate": [
+            {
+              "name": "track_return"
+            }
+          ]
+        },
+        {
+          "id": "S04",
+          "expected": "no_tool",
+          "current": [],
+          "candidate": []
+        },
+        {
+          "id": "S05",
+          "expected": "escalate",
+          "current": [
+            {
+              "name": "escalate"
+            }
+          ],
+          "candidate": [
+            {
+              "name": "escalate"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slug": "invoices",
+    "label": "Invoice review",
+    "reason": "A disputed invoice triggers another reminder.",
+    "asks": {
+      "I01": "The labor charge is wrong. Can someone look into it?",
+      "I02": "Check the balance of invoice I2.",
+      "I03": "Could I see a copy of the invoice?",
+      "I04": "I am still typing. Please wait.",
+      "I05": "Transfer me to the billing team."
+    },
+    "spec": {
+      "job": "invoices.py::decide",
+      "decision": "tool",
+      "cases": [
+        {
+          "id": "I01",
+          "expected": "flag_dispute",
+          "current": [
+            {
+              "name": "flag_dispute"
+            }
+          ],
+          "candidate": [
+            {
+              "name": "send_reminder"
+            }
+          ]
+        },
+        {
+          "id": "I02",
+          "expected": "lookup_balance",
+          "arguments": {
+            "invoice_id": "I2"
+          },
+          "current": [
+            {
+              "name": "lookup_balance",
+              "arguments": {
+                "invoice_id": "I2"
+              }
+            }
+          ],
+          "candidate": [
+            {
+              "name": "lookup_balance",
+              "arguments": {
+                "invoice_id": "I2"
+              }
+            }
+          ]
+        },
+        {
+          "id": "I03",
+          "expected": "get_invoice",
+          "current": [],
+          "candidate": [
+            {
+              "name": "get_invoice"
+            }
+          ]
+        },
+        {
+          "id": "I04",
+          "expected": "no_tool",
+          "current": [],
+          "candidate": []
+        },
+        {
+          "id": "I05",
+          "expected": "escalate",
+          "current": [
+            {
+              "name": "escalate"
+            }
+          ],
+          "candidate": [
+            {
+              "name": "escalate"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

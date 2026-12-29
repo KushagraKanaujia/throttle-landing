@@ -9,7 +9,8 @@
         "files": [
           "index.html",
           "compare.html",
-          "security.html"
+          "security.html",
+          "pilot.html"
         ],
         "createdAt": "2026-12-29T04:50:50.162Z",
         "reason": "False positives: full-bleed bands (.sec, .read-cta, .art-body) hold their content in .wrap/.prose with page gutters; ruled lists (.steps, .trust-grid, .fits, .incl-list, .faq details) have only top/bottom hairlines and padding-block, no side boundary for text to touch."
